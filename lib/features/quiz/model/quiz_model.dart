@@ -31,7 +31,6 @@ class QuizQuestion {
     final answers = List<String>.from(json['answers'] as List);
     final correctAnswerIndex = json['correctAnswerIndex'] as int;
 
-    // Перемешиваем ответы случайным образом
     final correctAnswer = answers[correctAnswerIndex];
     answers.shuffle(Random());
     final newCorrectIndex = answers.indexOf(correctAnswer);
