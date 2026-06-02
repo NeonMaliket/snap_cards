@@ -1,0 +1,31 @@
+name: snap_cards
+description: "A new Flutter project."
+version: 1.0.0+1
+
+environment:
+   sdk: ^3.12.0
+
+dependencies:
+   flutter:
+      sdk: flutter
+
+   cupertino_icons: ^1.0.8
+   flutter_gemma: ^0.16.2
+   google_fonts: ^8.1.0
+   file_picker: ^11.0.2
+   signals: ^7.1.0
+
+dev_dependencies:
+   flutter_test:
+      sdk: flutter
+
+   flutter_lints: ^6.0.0
+   build_runner: ^2.12.0
+   flutter_gen_runner:
+
+flutter:
+   uses-material-design: true
+
+   assets:
+      - assets/ai/models/
+      - assets/img/
