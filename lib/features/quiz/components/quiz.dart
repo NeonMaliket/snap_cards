@@ -15,6 +15,7 @@ class Quiz extends StatelessWidget {
       onAnswer: (bool success) {
         print("IS CORRECT: $success");
       },
+      quesionIndex: quizModel.quesions.indexOf(firstQuestion),
     );
   }
 }

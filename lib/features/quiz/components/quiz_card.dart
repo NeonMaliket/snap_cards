@@ -9,8 +9,10 @@ class QuizCard extends StatelessWidget {
     super.key,
     required this.question,
     required this.onAnswer,
+    required this.quesionIndex,
   });
 
+  final int quesionIndex;
   final QuizQuestion question;
   final Function(bool success) onAnswer;
 
@@ -28,14 +30,26 @@ class QuizCard extends StatelessWidget {
             Container(
               decoration: decoration(Colors.teal),
               padding: .all(20),
-              child: Text(
-                question.question,
-                textAlign: .center,
-                style: GoogleFonts.fredoka(
-                  fontSize: 25,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.amber,
-                ),
+              child: Column(
+                children: [
+                  Text(
+                    '${quesionIndex + 1}/10',
+                    style: GoogleFonts.fredoka(
+                      fontSize: 25,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.green,
+                    ),
+                  ),
+                  Text(
+                    question.question,
+                    textAlign: .center,
+                    style: GoogleFonts.fredoka(
+                      fontSize: 25,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.amber,
+                    ),
+                  ),
+                ],
               ),
             ),
 
