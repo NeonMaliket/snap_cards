@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:snap_cards/features/gemma/gemma_service.dart';
+import 'package:snap_cards/features/quiz/components/quiz.dart';
 import 'package:snap_cards/features/quiz/model/quiz_model.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
 
@@ -81,21 +82,18 @@ class _QuizPageState extends State<QuizPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => Navigator.pop(context),
-      child: SafeArea(
-        child: Center(
-          child: quiz.value.map(
-            data: (QuizModel? model) {
-              if (model == null) {
-                return Text('No data');
-              }
-              return Text(model.toString());
-            },
-            error: () => Text('Model generation error...'),
-            loading: () => Text('Loading..'),
-          ),
-        ),
+    return Center(
+      child: quiz.value.map(
+        data: (QuizModel? model) {
+          if (model == null) {
+            return Text('No data');
+          }
+          return Quiz(
+            quizModel: model,
+          );
+        },
+        error: () => Text('Model generation error...'),
+        loading: () => Text('Loading..'),
       ),
     );
   }

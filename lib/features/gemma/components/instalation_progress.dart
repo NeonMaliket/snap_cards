@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:signals/signals_hooks.dart';
 import 'package:snap_cards/features/gemma/signals.dart';
+import 'package:snap_cards/shared/decoration.dart';
 
 class InstalationProgress extends SignalStatefulWidget {
   const InstalationProgress({super.key});
@@ -41,13 +42,7 @@ class _InstalationProgressState extends State<InstalationProgress> {
                 alignment: .center,
                 width: progressWidth.value,
                 height: 25,
-                decoration: BoxDecoration(
-                  color: Colors.purpleAccent.withAlpha(50),
-                  border: Border.all(color: Colors.purpleAccent),
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(5),
-                  ),
-                ),
+                decoration: decoration(Colors.purpleAccent),
                 child: Text("${instalationProgress.value}%"),
               ),
             ),

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:snap_cards/shared/shared.dart';
 
-class SnapButton extends StatefulWidget {
+class SnapButton extends StatelessWidget {
   const SnapButton({
     super.key,
     this.color = Colors.green,
@@ -18,41 +19,20 @@ class SnapButton extends StatefulWidget {
   final Function() onClick;
 
   @override
-  State<SnapButton> createState() => _SnapButtonState();
-}
-
-class _SnapButtonState extends State<SnapButton> {
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapUp: (_) => setState(() => _pressed = false),
-      onTapCancel: () => setState(() => _pressed = false),
-      onTap: widget.onClick,
-      child: AnimatedScale(
-        scale: _pressed ? 0.93 : 1.0,
-        duration: _pressed
-            ? Duration.zero
-            : const Duration(milliseconds: 150),
-        curve: Curves.easeOut,
-        child: Container(
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: widget.color.withAlpha(50),
-            border: Border.all(color: widget.color),
-            borderRadius: const BorderRadius.all(Radius.circular(5)),
-          ),
-          width: widget.width,
-          height: widget.height,
-          child: Text(
-            widget.title,
-            style: GoogleFonts.indieFlower(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: widget.color,
-            ),
+    return AnimatedGestureDetector(
+      onTap: onClick,
+      child: Container(
+        alignment: Alignment.center,
+        decoration: decoration(color),
+        width: width,
+        height: height,
+        child: Text(
+          title,
+          style: GoogleFonts.indieFlower(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            color: color,
           ),
         ),
       ),
