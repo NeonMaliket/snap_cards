@@ -33,7 +33,7 @@ class _QuizAnswerState extends State<QuizAnswer> {
       if (color != _defaultColor) {
         Future.delayed(
           Duration(
-            seconds: 1,
+            milliseconds: 250,
           ),
         ).then((_) {
           _color.value = _defaultColor;

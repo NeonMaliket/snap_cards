@@ -14,7 +14,7 @@ class QuizCard extends StatelessWidget {
 
   final int quesionIndex;
   final QuizQuestion question;
-  final Function(bool success) onAnswer;
+  final Function(String answer) onAnswer;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +61,7 @@ class QuizCard extends StatelessWidget {
                     answer: answer,
                     index: question.answers.indexOf(answer),
                     onAnswer: () {
-                      onAnswer(question.isCorrectAnswer(answer));
+                      onAnswer(answer);
                     },
                     isCorrect: question.isCorrectAnswer(answer),
                   ),
