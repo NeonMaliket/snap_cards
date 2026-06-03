@@ -21,6 +21,11 @@ class QuizQuestion {
     required this.correctAnswerIndex,
   });
 
+  bool isCorrectAnswer(String answer) {
+    final index = answers.indexOf(answer);
+    return index == correctAnswerIndex;
+  }
+
   @override
   String toString() {
     return 'QuizQuestion(question: "$question", answers: $answers, correctAnswerIndex: $correctAnswerIndex)';

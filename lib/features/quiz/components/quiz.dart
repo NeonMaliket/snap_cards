@@ -12,6 +12,9 @@ class Quiz extends StatelessWidget {
     final firstQuestion = quizModel.quesions.first;
     return QuizCard(
       question: firstQuestion,
+      onAnswer: (bool success) {
+        print("IS CORRECT: $success");
+      },
     );
   }
 }

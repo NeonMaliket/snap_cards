@@ -1,24 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:signals/signals_flutter.dart';
 import 'package:snap_cards/shared/shared.dart';
 
-class QuizAnswer extends StatefulWidget {
+class QuizAnswer extends SignalStatefulWidget {
   const QuizAnswer({
     super.key,
     required this.answer,
     required this.index,
-    required this.onClick,
+    required this.onAnswer,
+    required this.isCorrect,
   });
 
+  final bool isCorrect;
   final int index;
   final String answer;
-  final Function() onClick;
+  final Function() onAnswer;
 
   @override
   State<QuizAnswer> createState() => _QuizAnswerState();
 }
 
 class _QuizAnswerState extends State<QuizAnswer> {
+  static final Color _defaultColor = Colors.blueGrey;
+  final Signal<Color> _color = signal(_defaultColor);
+
+  @override
+  void initState() {
+    super.initState();
+    effect(() {
+      final color = _color.value;
+      if (color != _defaultColor) {
+        Future.delayed(
+          Duration(
+            seconds: 1,
+          ),
+        ).then((_) {
+          _color.value = _defaultColor;
+        });
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final textStyle = GoogleFonts.fredoka(
@@ -27,10 +50,14 @@ class _QuizAnswerState extends State<QuizAnswer> {
       color: Colors.white,
     );
     return AnimatedGestureDetector(
-      onTap: widget.onClick,
-      child: Container(
+      onTap: () async {
+        widget.onAnswer();
+        _color.value = widget.isCorrect ? Colors.green : Colors.red;
+      },
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: 350),
         padding: .all(10),
-        decoration: decoration(Colors.blueGrey),
+        decoration: decoration(_color.value),
         width: .infinity,
         child: Row(
           children: [
