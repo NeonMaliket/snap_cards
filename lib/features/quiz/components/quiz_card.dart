@@ -14,7 +14,7 @@ class QuizCard extends StatelessWidget {
 
   final int quesionIndex;
   final QuizQuestion question;
-  final Function(String answer) onAnswer;
+  final void Function(String answer) onAnswer;
 
   @override
   Widget build(BuildContext context) {

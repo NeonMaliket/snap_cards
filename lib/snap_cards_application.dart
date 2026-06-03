@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:snap_cards/features/features.dart';
+import 'package:snap_cards/features/quiz/components/quiz_history.dart';
 import 'package:snap_cards/shared/shared.dart';
-
-import 'features/quiz/quiz_page.dart';
 
 class SnapCardsApplication extends StatelessWidget {
   const SnapCardsApplication({super.key});
@@ -17,6 +16,7 @@ class SnapCardsApplication extends StatelessWidget {
       routes: {
         '/': (_) => ExplorerPage(),
         '/quiz': (_) => QuizPage(),
+        '/quiz_history': (_) => QuizHistory(),
       },
       pageRouteBuilder:
           <T>(RouteSettings settings, WidgetBuilder builder) {

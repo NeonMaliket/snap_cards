@@ -3,6 +3,8 @@ import 'dart:collection';
 import 'package:flutter/widgets.dart';
 import 'package:signals/signals_hooks.dart';
 import 'package:snap_cards/features/quiz/components/quiz_card.dart';
+import 'package:snap_cards/features/quiz/components/signals.dart';
+import 'package:snap_cards/features/quiz/model/history_log.dart';
 import 'package:snap_cards/features/quiz/model/quiz_model.dart';
 
 class Quiz extends SignalStatefulWidget {
@@ -16,9 +18,8 @@ class Quiz extends SignalStatefulWidget {
 
 class _QuizState extends State<Quiz> {
   late final Signal<QuizQuestion> currentQuestion;
-  final opacity = signal(1.0);
   final remainingQuestions = signal(Queue<QuizQuestion>());
-  final answeredQuestions = signal(Queue<(String, QuizQuestion)>());
+  final history = signal(Queue<HistoryLog>());
 
   @override
   void initState() {
@@ -26,45 +27,46 @@ class _QuizState extends State<Quiz> {
     remainingQuestions.value = Queue()
       ..addAll(widget.quizModel.quesions);
     currentQuestion = signal(remainingQuestions.value.first);
-
-    effect(() {
-      final remaining = remainingQuestions.value;
-      opacity.value = 0.0;
-      Future.delayed(Duration(milliseconds: 400)).then((_) {
-        if (remaining.isNotEmpty) {
-          currentQuestion.value = remaining.first;
-        }
-        opacity.value = 1.0;
-      });
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     final question = currentQuestion.value;
-    return AnimatedOpacity(
-      opacity: opacity.value,
-      duration: Duration(milliseconds: 350),
-      curve: Curves.easeInOut,
+    return AnimatedSwitcher(
+      duration: Duration(milliseconds: 1300),
+      switchInCurve: Curves.easeIn,
+      switchOutCurve: Curves.fastOutSlowIn,
       child: QuizCard(
+        key: ValueKey(question),
         question: question,
-        onAnswer: (String answer) {
-          final questions = Queue.of(remainingQuestions.value);
-          final answered = Queue.of(answeredQuestions.value);
-
-          if (questions.isNotEmpty) {
-            answered.add((answer, questions.removeFirst()));
-
-            remainingQuestions.value = questions;
-            answeredQuestions.value = answered;
-          } else {
-            debugPrint('RESULT: $answered');
-          }
-        },
+        onAnswer: (answer) => onAnswer(context, answer),
         quesionIndex: widget.quizModel.quesions.indexOf(
           currentQuestion.value,
         ),
       ),
     );
+  }
+
+  void onAnswer(BuildContext context, String answer) {
+    final questions = Queue.of(remainingQuestions.value);
+    final history = Queue.of(this.history.value);
+
+    if (questions.isNotEmpty) {
+      history.add(
+        HistoryLog(
+          answer: answer,
+          question: questions.removeFirst(),
+        ),
+      );
+      this.history.value = history;
+
+      if (questions.isNotEmpty) {
+        currentQuestion.value = questions.first;
+      }
+      remainingQuestions.value = questions;
+    } else {
+      historyLogs.value = history;
+      Navigator.pushNamed(context, '/quiz_history');
+    }
   }
 }
