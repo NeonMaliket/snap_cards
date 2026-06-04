@@ -53,7 +53,9 @@ class QuizModel {
 
   QuizModel({required this.quesions});
 
-  factory QuizModel.fromJsonString(String jsonString) {
+  factory QuizModel.fromJsonString(
+    String jsonString,
+  ) {
     final json = jsonDecode(jsonString) as Map<String, dynamic>;
     final questionsJson = json['questions'] as List;
     final questions = questionsJson

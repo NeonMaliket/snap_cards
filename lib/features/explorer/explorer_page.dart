@@ -55,7 +55,7 @@ class ExplorerPage extends StatelessWidget {
                 width: 310,
                 height: 75,
                 onClick: () {
-                  print('you know History');
+                  Navigator.pushNamed(context, '/quiz_result');
                 },
               ),
             ],

@@ -22,8 +22,8 @@ class SnapCardsApplication extends StatelessWidget {
           <T>(RouteSettings settings, WidgetBuilder builder) {
             return PageRouteBuilder<T>(
               settings: settings,
-              transitionDuration: Duration.zero,
-              reverseTransitionDuration: Duration.zero,
+              transitionDuration: Duration(milliseconds: 500),
+              reverseTransitionDuration: Duration(milliseconds: 500),
               pageBuilder:
                   (
                     context,
@@ -36,7 +36,23 @@ class SnapCardsApplication extends StatelessWidget {
                     animation,
                     secondaryAnimation,
                     child,
-                  ) => child,
+                  ) {
+                    if (secondaryAnimation.status !=
+                        AnimationStatus.dismissed) {
+                      return FadeTransition(
+                        opacity: Tween<double>(
+                          begin: 1.0,
+                          end: 0.0,
+                        ).animate(secondaryAnimation),
+                        child: child,
+                      );
+                    }
+
+                    return FadeTransition(
+                      opacity: animation,
+                      child: child,
+                    );
+                  },
             );
           },
     );

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:snap_cards/features/explorer/components/snap_button.dart';
-import 'package:snap_cards/features/quiz/components/signals.dart';
 import 'package:snap_cards/features/quiz/model/history_log.dart';
+import 'package:snap_cards/features/quiz/signals.dart';
 import 'package:snap_cards/shared/shared.dart';
 
 class QuizResult extends StatelessWidget {
@@ -23,7 +23,7 @@ class QuizResult extends StatelessWidget {
               alignment: .center,
               padding: .all(10),
               child: Text(
-                "History",
+                "Quiz Result",
                 style: GoogleFonts.playwriteAtGuides(
                   fontSize: 40,
                   fontWeight: .w500,

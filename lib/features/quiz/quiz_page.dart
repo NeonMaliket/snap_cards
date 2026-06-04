@@ -67,6 +67,7 @@ class QuizPage extends SignalStatefulWidget {
 class _QuizPageState extends State<QuizPage> {
   final quiz = futureSignal(() async {
     final selected = selectedFiles.value.first;
+
     final bytes = selected.bytes;
     if (bytes != null) {
       final jsonString = await GemmaService.instance.sendImage(
@@ -74,7 +75,10 @@ class _QuizPageState extends State<QuizPage> {
         message: prompt,
       );
 
-      final quizModel = QuizModel.fromJsonString(jsonString);
+      final quizModel = QuizModel.fromJsonString(
+        jsonString,
+      );
+      lastQuiz.value = quizModel;
       return quizModel;
     }
     throw Exception('Bytes is null');

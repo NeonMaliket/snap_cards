@@ -3,9 +3,9 @@ import 'dart:collection';
 import 'package:flutter/widgets.dart';
 import 'package:signals/signals_hooks.dart';
 import 'package:snap_cards/features/quiz/components/quiz_card.dart';
-import 'package:snap_cards/features/quiz/components/signals.dart';
 import 'package:snap_cards/features/quiz/model/history_log.dart';
 import 'package:snap_cards/features/quiz/model/quiz_model.dart';
+import 'package:snap_cards/features/quiz/signals.dart';
 
 class Quiz extends SignalStatefulWidget {
   const Quiz({super.key, required this.quizModel});
