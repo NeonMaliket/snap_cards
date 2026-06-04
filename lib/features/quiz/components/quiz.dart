@@ -62,11 +62,11 @@ class _QuizState extends State<Quiz> {
 
       if (questions.isNotEmpty) {
         currentQuestion.value = questions.first;
+        remainingQuestions.value = questions;
+      } else {
+        historyLogs.value = history;
+        Navigator.pushNamed(context, '/quiz_result');
       }
-      remainingQuestions.value = questions;
-    } else {
-      historyLogs.value = history;
-      Navigator.pushNamed(context, '/quiz_history');
     }
   }
 }
