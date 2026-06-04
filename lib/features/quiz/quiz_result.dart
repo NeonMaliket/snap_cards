@@ -57,6 +57,21 @@ class QuizResult extends StatelessWidget {
             ),
           ),
           SliverToBoxAdapter(
+            child: SizedBox(height: 20),
+          ),
+          SliverToBoxAdapter(
+            child: SnapButton(
+              title: 'Re-take',
+              height: 50,
+              color: Colors.lightGreen,
+              onClick: () {
+                if (lastQuiz.value.quesions.isNotEmpty) {
+                  Navigator.pushNamed(context, '/auiz/re_take');
+                }
+              },
+            ),
+          ),
+          SliverToBoxAdapter(
             child: SizedBox(height: 50),
           ),
         ],

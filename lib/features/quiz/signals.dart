@@ -9,5 +9,5 @@ final selectedFiles = signal<List<PlatformFile>>(
   [],
 );
 
-final lastQuiz = signal<QuizModel?>(null);
+final lastQuiz = signal<QuizModel>(QuizModel(quesions: []));
 final historyLogs = signal(Queue<HistoryLog>());
