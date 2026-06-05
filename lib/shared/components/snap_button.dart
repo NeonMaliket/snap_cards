@@ -10,12 +10,14 @@ class SnapButton extends StatelessWidget {
     this.height = 150,
     required this.title,
     required this.onClick,
+    this.textStyle,
   });
 
   final String title;
   final Color color;
   final double width;
   final double height;
+  final TextStyle? textStyle;
   final Function() onClick;
 
   @override
@@ -29,11 +31,13 @@ class SnapButton extends StatelessWidget {
         height: height,
         child: Text(
           title,
-          style: GoogleFonts.indieFlower(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: color,
-          ),
+          style:
+              textStyle ??
+              GoogleFonts.indieFlower(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: color,
+              ),
         ),
       ),
     );

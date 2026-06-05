@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:snap_cards/features/features.dart';
-import 'package:snap_cards/features/quiz/components/quiz.dart';
+import 'package:snap_cards/features/quiz/model/quiz_model.dart';
 import 'package:snap_cards/features/quiz/quiz_history_page.dart';
+import 'package:snap_cards/features/quiz/quiz_re_take_page.dart';
 import 'package:snap_cards/features/quiz/quiz_result_page.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
 import 'package:snap_cards/shared/shared.dart';
@@ -20,8 +21,12 @@ class SnapCardsApplication extends StatelessWidget {
         '/': (_) => ExplorerPage(),
         '/quiz': (_) => QuizPage(),
         '/quiz/result': (_) => QuizResultPage(),
-        //TODO: fix with Page
-        '/quiz/re_take': (_) => Quiz(quizModel: lastQuiz.value!),
+        '/quiz/re_take': (ctx) {
+          final quiz =
+              ModalRoute.of(ctx)?.settings.arguments as QuizModel?;
+              // Add error page insted of "!"
+          return QuizReTakePage(quiz: quiz!);
+        },
         '/quiz/history': (_) => QuizHistoryPage(
           history: quizHistory.value,
         ),

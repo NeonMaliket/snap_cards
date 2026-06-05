@@ -18,17 +18,22 @@ class QuizHistoryPage extends StatelessWidget {
             itemCount: history.length,
             itemBuilder: (BuildContext context, int index) {
               final quiz = history[index];
-              return Container(
-                padding: .all(10),
-                decoration: decoration(Colors.grey),
-                child: Text(
-                  quiz.title,
-                  style: GoogleFonts.fredoka(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w200,
-                    color: Colors.white,
-                  ),
+              return SnapButton(
+                height: 50,
+                title: quiz.title,
+                color: Colors.grey,
+                textStyle: GoogleFonts.fredoka(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w200,
+                  color: Colors.white,
                 ),
+                onClick: () {
+                  Navigator.pushNamed(
+                    context,
+                    '/quiz/re_take',
+                    arguments: quiz,
+                  );
+                },
               );
             },
             separatorBuilder: (BuildContext context, int index) =>

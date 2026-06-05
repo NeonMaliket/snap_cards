@@ -9,7 +9,7 @@ class QuizResultPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final history = quizReport.value.toList();
+    final report = quizReport.value.toList();
     return Padding(
       padding: .symmetric(horizontal: 20),
       child: CustomScrollView(
@@ -17,10 +17,10 @@ class QuizResultPage extends StatelessWidget {
           const SliverSpacer(height: 50),
           const SliverHeader(title: 'Quiz Result'),
           SliverList.separated(
-            itemCount: history.length,
+            itemCount: report.length,
             itemBuilder: (BuildContext context, int index) {
               return HistoryItem(
-                report: history[index],
+                report: report[index],
               );
             },
             separatorBuilder: (BuildContext context, int index) =>
@@ -38,7 +38,11 @@ class QuizResultPage extends StatelessWidget {
               color: Colors.lightGreen,
               onClick: () {
                 if (lastQuiz.value != null) {
-                  Navigator.pushNamed(context, '/quiz/re_take');
+                  Navigator.pushNamed(
+                    context,
+                    '/quiz/re_take',
+                    arguments: lastQuiz.value,
+                  );
                 }
               },
             ),
