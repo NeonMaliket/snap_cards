@@ -94,13 +94,21 @@ class _QuizPageState extends State<QuizPage> {
         child: quiz.value.map(
           data: (QuizModel? model) {
             if (model == null) {
-              return Text('No data');
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                Navigator.pushNamed(context, '/error');
+              });
+              return SizedBox();
             }
             return Quiz(
               quizModel: model,
             );
           },
-          error: () => Text('Model generation error...'),
+          error: () {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              Navigator.pushNamed(context, '/error');
+            });
+            return SizedBox();
+          },
           loading: () => Text('Loading..'),
         ),
       ),
