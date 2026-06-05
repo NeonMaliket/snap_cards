@@ -19,7 +19,7 @@ class SnapCardsApplication extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       routes: {
-        '/': (_) => ExplorerPage(),
+        '/': (_) => Loader(),
         '/error': (_) => ErrorPage(),
         '/quiz': (_) => QuizPage(),
         '/quiz/result': (_) => QuizResultPage(),

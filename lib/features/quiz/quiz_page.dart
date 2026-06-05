@@ -4,6 +4,7 @@ import 'package:snap_cards/features/gemma/gemma_service.dart';
 import 'package:snap_cards/features/quiz/components/quiz.dart';
 import 'package:snap_cards/features/quiz/model/quiz_model.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
+import 'package:snap_cards/shared/components/loader.dart';
 
 final prompt = '''
     Create 10 academic quiz questions based on the provided content. Each question must have EXACTLY 3 answer options.
@@ -109,7 +110,7 @@ class _QuizPageState extends State<QuizPage> {
             });
             return SizedBox();
           },
-          loading: () => Text('Loading..'),
+          loading: () => const Loader(),
         ),
       ),
     );
