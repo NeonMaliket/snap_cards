@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:snap_cards/features/features.dart';
 import 'package:snap_cards/features/quiz/components/quiz.dart';
-import 'package:snap_cards/features/quiz/quiz_result.dart';
+import 'package:snap_cards/features/quiz/quiz_history_page.dart';
+import 'package:snap_cards/features/quiz/quiz_result_page.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
 import 'package:snap_cards/shared/shared.dart';
 
@@ -18,8 +19,12 @@ class SnapCardsApplication extends StatelessWidget {
       routes: {
         '/': (_) => ExplorerPage(),
         '/quiz': (_) => QuizPage(),
-        '/quiz_result': (_) => QuizResult(),
-        '/auiz/re_take': (_) => Quiz(quizModel: lastQuiz.value),
+        '/quiz/result': (_) => QuizResultPage(),
+        //TODO: fix with Page
+        '/quiz/re_take': (_) => Quiz(quizModel: lastQuiz.value!),
+        '/quiz/history': (_) => QuizHistoryPage(
+          history: quizHistory.value,
+        ),
       },
       pageRouteBuilder:
           <T>(RouteSettings settings, WidgetBuilder builder) {

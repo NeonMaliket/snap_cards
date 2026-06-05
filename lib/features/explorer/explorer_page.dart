@@ -1,10 +1,10 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:snap_cards/features/explorer/components/snap_button.dart';
 import 'package:snap_cards/features/gemma/components/instalation_progress.dart';
 import 'package:snap_cards/features/gemma/signals.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
+import 'package:snap_cards/shared/shared.dart';
 
 class ExplorerPage extends StatelessWidget {
   const ExplorerPage({super.key});
@@ -55,9 +55,7 @@ class ExplorerPage extends StatelessWidget {
                 width: 310,
                 height: 75,
                 onClick: () {
-                  if (historyLogs.value.isNotEmpty) {
-                    Navigator.pushNamed(context, '/quiz_result');
-                  }
+                  Navigator.pushNamed(context, '/quiz/history');
                 },
               ),
             ],

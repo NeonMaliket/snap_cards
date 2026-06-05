@@ -14,6 +14,7 @@ final prompt = '''
     Start your response with { and end with }
 
     Required structure:
+    - "title": string (5-7 words describing the quiz topic)
     - "questions": array of exactly 10 objects
     - Each question object must have:
       - "question": string (direct academic question, no references to images)
@@ -32,6 +33,7 @@ final prompt = '''
 
     Example:
     {
+      "title": "Software Design Patterns Quiz",
       "questions": [
         {
           "question": "What is the primary purpose of dependency injection?",
@@ -79,6 +81,7 @@ class _QuizPageState extends State<QuizPage> {
         jsonString,
       );
       lastQuiz.value = quizModel;
+      quizHistory.value = [...quizHistory.value, quizModel];
       return quizModel;
     }
     throw Exception('Bytes is null');
@@ -86,18 +89,20 @@ class _QuizPageState extends State<QuizPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: quiz.value.map(
-        data: (QuizModel? model) {
-          if (model == null) {
-            return Text('No data');
-          }
-          return Quiz(
-            quizModel: model,
-          );
-        },
-        error: () => Text('Model generation error...'),
-        loading: () => Text('Loading..'),
+    return SafeArea(
+      child: Center(
+        child: quiz.value.map(
+          data: (QuizModel? model) {
+            if (model == null) {
+              return Text('No data');
+            }
+            return Quiz(
+              quizModel: model,
+            );
+          },
+          error: () => Text('Model generation error...'),
+          loading: () => Text('Loading..'),
+        ),
       ),
     );
   }

@@ -1,7 +1,10 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:uuid/v4.dart';
+
 // {
+//  "title": "__title__"
 //  "questions": [
 //     {
 //        "question": "__generated_question__",
@@ -49,20 +52,31 @@ class QuizQuestion {
 }
 
 class QuizModel {
+  final String id;
+  final String title;
   final List<QuizQuestion> quesions;
 
-  QuizModel({required this.quesions});
+  QuizModel({
+    required this.id,
+    required this.title,
+    required this.quesions,
+  });
 
   factory QuizModel.fromJsonString(
     String jsonString,
   ) {
     final json = jsonDecode(jsonString) as Map<String, dynamic>;
+    final title = json['title'] as String;
     final questionsJson = json['questions'] as List;
     final questions = questionsJson
         .map((q) => QuizQuestion.fromJson(q as Map<String, dynamic>))
         .toList();
 
-    return QuizModel(quesions: questions);
+    return QuizModel(
+      title: title,
+      quesions: questions,
+      id: UuidV4().generate(),
+    );
   }
 
   @override
@@ -70,6 +84,6 @@ class QuizModel {
     final questionsStr = quesions
         .map((q) => q.toString())
         .join(',\n  ');
-    return 'QuizModel(\n  questions: [\n  $questionsStr\n  ]\n)';
+    return 'QuizModel(id: "$id", title: "$title", questions: [\n  $questionsStr\n])';
   }
 }

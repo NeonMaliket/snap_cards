@@ -1,11 +1,13 @@
 import 'dart:collection';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:signals/signals_hooks.dart';
 import 'package:snap_cards/features/quiz/components/quiz_card.dart';
-import 'package:snap_cards/features/quiz/model/history_log.dart';
 import 'package:snap_cards/features/quiz/model/quiz_model.dart';
+import 'package:snap_cards/features/quiz/model/quiz_report.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
+import 'package:snap_cards/shared/decoration.dart';
 
 class Quiz extends SignalStatefulWidget {
   const Quiz({super.key, required this.quizModel});
@@ -19,7 +21,7 @@ class Quiz extends SignalStatefulWidget {
 class _QuizState extends State<Quiz> {
   late final Signal<QuizQuestion> currentQuestion;
   final remainingQuestions = signal(Queue<QuizQuestion>());
-  final history = signal(Queue<HistoryLog>());
+  final report = signal(Queue<QuizReport>());
 
   @override
   void initState() {
@@ -32,40 +34,68 @@ class _QuizState extends State<Quiz> {
   @override
   Widget build(BuildContext context) {
     final question = currentQuestion.value;
-    return AnimatedSwitcher(
-      duration: Duration(milliseconds: 1300),
-      switchInCurve: Curves.easeIn,
-      switchOutCurve: Curves.fastOutSlowIn,
-      child: QuizCard(
-        key: ValueKey(question),
-        question: question,
-        onAnswer: (answer) => onAnswer(context, answer),
-        quesionIndex: widget.quizModel.quesions.indexOf(
-          currentQuestion.value,
+    return Column(
+      children: [
+        Padding(
+          padding: const .all(20),
+          child: Container(
+            decoration: decoration(Colors.amber),
+            padding: .all(20),
+            child: Text(
+              widget.quizModel.title,
+              style: GoogleFonts.fredoka(
+                fontSize: 20,
+                fontWeight: FontWeight.w300,
+                color: Colors.amber,
+              ),
+            ),
+          ),
         ),
-      ),
+        AnimatedSwitcher(
+          duration: Duration(milliseconds: 1300),
+          switchInCurve: Curves.easeIn,
+          switchOutCurve: Curves.fastOutSlowIn,
+          layoutBuilder: (currentChild, previousChildren) {
+            return Stack(
+              alignment: .topCenter,
+              children: <Widget>[
+                ...previousChildren,
+                ?currentChild,
+              ],
+            );
+          },
+          child: QuizCard(
+            key: ValueKey(question),
+            question: question,
+            onAnswer: (answer) => onAnswer(context, answer),
+            quesionIndex: widget.quizModel.quesions.indexOf(
+              currentQuestion.value,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
   void onAnswer(BuildContext context, String answer) {
     final questions = Queue.of(remainingQuestions.value);
-    final history = Queue.of(this.history.value);
+    final report = Queue.of(this.report.value);
 
     if (questions.isNotEmpty) {
-      history.add(
-        HistoryLog(
+      report.add(
+        QuizReport(
           answer: answer,
           question: questions.removeFirst(),
         ),
       );
-      this.history.value = history;
+      this.report.value = report;
 
       if (questions.isNotEmpty) {
         currentQuestion.value = questions.first;
         remainingQuestions.value = questions;
       } else {
-        historyLogs.value = history;
-        Navigator.pushNamed(context, '/quiz_result');
+        quizReport.value = report;
+        Navigator.pushNamed(context, '/quiz/result');
       }
     }
   }

@@ -18,57 +18,55 @@ class QuizCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 20,
-        ),
-        child: Column(
-          mainAxisAlignment: .center,
-          spacing: 100,
-          children: [
-            Container(
-              decoration: decoration(Colors.teal),
-              padding: .all(20),
-              child: Column(
-                children: [
-                  Text(
-                    '${quesionIndex + 1}/10',
-                    style: GoogleFonts.fredoka(
-                      fontSize: 25,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.green,
-                    ),
-                  ),
-                  Text(
-                    question.question,
-                    textAlign: .center,
-                    style: GoogleFonts.fredoka(
-                      fontSize: 25,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.amber,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            Column(
-              spacing: 10,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 20,
+      ),
+      child: Column(
+        mainAxisAlignment: .center,
+        spacing: 25,
+        children: [
+          Container(
+            decoration: decoration(Colors.teal),
+            padding: .all(20),
+            child: Column(
               children: [
-                for (String answer in question.answers)
-                  QuizAnswer(
-                    answer: answer,
-                    index: question.answers.indexOf(answer),
-                    onAnswer: () {
-                      onAnswer(answer);
-                    },
-                    isCorrect: question.isCorrectAnswer(answer),
+                Text(
+                  '${quesionIndex + 1}/10',
+                  style: GoogleFonts.fredoka(
+                    fontSize: 25,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.green,
                   ),
+                ),
+                Text(
+                  question.question,
+                  textAlign: .center,
+                  style: GoogleFonts.fredoka(
+                    fontSize: 25,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.amber,
+                  ),
+                ),
               ],
             ),
-          ],
-        ),
+          ),
+
+          Column(
+            spacing: 10,
+            children: [
+              for (String answer in question.answers)
+                QuizAnswer(
+                  answer: answer,
+                  index: question.answers.indexOf(answer),
+                  onAnswer: () {
+                    onAnswer(answer);
+                  },
+                  isCorrect: question.isCorrectAnswer(answer),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
