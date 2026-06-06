@@ -55,7 +55,9 @@ class ExplorerPage extends StatelessWidget {
                 width: 310,
                 height: 75,
                 onClick: () {
-                  Navigator.pushNamed(context, '/quiz/history');
+                  if (gemmaInstalled.value) {
+                    Navigator.pushNamed(context, '/quiz/history');
+                  }
                 },
               ),
             ],
@@ -91,7 +93,7 @@ class ExplorerPage extends StatelessWidget {
     List<String> allowedExtensions = const [],
     fileType = FileType.custom,
   }) async {
-    final result = await FilePicker.pickFiles(
+    final result = await FilePicker.platform.pickFiles(
       allowMultiple: false,
       type: fileType,
       allowedExtensions: allowedExtensions,

@@ -31,7 +31,7 @@ class GemmaService {
   }) async {
     final gemma = await FlutterGemma.getActiveModel(
       supportImage: true,
-      maxTokens: 2048,
+      maxTokens: 8192,
       preferredBackend: .cpu,
     );
 

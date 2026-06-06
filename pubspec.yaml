@@ -12,7 +12,7 @@ dependencies:
    cupertino_icons: ^1.0.8
    flutter_gemma: ^0.16.2
    google_fonts: ^8.1.0
-   file_picker: ^11.0.2
+   file_picker: ^10.3.7
    signals: ^7.1.0
    uuid: ^4.5.3
 
