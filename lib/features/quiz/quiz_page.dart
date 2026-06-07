@@ -1,3 +1,4 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:snap_cards/features/gemma/gemma_service.dart';
@@ -5,6 +6,7 @@ import 'package:snap_cards/features/quiz/components/quiz.dart';
 import 'package:snap_cards/features/quiz/model/quiz_model.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
 import 'package:snap_cards/shared/components/loader.dart';
+import 'package:snap_cards/src/bindings/bindings.dart';
 
 final prompt = '''
     Create 10 academic quiz questions based on the provided content. Each question must have EXACTLY 3 answer options.
@@ -60,33 +62,35 @@ final prompt = '''
     Remember: FIRST answer is always correct, correctAnswerIndex is always 0!
     ''';
 
+enum QuizFileType { pdf, img }
+
+class QuizParams {
+  final PlatformFile file;
+  final QuizFileType fileType;
+
+  QuizParams({required this.file, required this.fileType});
+}
+
 class QuizPage extends SignalStatefulWidget {
-  const QuizPage({super.key});
+  const QuizPage({
+    super.key,
+    required this.quizParams,
+  });
+
+  final QuizParams quizParams;
 
   @override
   State<QuizPage> createState() => _QuizPageState();
 }
 
 class _QuizPageState extends State<QuizPage> {
-  final quiz = futureSignal(() async {
-    final selected = selectedFiles.value.first;
+  late final FutureSignal<QuizModel> quiz;
 
-    final bytes = selected.bytes;
-    if (bytes != null) {
-      final jsonString = await GemmaService.instance.sendImage(
-        imageBytes: bytes,
-        message: prompt,
-      );
-
-      final quizModel = QuizModel.fromJsonString(
-        jsonString,
-      );
-      lastQuiz.value = quizModel;
-      quizHistory.value = [...quizHistory.value, quizModel];
-      return quizModel;
-    }
-    throw Exception('Bytes is null');
-  });
+  @override
+  void initState() {
+    super.initState();
+    quiz = futureSignal(parseSharedQuiz);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -114,5 +118,46 @@ class _QuizPageState extends State<QuizPage> {
         ),
       ),
     );
+  }
+
+  Future<QuizModel> parseSharedQuiz() async {
+    final params = widget.quizParams;
+    final String jsonString;
+
+    switch (params) {
+      case QuizParams(
+            fileType: .img,
+            file: final file,
+          )
+          when file.bytes != null:
+        jsonString = await GemmaService.instance.sendImage(
+          imageBytes: file.bytes!,
+          systemPrompt: prompt,
+        );
+
+      case QuizParams(
+            fileType: .pdf,
+            file: final file,
+          )
+          when file.bytes != null:
+        final parsedFuture = PdfContentSignal.rustSignalStream.first;
+        ParsePdfSignal(filePath: file.xFile.path).sendSignalToRust();
+        jsonString = await GemmaService.instance.sendText(
+          systemPrompt: prompt,
+          message: (await parsedFuture).message.content,
+        );
+
+      default:
+        throw Exception('Bytes is null');
+    }
+
+    final quizModel = QuizModel.fromJsonString(
+      jsonString,
+    );
+
+    lastQuiz.value = quizModel;
+    quizHistory.value = [...quizHistory.value, quizModel];
+
+    return quizModel;
   }
 }

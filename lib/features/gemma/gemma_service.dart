@@ -7,6 +7,7 @@ import 'package:snap_cards/gen/assets.gen.dart';
 class GemmaService {
   static final instance = GemmaService._();
   final model = Assets.ai.models.gemma4E2BIt;
+  final preferredBackend = PreferredBackend.cpu;
   GemmaService._();
 
   Future<void> install() async {
@@ -25,22 +26,49 @@ class GemmaService {
     gemmaInstalled.value = true;
   }
 
+  Future<String> sendText({
+    required String systemPrompt,
+    required String message,
+  }) async {
+    final gemma = await FlutterGemma.getActiveModel(
+      maxTokens: 8192,
+      preferredBackend: preferredBackend,
+    );
+
+    final chat = await gemma.createChat(
+      systemInstruction: systemPrompt,
+    );
+    await chat.addQueryChunk(
+      Message.text(
+        isUser: true,
+        text: message,
+      ),
+    );
+
+    final response = await chat.generateChatResponse();
+    if (response is TextResponse) {
+      return response.token;
+    }
+    return "";
+  }
+
   Future<String> sendImage({
     required Uint8List imageBytes,
-    required String message,
+    required String systemPrompt,
   }) async {
     final gemma = await FlutterGemma.getActiveModel(
       supportImage: true,
       maxTokens: 8192,
-      preferredBackend: .cpu,
+      preferredBackend: preferredBackend,
     );
 
-    final chat = await gemma.createChat();
+    final chat = await gemma.createChat(
+      systemInstruction: systemPrompt,
+    );
     await chat.addQueryChunk(
       Message.imageOnly(
         imageBytes: imageBytes,
         isUser: true,
-        text: message,
       ),
     );
 

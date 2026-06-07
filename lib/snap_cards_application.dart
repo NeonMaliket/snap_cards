@@ -21,7 +21,16 @@ class SnapCardsApplication extends StatelessWidget {
       routes: {
         '/': (_) => ExplorerPage(),
         '/error': (_) => ErrorPage(),
-        '/quiz': (_) => QuizPage(),
+        '/quiz': (ctx) {
+          final params =
+              ModalRoute.of(ctx)?.settings.arguments as QuizParams?;
+          if (params == null) {
+            return const ErrorPage();
+          }
+          return QuizPage(
+            quizParams: params,
+          );
+        },
         '/quiz/result': (_) => QuizResultPage(),
         '/quiz/re_take': (ctx) {
           final quiz =

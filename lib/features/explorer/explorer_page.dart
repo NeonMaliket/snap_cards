@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:snap_cards/features/gemma/components/instalation_progress.dart';
 import 'package:snap_cards/features/gemma/signals.dart';
+import 'package:snap_cards/features/quiz/quiz_page.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
 import 'package:snap_cards/shared/shared.dart';
 
@@ -75,7 +76,14 @@ class ExplorerPage extends StatelessWidget {
     );
     if (files != null && context.mounted) {
       selectedFiles.value = files;
-      await Navigator.pushNamed(context, '/quiz');
+      await Navigator.pushNamed(
+        context,
+        '/quiz',
+        arguments: QuizParams(
+          file: files.first,
+          fileType: .img,
+        ),
+      );
     }
   }
 
@@ -84,8 +92,14 @@ class ExplorerPage extends StatelessWidget {
       allowedExtensions: ['pdf'],
     );
     if (files != null && context.mounted) {
-      selectedFiles.value = files;
-      await Navigator.pushNamed(context, '/quiz');
+      await Navigator.pushNamed(
+        context,
+        '/quiz',
+        arguments: QuizParams(
+          file: files.first,
+          fileType: .pdf,
+        ),
+      );
     }
   }
 
