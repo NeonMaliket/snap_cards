@@ -90,6 +90,16 @@ class _QuizPageState extends State<QuizPage> {
   void initState() {
     super.initState();
     quiz = futureSignal(parseSharedQuiz);
+    effect(() {
+      final localQuiz = quiz.value;
+      localQuiz.map(
+        data: (QuizModel value) {
+          StoreQuizSignal(quiz: value.toEntity()).sendSignalToRust();
+        },
+        error: () {},
+        loading: () {},
+      );
+    });
   }
 
   @override
@@ -156,7 +166,7 @@ class _QuizPageState extends State<QuizPage> {
     );
 
     lastQuiz.value = quizModel;
-    quizHistory.value = [...quizHistory.value, quizModel];
+    StoreQuizSignal(quiz: quizModel.toEntity()).sendSignalToRust();
 
     return quizModel;
   }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:snap_cards/src/bindings/signals/signals.dart';
 import 'package:uuid/v4.dart';
 
 // {
@@ -49,6 +50,22 @@ class QuizQuestion {
       correctAnswerIndex: newCorrectIndex,
     );
   }
+
+  factory QuizQuestion.fromEntity(QuizQuestionEntity entity) {
+    return QuizQuestion(
+      question: entity.question,
+      answers: entity.answers,
+      correctAnswerIndex: entity.correctAnswerIndex,
+    );
+  }
+
+  QuizQuestionEntity toEntity() {
+    return QuizQuestionEntity(
+      question: question,
+      answers: answers,
+      correctAnswerIndex: correctAnswerIndex,
+    );
+  }
 }
 
 class QuizModel {
@@ -85,5 +102,25 @@ class QuizModel {
         .map((q) => q.toString())
         .join(',\n  ');
     return 'QuizModel(id: "$id", title: "$title", questions: [\n  $questionsStr\n])';
+  }
+
+  factory QuizModel.fromEntity(QuizModelEntity entity) {
+    return QuizModel(
+      id: entity.id,
+      title: entity.title,
+      quesions: entity.quesions.map(QuizQuestion.fromEntity).toList(),
+    );
+  }
+
+  QuizModelEntity toEntity() {
+    return QuizModelEntity(
+      id: id,
+      title: title,
+      quesions: quesions
+          .map(
+            (q) => q.toEntity(),
+          )
+          .toList(),
+    );
   }
 }

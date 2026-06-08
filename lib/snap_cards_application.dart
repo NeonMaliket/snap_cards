@@ -5,7 +5,6 @@ import 'package:snap_cards/features/quiz/model/quiz_model.dart';
 import 'package:snap_cards/features/quiz/quiz_history_page.dart';
 import 'package:snap_cards/features/quiz/quiz_re_take_page.dart';
 import 'package:snap_cards/features/quiz/quiz_result_page.dart';
-import 'package:snap_cards/features/quiz/signals.dart';
 import 'package:snap_cards/shared/shared.dart';
 
 class SnapCardsApplication extends StatelessWidget {
@@ -40,9 +39,7 @@ class SnapCardsApplication extends StatelessWidget {
           }
           return QuizReTakePage(quiz: quiz);
         },
-        '/quiz/history': (_) => QuizHistoryPage(
-          history: quizHistory.value,
-        ),
+        '/quiz/history': (_) => QuizHistoryPage(),
       },
       pageRouteBuilder:
           <T>(RouteSettings settings, WidgetBuilder builder) {
