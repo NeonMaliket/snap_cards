@@ -24,22 +24,27 @@ class QuizAnswer extends SignalStatefulWidget {
 class _QuizAnswerState extends State<QuizAnswer> {
   static final Color _defaultColor = Colors.blueGrey;
   final Signal<Color> _color = signal(_defaultColor);
+  late final EffectCleanup _effectCleanup;
 
   @override
   void initState() {
     super.initState();
-    effect(() {
+    _effectCleanup = effect(() {
       final color = _color.value;
       if (color != _defaultColor) {
         Future.delayed(
-          Duration(
-            milliseconds: 250,
-          ),
+          Duration(milliseconds: 250),
         ).then((_) {
           _color.value = _defaultColor;
         });
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _effectCleanup();
+    super.dispose();
   }
 
   @override
@@ -78,7 +83,7 @@ class _QuizAnswerState extends State<QuizAnswer> {
     );
   }
 
-  void onTap() async {
+  void onTap() {
     widget.onAnswer();
     _color.value = widget.isCorrect ? Colors.green : Colors.red;
   }

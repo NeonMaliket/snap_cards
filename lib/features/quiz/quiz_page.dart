@@ -32,14 +32,14 @@ class QuizPage extends SignalStatefulWidget {
 
 class _QuizPageState extends State<QuizPage> {
   late final FutureSignal<QuizModel> quiz;
+  late final EffectCleanup _effectCleanup;
 
   @override
   void initState() {
     super.initState();
     quiz = futureSignal(parseSharedQuiz);
-    effect(() {
-      final localQuiz = quiz.value;
-      localQuiz.map(
+    _effectCleanup = effect(() {
+      quiz.value.map(
         data: (QuizModel value) {
           StoreQuizSignal(quiz: value.toEntity()).sendSignalToRust();
         },
@@ -47,6 +47,13 @@ class _QuizPageState extends State<QuizPage> {
         loading: () {},
       );
     });
+  }
+
+  @override
+  void dispose() {
+    _effectCleanup();
+    quiz.dispose();
+    super.dispose();
   }
 
   @override
@@ -108,13 +115,8 @@ class _QuizPageState extends State<QuizPage> {
         throw Exception('Bytes is null');
     }
 
-    final quizModel = QuizModel.fromJsonString(
-      jsonString,
-    );
-
+    final quizModel = QuizModel.fromJsonString(jsonString);
     lastQuiz.value = quizModel;
-    StoreQuizSignal(quiz: quizModel.toEntity()).sendSignalToRust();
-
     return quizModel;
   }
 }

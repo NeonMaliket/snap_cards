@@ -11,19 +11,23 @@ class GemmaService {
   GemmaService._();
 
   Future<void> install() async {
-    await FlutterGemma.initialize();
+    try {
+      await FlutterGemma.initialize();
 
-    final gemma = FlutterGemma.installModel(
-      modelType: ModelType.gemma4,
-      fileType: ModelFileType.litertlm,
-    );
-    final fromAsset = gemma
-        .fromAsset(model)
-        .withProgress(
-          (progress) => instalationProgress.value = progress,
-        );
-    await fromAsset.install();
-    gemmaInstalled.value = true;
+      final gemma = FlutterGemma.installModel(
+        modelType: ModelType.gemma4,
+        fileType: ModelFileType.litertlm,
+      );
+      final fromAsset = gemma
+          .fromAsset(model)
+          .withProgress(
+            (progress) => instalationProgress.value = progress,
+          );
+      await fromAsset.install();
+      gemmaInstalled.value = true;
+    } catch (e) {
+      gemmaInstallError.value = e.toString();
+    }
   }
 
   Future<String> sendText({
@@ -49,7 +53,7 @@ class GemmaService {
     if (response is TextResponse) {
       return response.token;
     }
-    return "";
+    throw Exception('Unexpected response type: ${response.runtimeType}');
   }
 
   Future<String> sendImage({
@@ -76,6 +80,6 @@ class GemmaService {
     if (response is TextResponse) {
       return response.token;
     }
-    return "";
+    throw Exception('Unexpected response type: ${response.runtimeType}');
   }
 }

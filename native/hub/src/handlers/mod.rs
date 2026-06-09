@@ -30,7 +30,7 @@ pub async fn handle_parse_pdf_signal(State(_): State<AppState>, signal: ParsePdf
 }
 
 pub async fn handle_store_quiz_signal(State(state): State<AppState>, signal: StoreQuizSignal) {
-    let Ok(questions_json) = serde_json::to_string(&signal.quiz.quesions) else {
+    let Ok(questions_json) = serde_json::to_string(&signal.quiz.questions) else {
         return;
     };
     let result =
@@ -60,12 +60,12 @@ pub async fn handle_load_quiz_history_signal(
             let history = rows
                 .into_iter()
                 .filter_map(|row| {
-                    let quesions: Vec<QuizQuestionEntity> =
+                    let questions: Vec<QuizQuestionEntity> =
                         serde_json::from_str(row.get("questions")).ok()?;
                     Some(QuizModelEntity {
                         id: row.get("id"),
                         title: row.get("title"),
-                        quesions,
+                        questions,
                     })
                 })
                 .collect();

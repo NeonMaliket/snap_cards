@@ -12,38 +12,42 @@ class InstalationProgress extends SignalStatefulWidget {
 }
 
 class _InstalationProgressState extends State<InstalationProgress> {
-  late final FlutterComputed<double> progressWidth;
-
-  @override
-  void initState() {
-    super.initState();
-    progressWidth = computed(() {
-      final width = MediaQuery.of(context).size.width;
-      final progress = instalationProgress.value;
-      return width * ((progress + 10) / 100);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) {
         if (gemmaInstalled.value) {
-          return SizedBox(height: 40);
+          return const SizedBox(height: 40);
         }
+
+        final error = gemmaInstallError.value;
+        if (error != null) {
+          return Padding(
+            padding: .symmetric(horizontal: 20),
+            child: Text(
+              'Install failed: $error',
+              style: const TextStyle(color: Colors.red),
+              textAlign: TextAlign.center,
+            ),
+          );
+        }
+
+        final maxWidth = MediaQuery.of(context).size.width - 40;
+        final progress = instalationProgress.value;
+        final barWidth = (maxWidth * progress / 100).clamp(0.0, maxWidth);
+
         return Column(
           mainAxisAlignment: .center,
           children: [
-            Text('Model Installing'),
+            const Text('Model Installing'),
             Padding(
               padding: .symmetric(horizontal: 20),
-
               child: Container(
                 alignment: .center,
-                width: progressWidth.value,
+                width: barWidth,
                 height: 25,
                 decoration: decoration(Colors.purpleAccent),
-                child: Text("${instalationProgress.value}%"),
+                child: Text('$progress%'),
               ),
             ),
           ],

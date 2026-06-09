@@ -4,16 +4,6 @@ import 'dart:math';
 import 'package:snap_cards/src/bindings/signals/signals.dart';
 import 'package:uuid/v4.dart';
 
-// {
-//  "title": "__title__"
-//  "questions": [
-//     {
-//        "question": "__generated_question__",
-//        "answers": ["__answer_1__", "__answer_2__", "__answer_3__"],
-//        "correctAnswerIndex": __correct_answer_index__
-//     }
-//  ]
-// }
 class QuizQuestion {
   final String question;
   final List<String> answers;
@@ -71,36 +61,35 @@ class QuizQuestion {
 class QuizModel {
   final String id;
   final String title;
-  final List<QuizQuestion> quesions;
+  final List<QuizQuestion> questions;
 
   QuizModel({
     required this.id,
     required this.title,
-    required this.quesions,
+    required this.questions,
   });
 
-  factory QuizModel.fromJsonString(
-    String jsonString,
-  ) {
+  factory QuizModel.fromJsonString(String jsonString) {
     final json = jsonDecode(jsonString) as Map<String, dynamic>;
     final title = json['title'] as String;
     final questionsJson = json['questions'] as List;
+    if (questionsJson.isEmpty) {
+      throw Exception('Quiz has no questions');
+    }
     final questions = questionsJson
         .map((q) => QuizQuestion.fromJson(q as Map<String, dynamic>))
         .toList();
 
     return QuizModel(
       title: title,
-      quesions: questions,
+      questions: questions,
       id: UuidV4().generate(),
     );
   }
 
   @override
   String toString() {
-    final questionsStr = quesions
-        .map((q) => q.toString())
-        .join(',\n  ');
+    final questionsStr = questions.map((q) => q.toString()).join(',\n  ');
     return 'QuizModel(id: "$id", title: "$title", questions: [\n  $questionsStr\n])';
   }
 
@@ -108,7 +97,7 @@ class QuizModel {
     return QuizModel(
       id: entity.id,
       title: entity.title,
-      quesions: entity.quesions.map(QuizQuestion.fromEntity).toList(),
+      questions: entity.questions.map(QuizQuestion.fromEntity).toList(),
     );
   }
 
@@ -116,11 +105,7 @@ class QuizModel {
     return QuizModelEntity(
       id: id,
       title: title,
-      quesions: quesions
-          .map(
-            (q) => q.toEntity(),
-          )
-          .toList(),
+      questions: questions.map((q) => q.toEntity()).toList(),
     );
   }
 }

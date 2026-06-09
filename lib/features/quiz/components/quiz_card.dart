@@ -9,10 +9,12 @@ class QuizCard extends StatelessWidget {
     super.key,
     required this.question,
     required this.onAnswer,
-    required this.quesionIndex,
+    required this.questionIndex,
+    required this.totalQuestions,
   });
 
-  final int quesionIndex;
+  final int questionIndex;
+  final int totalQuestions;
   final QuizQuestion question;
   final void Function(String answer) onAnswer;
 
@@ -32,7 +34,7 @@ class QuizCard extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  '${quesionIndex + 1}/10',
+                  '${questionIndex + 1}/$totalQuestions',
                   style: GoogleFonts.fredoka(
                     fontSize: 25,
                     fontWeight: FontWeight.w500,
@@ -55,13 +57,11 @@ class QuizCard extends StatelessWidget {
           Column(
             spacing: 10,
             children: [
-              for (String answer in question.answers)
+              for (final (i, answer) in question.answers.indexed)
                 QuizAnswer(
                   answer: answer,
-                  index: question.answers.indexOf(answer),
-                  onAnswer: () {
-                    onAnswer(answer);
-                  },
+                  index: i,
+                  onAnswer: () => onAnswer(answer),
                   isCorrect: question.isCorrectAnswer(answer),
                 ),
             ],

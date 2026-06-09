@@ -27,7 +27,7 @@ class _QuizState extends State<Quiz> {
   void initState() {
     super.initState();
     remainingQuestions.value = Queue()
-      ..addAll(widget.quizModel.quesions);
+      ..addAll(widget.quizModel.questions);
     currentQuestion = signal(remainingQuestions.value.first);
   }
 
@@ -68,9 +68,10 @@ class _QuizState extends State<Quiz> {
             key: ValueKey(question),
             question: question,
             onAnswer: (answer) => onAnswer(context, answer),
-            quesionIndex: widget.quizModel.quesions.indexOf(
+            questionIndex: widget.quizModel.questions.indexOf(
               currentQuestion.value,
             ),
+            totalQuestions: widget.quizModel.questions.length,
           ),
         ),
       ],

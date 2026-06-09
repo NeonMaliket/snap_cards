@@ -12,5 +12,5 @@ pub struct QuizQuestionEntity {
 pub struct QuizModelEntity {
     pub id: String,
     pub title: String,
-    pub quesions: Vec<QuizQuestionEntity>,
+    pub questions: Vec<QuizQuestionEntity>,
 }
