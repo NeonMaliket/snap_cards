@@ -1,12 +1,11 @@
+use crate::entity::QuizModelEntity;
 use rinf::{DartSignal, RustSignal};
+use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize, DartSignal)]
 pub struct AppInitSignal {
     pub root: String,
 }
-use serde::{Deserialize, Serialize};
-
-use crate::entity::QuizModelEntity;
 
 #[derive(Deserialize, DartSignal)]
 pub struct ParsePdfSignal {

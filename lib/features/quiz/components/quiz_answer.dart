@@ -50,10 +50,7 @@ class _QuizAnswerState extends State<QuizAnswer> {
       color: Colors.white,
     );
     return AnimatedGestureDetector(
-      onTap: () async {
-        widget.onAnswer();
-        _color.value = widget.isCorrect ? Colors.green : Colors.red;
-      },
+      onTap: onTap,
       child: AnimatedContainer(
         duration: Duration(milliseconds: 350),
         padding: .all(10),
@@ -79,5 +76,10 @@ class _QuizAnswerState extends State<QuizAnswer> {
         ),
       ),
     );
+  }
+
+  void onTap() async {
+    widget.onAnswer();
+    _color.value = widget.isCorrect ? Colors.green : Colors.red;
   }
 }

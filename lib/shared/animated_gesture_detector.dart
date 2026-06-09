@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:signals/signals_hooks.dart';
 
-class AnimatedGestureDetector extends StatefulWidget {
+class AnimatedGestureDetector extends SignalStatefulWidget {
   const AnimatedGestureDetector({
     super.key,
     required this.child,
@@ -17,18 +18,18 @@ class AnimatedGestureDetector extends StatefulWidget {
 
 class _AnimatedGestureDetectorState
     extends State<AnimatedGestureDetector> {
-  bool _pressed = false;
+  final _pressed = signal(false);
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapUp: (_) => setState(() => _pressed = false),
-      onTapCancel: () => setState(() => _pressed = false),
+      onTapDown: (_) => _pressed.value = true,
+      onTapUp: (_) => _pressed.value = false,
+      onTapCancel: () => _pressed.value = false,
       onTap: widget.onTap,
       child: AnimatedScale(
-        scale: _pressed ? 0.93 : 1.0,
-        duration: _pressed
+        scale: _pressed.value ? 0.93 : 1.0,
+        duration: _pressed.value
             ? Duration.zero
             : const Duration(milliseconds: 150),
         curve: Curves.easeOut,

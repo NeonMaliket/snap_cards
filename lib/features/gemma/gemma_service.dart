@@ -7,7 +7,7 @@ import 'package:snap_cards/gen/assets.gen.dart';
 class GemmaService {
   static final instance = GemmaService._();
   final model = Assets.ai.models.gemma4E2BIt;
-  final preferredBackend = PreferredBackend.cpu;
+  final preferredBackend = PreferredBackend.gpu;
   GemmaService._();
 
   Future<void> install() async {
