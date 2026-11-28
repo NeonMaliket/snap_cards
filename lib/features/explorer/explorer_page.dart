@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:snap_cards/features/gemma/components/instalation_progress.dart';
-import 'package:snap_cards/features/gemma/signals.dart';
-import 'package:snap_cards/features/quiz/quiz_page.dart';
+import 'package:signals/signals_flutter.dart';
+import 'package:snap_cards/features/ai/components/instalation_progress.dart';
+import 'package:snap_cards/features/ai/installer.dart';
+import 'package:snap_cards/features/ai/signals.dart';
+import 'package:snap_cards/features/quiz/model/quiz_model.dart';
 import 'package:snap_cards/features/quiz/signals.dart';
 import 'package:snap_cards/shared/shared.dart';
 
@@ -40,12 +45,22 @@ class ExplorerPage extends StatelessWidget {
                       }
                     },
                   ),
-                  SnapButton(
-                    title: 'Photo',
-                    onClick: () {
-                      if (gemmaInstalled.value) {
-                        pickImage(context);
-                      }
+                  SignalBuilder(
+                    builder: (_) {
+                      final imagesSupported = activeAiService.value
+                          .supportsImages();
+                      return SnapButton(
+                        title: 'Photo',
+                        color: imagesSupported
+                            ? Colors.green
+                            : Colors.grey,
+                        onClick: () {
+                          if (gemmaInstalled.value &&
+                              imagesSupported) {
+                            pickImage(context);
+                          }
+                        },
+                      );
                     },
                   ),
                 ],
@@ -60,6 +75,57 @@ class ExplorerPage extends StatelessWidget {
                     Navigator.pushNamed(context, '/quiz/history');
                   }
                 },
+              ),
+              if (kDebugMode)
+                SnapButton(
+                  title: 'Catalog',
+                  color: Colors.purpleAccent,
+                  width: 310,
+                  height: 50,
+                  onClick: () {
+                    Navigator.pushNamed(context, '/catalog');
+                  },
+                ),
+              SignalBuilder(
+                builder: (_) {
+                  return SnapSwitch(
+                    title: 'Use Local Model',
+                    color: Colors.blue,
+                    value: useLocalAi.value,
+                    onChanged: (useLocalModel) {
+                      useLocalAi.value = useLocalModel;
+                      if (useLocalModel) {
+                        useGemma.value = false;
+                      }
+                      unawaited(install());
+                    },
+                  );
+                },
+              ),
+              SignalBuilder(
+                builder: (_) => SnapSwitch(
+                  title: 'Use Gemma',
+                  color: Colors.blue,
+                  value: useGemma.value,
+                  onChanged: (useGemmaModel) {
+                    useGemma.value = useGemmaModel;
+                    if (useGemmaModel) {
+                      useLocalAi.value = false;
+                    }
+                    unawaited(install());
+                  },
+                ),
+              ),
+              SignalBuilder(
+                builder: (_) => SnapSwitch(
+                  title: 'Use Gen UI',
+                  color: Colors.blue,
+                  value: useGenAi.value,
+                  onChanged: (useGenUi) {
+                    useGenAi.value = useGenUi;
+                    unawaited(install());
+                  },
+                ),
               ),
             ],
           ),
@@ -107,12 +173,10 @@ class ExplorerPage extends StatelessWidget {
     List<String> allowedExtensions = const [],
     fileType = FileType.custom,
   }) async {
-    final result = await FilePicker.platform.pickFiles(
-      allowMultiple: false,
+    final files = await FilePicker.pickFile(
       type: fileType,
       allowedExtensions: allowedExtensions,
-      withData: true,
     );
-    return result?.files;
+    return files == null ? [] : [files];
   }
 }

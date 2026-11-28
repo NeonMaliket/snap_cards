@@ -13,7 +13,7 @@ class MenuButton extends StatelessWidget {
       height: 50,
       color: Colors.teal,
       onClick: () {
-        Navigator.pushNamed(context, '/');
+        Navigator.popUntil(context, ModalRoute.withName('/'));
       },
     );
   }

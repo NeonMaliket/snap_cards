@@ -1,4 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:snap_cards/features/ai/signals.dart';
+import 'package:snap_cards/features/dynamic_quiz/catalog/catalog_gallery_page.dart';
+import 'package:snap_cards/features/dynamic_quiz/dynamic_quiz_page.dart';
 import 'package:snap_cards/features/error/error_page.dart';
 import 'package:snap_cards/features/features.dart';
 import 'package:snap_cards/features/quiz/model/quiz_model.dart';
@@ -26,9 +29,9 @@ class SnapCardsApplication extends StatelessWidget {
           if (params == null) {
             return const ErrorPage();
           }
-          return QuizPage(
-            quizParams: params,
-          );
+          return useGenAi.value
+              ? DynamicQuizPage(quizParams: params)
+              : QuizPage(quizParams: params);
         },
         '/quiz/result': (_) => QuizResultPage(),
         '/quiz/re_take': (ctx) {
@@ -40,6 +43,7 @@ class SnapCardsApplication extends StatelessWidget {
           return QuizReTakePage(quiz: quiz);
         },
         '/quiz/history': (_) => QuizHistoryPage(),
+        '/catalog': (_) => CatalogGalleryPage(),
       },
       pageRouteBuilder:
           <T>(RouteSettings settings, WidgetBuilder builder) {

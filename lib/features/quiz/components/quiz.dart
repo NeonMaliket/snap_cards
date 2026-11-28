@@ -36,43 +36,11 @@ class _QuizState extends State<Quiz> {
     final question = currentQuestion.value;
     return Column(
       children: [
-        Padding(
-          padding: const .all(20),
-          child: Container(
-            decoration: decoration(Colors.amber),
-            padding: .all(20),
-            child: Text(
-              widget.quizModel.title,
-              style: GoogleFonts.fredoka(
-                fontSize: 20,
-                fontWeight: FontWeight.w300,
-                color: Colors.amber,
-              ),
-            ),
-          ),
-        ),
-        AnimatedSwitcher(
-          duration: Duration(milliseconds: 1300),
-          switchInCurve: Curves.easeIn,
-          switchOutCurve: Curves.fastOutSlowIn,
-          layoutBuilder: (currentChild, previousChildren) {
-            return Stack(
-              alignment: .topCenter,
-              children: <Widget>[
-                ...previousChildren,
-                ?currentChild,
-              ],
-            );
-          },
-          child: QuizCard(
-            key: ValueKey(question),
-            question: question,
-            onAnswer: (answer) => onAnswer(context, answer),
-            questionIndex: widget.quizModel.questions.indexOf(
-              currentQuestion.value,
-            ),
-            totalQuestions: widget.quizModel.questions.length,
-          ),
+        QuizTitle(title: widget.quizModel.title),
+        QuizBody(
+          quizModel: widget.quizModel,
+          question: question,
+          onAnswer: onAnswer,
         ),
       ],
     );
@@ -96,8 +64,76 @@ class _QuizState extends State<Quiz> {
         remainingQuestions.value = questions;
       } else {
         quizReport.value = report;
-        Navigator.pushNamed(context, '/quiz/result');
+        Navigator.pushReplacementNamed(context, '/quiz/result');
       }
     }
+  }
+}
+
+class QuizTitle extends StatelessWidget {
+  const QuizTitle({
+    super.key,
+    required this.title,
+  });
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const .all(20),
+      child: Container(
+        decoration: decoration(Colors.amber),
+        padding: .all(20),
+        child: Text(
+          title,
+          style: GoogleFonts.fredoka(
+            fontSize: 20,
+            fontWeight: FontWeight.w300,
+            color: Colors.amber,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class QuizBody extends StatelessWidget {
+  const QuizBody({
+    super.key,
+    required this.quizModel,
+    required this.question,
+    required this.onAnswer,
+  });
+
+  final QuizModel quizModel;
+  final QuizQuestion question;
+  final Function(BuildContext context, String answer) onAnswer;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: Duration(milliseconds: 1300),
+      switchInCurve: Curves.easeIn,
+      switchOutCurve: Curves.fastOutSlowIn,
+      layoutBuilder: (currentChild, previousChildren) {
+        return Stack(
+          alignment: .topCenter,
+          children: <Widget>[
+            ...previousChildren,
+            ?currentChild,
+          ],
+        );
+      },
+      child: QuizCard(
+        key: ValueKey(question),
+        question: question,
+        onAnswer: (answer) => onAnswer(context, answer),
+        questionIndex: quizModel.questions.indexOf(
+          question,
+        ),
+        totalQuestions: quizModel.questions.length,
+      ),
+    );
   }
 }

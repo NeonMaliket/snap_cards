@@ -1,0 +1,15 @@
+### post-by-groq-url
+# @name post-by-groq-url
+# Requires `token` in .zed/http/http-client.env.json
+@GROQ_URL = http://localhost:8080
+POST {{GROQ_URL}}
+Accept: application/json
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "model": "",
+  "reasoning_effort": "",
+  "max_completion_tokens": "",
+  "messages": ""
+}

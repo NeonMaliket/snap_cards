@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:signals/signals_hooks.dart';
-import 'package:snap_cards/features/gemma/signals.dart';
+import 'package:snap_cards/features/ai/signals.dart';
 import 'package:snap_cards/shared/decoration.dart';
 
 class InstalationProgress extends SignalStatefulWidget {
@@ -32,9 +32,14 @@ class _InstalationProgressState extends State<InstalationProgress> {
           );
         }
 
-        final maxWidth = MediaQuery.of(context).size.width - 40;
+        final maxWidth = (MediaQuery.of(context).size.width - 40)
+            .clamp(0.0, double.infinity);
         final progress = instalationProgress.value;
-        final barWidth = (maxWidth * progress / 100).clamp(0.0, maxWidth);
+        const minBarWidth = 64.0;
+        final barWidth = (maxWidth * progress / 100).clamp(
+          minBarWidth.clamp(0.0, maxWidth),
+          maxWidth,
+        );
 
         return Column(
           mainAxisAlignment: .center,

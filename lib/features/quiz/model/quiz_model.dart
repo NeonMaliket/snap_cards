@@ -1,8 +1,19 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:snap_cards/src/bindings/signals/signals.dart';
 import 'package:uuid/v4.dart';
+
+enum QuizFileType { pdf, img }
+
+class QuizParams {
+  final PlatformFile file;
+  final QuizFileType fileType;
+
+  QuizParams({required this.file, required this.fileType});
+}
 
 class QuizQuestion {
   final String question;
@@ -70,6 +81,7 @@ class QuizModel {
   });
 
   factory QuizModel.fromJsonString(String jsonString) {
+    debugPrint('Model response:\n$jsonString');
     final json = jsonDecode(jsonString) as Map<String, dynamic>;
     final title = json['title'] as String;
     final questionsJson = json['questions'] as List;
@@ -89,7 +101,9 @@ class QuizModel {
 
   @override
   String toString() {
-    final questionsStr = questions.map((q) => q.toString()).join(',\n  ');
+    final questionsStr = questions
+        .map((q) => q.toString())
+        .join(',\n  ');
     return 'QuizModel(id: "$id", title: "$title", questions: [\n  $questionsStr\n])';
   }
 
@@ -97,7 +111,9 @@ class QuizModel {
     return QuizModel(
       id: entity.id,
       title: entity.title,
-      questions: entity.questions.map(QuizQuestion.fromEntity).toList(),
+      questions: entity.questions
+          .map(QuizQuestion.fromEntity)
+          .toList(),
     );
   }
 

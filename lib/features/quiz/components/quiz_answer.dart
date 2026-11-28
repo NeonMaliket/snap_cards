@@ -10,8 +10,12 @@ class QuizAnswer extends SignalStatefulWidget {
     required this.index,
     required this.onAnswer,
     required this.isCorrect,
+    this.showResult = true,
+    this.selected = false,
   });
 
+  final bool showResult;
+  final bool selected;
   final bool isCorrect;
   final int index;
   final String answer;
@@ -59,7 +63,7 @@ class _QuizAnswerState extends State<QuizAnswer> {
       child: AnimatedContainer(
         duration: Duration(milliseconds: 350),
         padding: .all(10),
-        decoration: decoration(_color.value),
+        decoration: decoration(_currentColor()),
         width: .infinity,
         child: Row(
           children: [
@@ -83,8 +87,17 @@ class _QuizAnswerState extends State<QuizAnswer> {
     );
   }
 
+  Color _currentColor() {
+    if (widget.showResult) {
+      return _color.value;
+    }
+    return widget.selected ? Colors.lightBlue : _defaultColor;
+  }
+
   void onTap() {
     widget.onAnswer();
-    _color.value = widget.isCorrect ? Colors.green : Colors.red;
+    if (widget.showResult) {
+      _color.value = widget.isCorrect ? Colors.green : Colors.red;
+    }
   }
 }
