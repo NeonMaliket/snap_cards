@@ -1,0 +1,36 @@
+spring:
+  config:
+    import: resources:theme.yml
+  application:
+    name: snap_cards
+  resilience:
+    enabled: true
+  ai:
+    tokenizer:
+      encoding: cl100k_base
+    model:
+      chat: anthropic
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        model: claude-haiku-5-5
+        cache-options:
+          strategy: system-and-tools
+  datasource:
+    url: sqlite:file:snap_cards.db
+    sqlite:
+      location: documents
+  data:
+    jdbc:
+      schema: create-drop
+  flutter:
+    app:
+      debug-banner: false
+    debug:
+      console:
+        enabled: true
+        panes: [logs, commands, signals]
+
+snap-cards:
+  pdf:
+    max-characters: 4000

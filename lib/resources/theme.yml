@@ -1,0 +1,109 @@
+spring:
+  flutter:
+    theme:
+      active: light
+      colors:
+        surface: black
+        on-surface: white
+      tokens:
+        message:
+          warning: amber
+          failure: red
+      background:
+        image:
+          source: assets/img/bg.jpg
+          fit: cover
+          opacity: 0.6
+      typography:
+        font-family: Fredoka
+        display-small: { font-family: Playwrite AT Guides, size: 40, weight: 500 }
+        headline-small: { font-family: Playwrite AT Guides, size: 20, weight: 500 }
+        title-large: { size: 25, weight: 500 }
+        title-medium: { size: 20, weight: 300 }
+        label-large: { font-family: Indie Flower, size: 20, weight: 700 }
+        body-large: { size: 18, weight: 200 }
+        body-medium: { size: 16, weight: 500 }
+      motion:
+        page-transition: { type: fade, duration: 500ms }
+      loaders:
+        quiz: { kind: bar, color: amber, track: { color: white, alpha: 15% }, width: 200, height: 4 }
+      styles:
+        pdf-button: &box
+          fill: { color: red, alpha: 20% }
+          border: red
+          text: red
+          accent: red
+          radius: 5
+          padding: 0
+          scale: { default: 1, pressed: 0.93 }
+          transition: 150ms ease-out
+        photo-button:
+          <<: *box
+          fill: { default: { color: green, alpha: 20% }, disabled: { color: grey, alpha: 20% } }
+          border: { default: green, disabled: grey }
+          text: { default: green, disabled: grey }
+        history-button:
+          <<: *box
+          fill: { color: amber, alpha: 20% }
+          border: amber
+          text: amber
+        go-button:
+          <<: *box
+          fill: { default: { color: lightGreen, alpha: 20% }, disabled: { color: blueGrey, alpha: 20% } }
+          border: { default: lightGreen, disabled: blueGrey }
+          text: { default: lightGreen, disabled: blueGrey }
+        model-option:
+          <<: *box
+          fill: { default: { color: grey, alpha: 20% }, selected: { color: lightBlue, alpha: 20% } }
+          border: { default: grey, selected: lightBlue }
+          text: { default: grey, selected: lightBlue }
+        menu-button:
+          <<: *box
+          fill: { color: teal, alpha: 20% }
+          border: teal
+          text: teal
+        history-item:
+          <<: *box
+          fill: { color: grey, alpha: 20% }
+          border: grey
+          text: white
+          accent: amber
+          padding: 12
+        answer:
+          <<: *box
+          fill: { default: { color: blueGrey, alpha: 20% }, selected: { color: lightBlue, alpha: 20% } }
+          border: { default: blueGrey, selected: lightBlue }
+          text: white
+          padding: 10
+          transition: 200ms ease-out
+        quiz-title:
+          <<: *box
+          fill: { color: amber, alpha: 20% }
+          border: amber
+          text: amber
+          padding: 20
+          scale: 1
+        quiz-card:
+          <<: *box
+          fill: { color: teal, alpha: 20% }
+          border: teal
+          text: amber
+          accent: green
+          padding: 20
+          scale: 1
+        result-correct:
+          <<: *box
+          fill: { color: green, alpha: 20% }
+          border: green
+          text: green
+          accent: yellow
+          padding: 20
+          scale: 1
+        result-wrong:
+          <<: *box
+          fill: { color: red, alpha: 20% }
+          border: red
+          text: red
+          accent: yellow
+          padding: 20
+          scale: 1
