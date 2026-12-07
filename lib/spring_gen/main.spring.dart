@@ -12,105 +12,108 @@
 
 import 'dart:async' as _i3;
 
+import 'package:flutter/src/animation/animation.dart' as _i9;
+import 'package:flutter/src/widgets/framework.dart' as _i8;
 import 'package:flutter/widgets.dart';
-import 'package:snap_cards/src/config/a2ui_configuration.dart' as _i32;
-import 'package:snap_cards/src/config/app_configuration.dart' as _i36;
-import 'package:snap_cards/src/data/entity/quiz_entity.dart' as _i30;
-import 'package:snap_cards/src/data/entity/quiz_generation_entity.dart' as _i28;
+import 'package:snap_cards/src/config/a2ui_configuration.dart' as _i34;
+import 'package:snap_cards/src/config/app_configuration.dart' as _i38;
+import 'package:snap_cards/src/data/entity/quiz_entity.dart' as _i32;
+import 'package:snap_cards/src/data/entity/quiz_generation_entity.dart' as _i30;
 import 'package:snap_cards/src/data/repository/quiz_generation_repository.dart'
-    as _i29;
-import 'package:snap_cards/src/data/repository/quiz_repository.dart' as _i31;
-import 'package:snap_cards/src/features/ai/apple_chat_model.dart' as _i39;
+    as _i31;
+import 'package:snap_cards/src/data/repository/quiz_repository.dart' as _i33;
+import 'package:snap_cards/src/features/ai/apple_chat_model.dart' as _i42;
 import 'package:snap_cards/src/features/ai/components/model_status.dart'
-    as _i16;
-import 'package:snap_cards/src/features/ai/gemma_chat_model.dart' as _i43;
-import 'package:snap_cards/src/features/ai/model_choice.dart' as _i23;
+    as _i19;
+import 'package:snap_cards/src/features/ai/gemma_chat_model.dart' as _i46;
+import 'package:snap_cards/src/features/ai/model_choice.dart' as _i25;
 import 'package:snap_cards/src/features/ai/pdf_tools.dart' as _i1;
 import 'package:snap_cards/src/features/dynamic_quiz/components/dynamic_quiz.dart'
-    as _i17;
+    as _i20;
 import 'package:snap_cards/src/features/dynamic_quiz/components/quiz_components.dart'
-    as _i34;
+    as _i36;
 import 'package:snap_cards/src/features/dynamic_quiz/dynamic_quiz_page.dart'
-    as _i58;
+    as _i61;
 import 'package:snap_cards/src/features/dynamic_quiz/quiz_selections.dart'
-    as _i26;
-import 'package:snap_cards/src/features/error/error_page.dart' as _i59;
-import 'package:snap_cards/src/features/explorer/explorer_page.dart' as _i60;
+    as _i28;
+import 'package:snap_cards/src/features/error/error_page.dart' as _i62;
+import 'package:snap_cards/src/features/explorer/explorer_page.dart' as _i63;
 import 'package:snap_cards/src/features/quiz/components/quiz_status.dart'
-    as _i18;
+    as _i21;
 import 'package:snap_cards/src/features/quiz/model/quiz_model.dart' as _i6;
-import 'package:snap_cards/src/features/quiz/quiz_history_page.dart' as _i56;
-import 'package:snap_cards/src/features/quiz/quiz_re_take_page.dart' as _i61;
-import 'package:snap_cards/src/features/quiz/quiz_result_page.dart' as _i62;
-import 'package:snap_cards/src/features/quiz/quiz_session.dart' as _i45;
+import 'package:snap_cards/src/features/quiz/quiz_history_page.dart' as _i59;
+import 'package:snap_cards/src/features/quiz/quiz_re_take_page.dart' as _i64;
+import 'package:snap_cards/src/features/quiz/quiz_result_page.dart' as _i65;
+import 'package:snap_cards/src/features/quiz/quiz_session.dart' as _i48;
 import 'package:snap_cards/src/features/quiz/service/quiz_generator.dart'
-    as _i46;
+    as _i49;
 import 'package:snap_cards/src/features/quiz/service/quiz_history.dart' as _i5;
-import 'package:snap_cards/src/features/quiz/service/quiz_results.dart' as _i50;
-import 'package:snap_cards/src/features/quiz/service/quiz_surface.dart' as _i51;
-import 'package:snap_cards/src/features/scene/road_billboards.dart' as _i52;
-import 'package:snap_cards/src/features/scene/synthwave_backdrop.dart' as _i55;
-import 'package:snap_cards/src/shared/glitch_transition.dart' as _i19;
-import 'package:snap_cards/src/shared/neon_backdrop.dart' as _i20;
-import 'package:snap_cards/src/shared/neon_text.dart' as _i21;
-import 'package:snap_cards/src/shared/neon_wave_loader.dart' as _i37;
-import 'package:snap_cards/src/shared/snap_box.dart' as _i22;
-import 'package:spring_boot_dart/spring_auto_configuration.dart' as _i67;
-import 'package:spring_boot_dart/spring_boot_dart.dart' as _i9;
-import 'package:spring_boot_dart/src/annotations.dart' as _i64;
-import 'package:spring_boot_dart/src/properties/boot_properties.dart' as _i7;
-import 'package:spring_boot_starter_ai/spring_auto_configuration.dart' as _i68;
+import 'package:snap_cards/src/features/quiz/service/quiz_results.dart' as _i53;
+import 'package:snap_cards/src/features/quiz/service/quiz_surface.dart' as _i54;
+import 'package:snap_cards/src/features/scene/road_billboards.dart' as _i55;
+import 'package:snap_cards/src/features/scene/synthwave_backdrop.dart' as _i58;
+import 'package:snap_cards/src/shared/content_transition_kind.dart' as _i39;
+import 'package:snap_cards/src/shared/glitch_transition.dart' as _i7;
+import 'package:snap_cards/src/shared/neon_backdrop.dart' as _i22;
+import 'package:snap_cards/src/shared/neon_text.dart' as _i23;
+import 'package:snap_cards/src/shared/neon_wave_loader.dart' as _i40;
+import 'package:snap_cards/src/shared/snap_box.dart' as _i24;
+import 'package:spring_boot_dart/spring_auto_configuration.dart' as _i70;
+import 'package:spring_boot_dart/spring_boot_dart.dart' as _i12;
+import 'package:spring_boot_dart/src/annotations.dart' as _i67;
+import 'package:spring_boot_dart/src/properties/boot_properties.dart' as _i10;
+import 'package:spring_boot_starter_ai/spring_auto_configuration.dart' as _i71;
 import 'package:spring_boot_starter_ai/src/chat/client/chat_client.dart'
-    as _i47;
-import 'package:spring_boot_starter_ai/src/chat/model/chat_model.dart' as _i41;
-import 'package:spring_boot_starter_ai/src/local/local_chat_model.dart' as _i40;
-import 'package:spring_boot_starter_ai/src/tokenizer/tokenizer.dart' as _i42;
-import 'package:spring_boot_starter_ai/src/tool/tool_annotations.dart' as _i44;
+    as _i50;
+import 'package:spring_boot_starter_ai/src/chat/model/chat_model.dart' as _i44;
+import 'package:spring_boot_starter_ai/src/local/local_chat_model.dart' as _i43;
+import 'package:spring_boot_starter_ai/src/tokenizer/tokenizer.dart' as _i45;
+import 'package:spring_boot_starter_ai/src/tool/tool_annotations.dart' as _i47;
 import 'package:spring_boot_starter_ai/src/tool/tool_callback.dart' as _i4;
 import 'package:spring_boot_starter_data/spring_auto_configuration.dart'
-    as _i10;
-import 'package:spring_boot_starter_data/spring_boot_starter_data.dart' as _i27;
-import 'package:spring_boot_starter_data/src/annotations.dart' as _i63;
-import 'package:spring_boot_starter_data/src/repository/repository.dart'
-    as _i38;
-import 'package:spring_boot_starter_data/src/transaction/transaction_definition.dart'
-    as _i49;
-import 'package:spring_boot_starter_flutter/spring_auto_configuration.dart'
-    as _i11;
-import 'package:spring_boot_starter_flutter/spring_boot_starter_flutter.dart';
-import 'package:spring_boot_starter_flutter/spring_boot_starter_flutter.dart'
-    as _i15;
-import 'package:spring_boot_starter_flutter_ai/spring_auto_configuration.dart'
-    as _i69;
-import 'package:spring_boot_starter_flutter_ai/src/a2ui_actions.dart' as _i35;
-import 'package:spring_boot_starter_flutter_ai/src/a2ui_catalog.dart' as _i48;
-import 'package:spring_boot_starter_flutter_ai/src/a2ui_component.dart' as _i33;
-import 'package:spring_boot_starter_flutter_navigation/spring_auto_configuration.dart'
-    as _i12;
-import 'package:spring_boot_starter_flutter_navigation/spring_boot_starter_flutter_navigation.dart'
-    as _i57;
-import 'package:spring_boot_starter_flutter_scene/spring_auto_configuration.dart'
     as _i13;
-import 'package:spring_boot_starter_flutter_scene/src/app/scene_customizer.dart'
-    as _i53;
-import 'package:spring_boot_starter_flutter_scene/src/materials/scene_materials.dart'
-    as _i54;
-import 'package:spring_boot_starter_flutter_signals/spring_auto_configuration.dart'
+import 'package:spring_boot_starter_data/spring_boot_starter_data.dart' as _i29;
+import 'package:spring_boot_starter_data/src/annotations.dart' as _i66;
+import 'package:spring_boot_starter_data/src/repository/repository.dart'
+    as _i41;
+import 'package:spring_boot_starter_data/src/transaction/transaction_definition.dart'
+    as _i52;
+import 'package:spring_boot_starter_flutter/spring_auto_configuration.dart'
     as _i14;
+import 'package:spring_boot_starter_flutter/spring_boot_starter_flutter.dart'
+    as _i18;
+import 'package:spring_boot_starter_flutter/spring_boot_starter_flutter.dart';
+import 'package:spring_boot_starter_flutter_ai/spring_auto_configuration.dart'
+    as _i72;
+import 'package:spring_boot_starter_flutter_ai/src/a2ui_actions.dart' as _i37;
+import 'package:spring_boot_starter_flutter_ai/src/a2ui_catalog.dart' as _i51;
+import 'package:spring_boot_starter_flutter_ai/src/a2ui_component.dart' as _i35;
+import 'package:spring_boot_starter_flutter_navigation/spring_auto_configuration.dart'
+    as _i15;
+import 'package:spring_boot_starter_flutter_navigation/spring_boot_starter_flutter_navigation.dart'
+    as _i60;
+import 'package:spring_boot_starter_flutter_scene/spring_auto_configuration.dart'
+    as _i16;
+import 'package:spring_boot_starter_flutter_scene/src/app/scene_customizer.dart'
+    as _i56;
+import 'package:spring_boot_starter_flutter_scene/src/materials/scene_materials.dart'
+    as _i57;
+import 'package:spring_boot_starter_flutter_signals/spring_auto_configuration.dart'
+    as _i17;
 import 'package:spring_boot_starter_flutter_signals/spring_boot_starter_flutter_signals.dart'
-    as _i24;
+    as _i26;
 import 'package:spring_boot_starter_flutter_signals/src/annotations.dart'
-    as _i25;
+    as _i27;
 import 'package:spring_boot_starter_logging/spring_auto_configuration.dart'
-    as _i70;
+    as _i73;
 import 'package:spring_boot_starter_logging/src/properties/logging_properties.dart'
-    as _i8;
+    as _i11;
 import 'package:spring_boot_starter_restclient/spring_auto_configuration.dart'
-    as _i71;
+    as _i74;
 import 'package:spring_core_dart/spring_core_dart.dart' as _i2;
-import 'package:sqlite3/sqlite3.dart' as _i66;
+import 'package:sqlite3/sqlite3.dart' as _i69;
 
-import 'main.spring.introspection.dart' as _i65;
+import 'main.spring.introspection.dart' as _i68;
 
 part 'main.spring.debug.dart';
 part 'main.spring.env.dart';
@@ -121,15 +124,15 @@ part 'theme.spring.keys.dart';
 /// Implements `QuizGenerationRepository`: `SimpleRepository` has the CRUD
 /// methods.
 class _$QuizGenerationRepositoryImpl
-    extends _i27.SimpleRepository<_i28.QuizGenerationEntity, String>
-    implements _i29.QuizGenerationRepository {
+    extends _i29.SimpleRepository<_i30.QuizGenerationEntity, String>
+    implements _i31.QuizGenerationRepository {
   _$QuizGenerationRepositoryImpl(super.operations);
 
   static _$QuizGenerationRepositoryImpl $create(_i2.DependencyResolver r) =>
       _$QuizGenerationRepositoryImpl(
         r
-            .dependency<_i27.RepositoryFactory>()
-            .operations<_i28.QuizGenerationEntity, String>(
+            .dependency<_i29.RepositoryFactory>()
+            .operations<_i30.QuizGenerationEntity, String>(
               r'QuizGenerationRepository',
             ),
       );
@@ -137,21 +140,21 @@ class _$QuizGenerationRepositoryImpl
 
 /// Implements `QuizRepository`: `SimpleRepository` has the CRUD methods.
 class _$QuizRepositoryImpl
-    extends _i27.SimpleRepository<_i30.QuizEntity, String>
-    implements _i31.QuizRepository {
+    extends _i29.SimpleRepository<_i32.QuizEntity, String>
+    implements _i33.QuizRepository {
   _$QuizRepositoryImpl(super.operations);
 
   static _$QuizRepositoryImpl $create(_i2.DependencyResolver r) =>
       _$QuizRepositoryImpl(
         r
-            .dependency<_i27.RepositoryFactory>()
-            .operations<_i30.QuizEntity, String>(r'QuizRepository'),
+            .dependency<_i29.RepositoryFactory>()
+            .operations<_i32.QuizEntity, String>(r'QuizRepository'),
       );
 }
 
 /// `A2uiConfiguration` whose `@Bean` methods return the beans of the container
 /// (full-mode `@Configuration`).
-class _$A2uiConfigurationConfiguration extends _i32.A2uiConfiguration {
+class _$A2uiConfigurationConfiguration extends _i34.A2uiConfiguration {
   _$A2uiConfigurationConfiguration(this._$beanFactory);
 
   final _i2.BeanFactory _$beanFactory;
@@ -159,107 +162,107 @@ class _$A2uiConfigurationConfiguration extends _i32.A2uiConfiguration {
   final _$arguments = <String, List<Object?>>{};
 
   @override
-  _i33.A2uiComponent<_i34.QuizComponent> quiz(_i26.QuizSelections selections) {
+  _i35.A2uiComponent<_i36.QuizComponent> quiz(_i28.QuizSelections selections) {
     final _$args = <Object?>[selections];
     this._$arguments[r'quiz'] = _$args;
     try {
       return (this._$beanFactory.getBeanByName(r'quiz')
-          as _i33.A2uiComponent<_i34.QuizComponent>);
+          as _i35.A2uiComponent<_i36.QuizComponent>);
     } finally {
       this._$arguments.remove(r'quiz');
     }
   }
 
-  _i33.A2uiComponent<_i34.QuizComponent> _$quiz(_i2.DependencyResolver r) {
+  _i35.A2uiComponent<_i36.QuizComponent> _$quiz(_i2.DependencyResolver r) {
     final _$args = this._$arguments.remove(r'quiz');
     if (_$args != null) {
-      return super.quiz((_$args[0] as _i26.QuizSelections));
+      return super.quiz((_$args[0] as _i28.QuizSelections));
     }
-    return super.quiz(r.dependency<_i26.QuizSelections>(name: r'selections'));
+    return super.quiz(r.dependency<_i28.QuizSelections>(name: r'selections'));
   }
 
   @override
-  _i33.A2uiComponent<_i34.QuizCardComponent> quizCard(
-    _i26.QuizSelections selections,
+  _i35.A2uiComponent<_i36.QuizCardComponent> quizCard(
+    _i28.QuizSelections selections,
   ) {
     final _$args = <Object?>[selections];
     this._$arguments[r'quizCard'] = _$args;
     try {
       return (this._$beanFactory.getBeanByName(r'quizCard')
-          as _i33.A2uiComponent<_i34.QuizCardComponent>);
+          as _i35.A2uiComponent<_i36.QuizCardComponent>);
     } finally {
       this._$arguments.remove(r'quizCard');
     }
   }
 
-  _i33.A2uiComponent<_i34.QuizCardComponent> _$quizCard(
+  _i35.A2uiComponent<_i36.QuizCardComponent> _$quizCard(
     _i2.DependencyResolver r,
   ) {
     final _$args = this._$arguments.remove(r'quizCard');
     if (_$args != null) {
-      return super.quizCard((_$args[0] as _i26.QuizSelections));
+      return super.quizCard((_$args[0] as _i28.QuizSelections));
     }
     return super.quizCard(
-      r.dependency<_i26.QuizSelections>(name: r'selections'),
+      r.dependency<_i28.QuizSelections>(name: r'selections'),
     );
   }
 
   @override
-  _i33.A2uiComponent<_i34.QuizAnswerComponent> quizAnswer(
-    _i26.QuizSelections selections,
+  _i35.A2uiComponent<_i36.QuizAnswerComponent> quizAnswer(
+    _i28.QuizSelections selections,
   ) {
     final _$args = <Object?>[selections];
     this._$arguments[r'quizAnswer'] = _$args;
     try {
       return (this._$beanFactory.getBeanByName(r'quizAnswer')
-          as _i33.A2uiComponent<_i34.QuizAnswerComponent>);
+          as _i35.A2uiComponent<_i36.QuizAnswerComponent>);
     } finally {
       this._$arguments.remove(r'quizAnswer');
     }
   }
 
-  _i33.A2uiComponent<_i34.QuizAnswerComponent> _$quizAnswer(
+  _i35.A2uiComponent<_i36.QuizAnswerComponent> _$quizAnswer(
     _i2.DependencyResolver r,
   ) {
     final _$args = this._$arguments.remove(r'quizAnswer');
     if (_$args != null) {
-      return super.quizAnswer((_$args[0] as _i26.QuizSelections));
+      return super.quizAnswer((_$args[0] as _i28.QuizSelections));
     }
     return super.quizAnswer(
-      r.dependency<_i26.QuizSelections>(name: r'selections'),
+      r.dependency<_i28.QuizSelections>(name: r'selections'),
     );
   }
 
   @override
-  _i35.A2uiActionHandler<_i34.PickAnswer> pickAnswer(
-    _i26.QuizSelections selections,
+  _i37.A2uiActionHandler<_i36.PickAnswer> pickAnswer(
+    _i28.QuizSelections selections,
   ) {
     final _$args = <Object?>[selections];
     this._$arguments[r'pickAnswer'] = _$args;
     try {
       return (this._$beanFactory.getBeanByName(r'pickAnswer')
-          as _i35.A2uiActionHandler<_i34.PickAnswer>);
+          as _i37.A2uiActionHandler<_i36.PickAnswer>);
     } finally {
       this._$arguments.remove(r'pickAnswer');
     }
   }
 
-  _i35.A2uiActionHandler<_i34.PickAnswer> _$pickAnswer(
+  _i37.A2uiActionHandler<_i36.PickAnswer> _$pickAnswer(
     _i2.DependencyResolver r,
   ) {
     final _$args = this._$arguments.remove(r'pickAnswer');
     if (_$args != null) {
-      return super.pickAnswer((_$args[0] as _i26.QuizSelections));
+      return super.pickAnswer((_$args[0] as _i28.QuizSelections));
     }
     return super.pickAnswer(
-      r.dependency<_i26.QuizSelections>(name: r'selections'),
+      r.dependency<_i28.QuizSelections>(name: r'selections'),
     );
   }
 }
 
 /// `AppConfiguration` whose `@Bean` methods return the beans of the container
 /// (full-mode `@Configuration`).
-class _$AppConfigurationConfiguration extends _i36.AppConfiguration {
+class _$AppConfigurationConfiguration extends _i38.AppConfiguration {
   _$AppConfigurationConfiguration(this._$beanFactory);
 
   final _i2.BeanFactory _$beanFactory;
@@ -306,12 +309,22 @@ const _$target7 = _i2.AopTarget(
   annotationTypes: [r'Service', r'Log'],
 );
 const _$target8 = _i2.AopTarget(
+  r'GlitchTransitionKind',
+  types: [r'GlitchTransitionKind', r'TransitionKind'],
+  annotations: [
+    _i2.Component(),
+    _i2.Log(),
+    _i39.ContentTransitionKind(r'glitch'),
+  ],
+  annotationTypes: [r'Component', r'Log', r'ContentTransitionKind'],
+);
+const _$target9 = _i2.AopTarget(
   r'MessagesProperties',
   types: [r'MessagesProperties'],
   annotations: [_i2.ConfigurationProperties(r'spring.messages')],
   annotationTypes: [r'ConfigurationProperties'],
 );
-const _$target9 = _i2.AopTarget(
+const _$target10 = _i2.AopTarget(
   r'LoggingProperties',
   types: [r'LoggingProperties'],
   annotations: [_i2.ConfigurationProperties(r'logging')],
@@ -323,38 +336,38 @@ Type _$typeOf<T>() => T;
 
 /// Beans found by `@ComponentScan` in `lib/`.
 _i2.BeanModule get $application {
-  _i15.ThemeLoaderKinds.register<NeonWaveLoaderProps>(
+  _i18.ThemeLoaderKinds.register<NeonWaveLoaderProps>(
     r'neon-wave',
-    painter: _i37.NeonWaveLoader(),
+    painter: _i40.NeonWaveLoader(),
     props: NeonWaveLoaderProps._,
     keys: NeonWaveLoaderProps.keys,
   );
   return _i2.BeanModule(
     r'application',
     [
-      _i2.BeanDefinition<_i32.A2uiConfiguration>(
+      _i2.BeanDefinition<_i34.A2uiConfiguration>(
         name: r'a2uiConfiguration',
         source: r'package:snap_cards/src/config/a2ui_configuration.dart#A2uiConfiguration',
         create: (r) => _$A2uiConfigurationConfiguration(r),
         annotations: const [_i2.Configuration()],
       ),
-      _i2.BeanDefinition<_i33.A2uiComponent<_i34.QuizComponent>>(
+      _i2.BeanDefinition<_i35.A2uiComponent<_i36.QuizComponent>>(
         name: r'quiz',
         source: r'package:snap_cards/src/config/a2ui_configuration.dart#A2uiConfiguration.quiz',
         types: const [
-          _i33.A2uiComponent<_i34.QuizComponent>,
-          _i33.A2uiComponent<Object>,
+          _i35.A2uiComponent<_i36.QuizComponent>,
+          _i35.A2uiComponent<Object>,
         ],
         factoryBeanName: r'a2uiConfiguration',
         factoryMethodName: r'quiz',
         dependencies: const [
           _i2.Dependency(
-            _i32.A2uiConfiguration,
+            _i34.A2uiConfiguration,
             qualifier: r'a2uiConfiguration',
           ),
-          _i2.Dependency(_i26.QuizSelections, name: r'selections'),
+          _i2.Dependency(_i28.QuizSelections, name: r'selections'),
         ],
-        create: (r) => (r.dependency<_i32.A2uiConfiguration>(
+        create: (r) => (r.dependency<_i34.A2uiConfiguration>(
           qualifier: r'a2uiConfiguration',
         ) as _$A2uiConfigurationConfiguration)._$quiz(r),
         annotations: const [_i2.Bean()],
@@ -408,23 +421,23 @@ _i2.BeanModule get $application {
           reason: r'A2uiComponent cannot be implemented by a generated class (it has private members, or is final, base or sealed) and implements no interface. Add an interface with the advised methods and inject the bean by it, or make its members public.',
         ),
       ),
-      _i2.BeanDefinition<_i33.A2uiComponent<_i34.QuizCardComponent>>(
+      _i2.BeanDefinition<_i35.A2uiComponent<_i36.QuizCardComponent>>(
         name: r'quizCard',
         source: r'package:snap_cards/src/config/a2ui_configuration.dart#A2uiConfiguration.quizCard',
         types: const [
-          _i33.A2uiComponent<_i34.QuizCardComponent>,
-          _i33.A2uiComponent<Object>,
+          _i35.A2uiComponent<_i36.QuizCardComponent>,
+          _i35.A2uiComponent<Object>,
         ],
         factoryBeanName: r'a2uiConfiguration',
         factoryMethodName: r'quizCard',
         dependencies: const [
           _i2.Dependency(
-            _i32.A2uiConfiguration,
+            _i34.A2uiConfiguration,
             qualifier: r'a2uiConfiguration',
           ),
-          _i2.Dependency(_i26.QuizSelections, name: r'selections'),
+          _i2.Dependency(_i28.QuizSelections, name: r'selections'),
         ],
-        create: (r) => (r.dependency<_i32.A2uiConfiguration>(
+        create: (r) => (r.dependency<_i34.A2uiConfiguration>(
           qualifier: r'a2uiConfiguration',
         ) as _$A2uiConfigurationConfiguration)._$quizCard(r),
         annotations: const [_i2.Bean()],
@@ -478,23 +491,23 @@ _i2.BeanModule get $application {
           reason: r'A2uiComponent cannot be implemented by a generated class (it has private members, or is final, base or sealed) and implements no interface. Add an interface with the advised methods and inject the bean by it, or make its members public.',
         ),
       ),
-      _i2.BeanDefinition<_i33.A2uiComponent<_i34.QuizAnswerComponent>>(
+      _i2.BeanDefinition<_i35.A2uiComponent<_i36.QuizAnswerComponent>>(
         name: r'quizAnswer',
         source: r'package:snap_cards/src/config/a2ui_configuration.dart#A2uiConfiguration.quizAnswer',
         types: const [
-          _i33.A2uiComponent<_i34.QuizAnswerComponent>,
-          _i33.A2uiComponent<Object>,
+          _i35.A2uiComponent<_i36.QuizAnswerComponent>,
+          _i35.A2uiComponent<Object>,
         ],
         factoryBeanName: r'a2uiConfiguration',
         factoryMethodName: r'quizAnswer',
         dependencies: const [
           _i2.Dependency(
-            _i32.A2uiConfiguration,
+            _i34.A2uiConfiguration,
             qualifier: r'a2uiConfiguration',
           ),
-          _i2.Dependency(_i26.QuizSelections, name: r'selections'),
+          _i2.Dependency(_i28.QuizSelections, name: r'selections'),
         ],
-        create: (r) => (r.dependency<_i32.A2uiConfiguration>(
+        create: (r) => (r.dependency<_i34.A2uiConfiguration>(
           qualifier: r'a2uiConfiguration',
         ) as _$A2uiConfigurationConfiguration)._$quizAnswer(r),
         annotations: const [_i2.Bean()],
@@ -548,23 +561,23 @@ _i2.BeanModule get $application {
           reason: r'A2uiComponent cannot be implemented by a generated class (it has private members, or is final, base or sealed) and implements no interface. Add an interface with the advised methods and inject the bean by it, or make its members public.',
         ),
       ),
-      _i2.BeanDefinition<_i35.A2uiActionHandler<_i34.PickAnswer>>(
+      _i2.BeanDefinition<_i37.A2uiActionHandler<_i36.PickAnswer>>(
         name: r'pickAnswer',
         source: r'package:snap_cards/src/config/a2ui_configuration.dart#A2uiConfiguration.pickAnswer',
         types: const [
-          _i35.A2uiActionHandler<_i34.PickAnswer>,
-          _i35.A2uiActionHandler<Object>,
+          _i37.A2uiActionHandler<_i36.PickAnswer>,
+          _i37.A2uiActionHandler<Object>,
         ],
         factoryBeanName: r'a2uiConfiguration',
         factoryMethodName: r'pickAnswer',
         dependencies: const [
           _i2.Dependency(
-            _i32.A2uiConfiguration,
+            _i34.A2uiConfiguration,
             qualifier: r'a2uiConfiguration',
           ),
-          _i2.Dependency(_i26.QuizSelections, name: r'selections'),
+          _i2.Dependency(_i28.QuizSelections, name: r'selections'),
         ],
-        create: (r) => (r.dependency<_i32.A2uiConfiguration>(
+        create: (r) => (r.dependency<_i34.A2uiConfiguration>(
           qualifier: r'a2uiConfiguration',
         ) as _$A2uiConfigurationConfiguration)._$pickAnswer(r),
         annotations: const [_i2.Bean()],
@@ -596,7 +609,7 @@ _i2.BeanModule get $application {
           reason: r'A2uiActionHandler cannot be implemented by a generated class (it has private members, or is final, base or sealed) and implements no interface. Add an interface with the advised methods and inject the bean by it, or make its members public.',
         ),
       ),
-      _i2.BeanDefinition<_i36.AppConfiguration>(
+      _i2.BeanDefinition<_i38.AppConfiguration>(
         name: r'appConfiguration',
         source: r'package:snap_cards/src/config/app_configuration.dart#AppConfiguration',
         create: (r) => _$AppConfigurationConfiguration(r),
@@ -610,10 +623,10 @@ _i2.BeanModule get $application {
         factoryMethodName: r'idGenerator',
         factoryMethodReturnType: _i2.IdGenerator,
         dependencies: const [
-          _i2.Dependency(_i36.AppConfiguration, qualifier: r'appConfiguration'),
+          _i2.Dependency(_i38.AppConfiguration, qualifier: r'appConfiguration'),
         ],
         create: (r) =>
-            ((r.dependency<_i36.AppConfiguration>(
+            ((r.dependency<_i38.AppConfiguration>(
                   qualifier: r'appConfiguration',
                 ) as _$AppConfigurationConfiguration)._$idGenerator(r)
                 as _i2.RandomIdGenerator),
@@ -622,56 +635,56 @@ _i2.BeanModule get $application {
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i29.QuizGenerationRepository>(
+      _i2.BeanDefinition<_i31.QuizGenerationRepository>(
         name: r'quizGenerationRepository',
         source: r'package:snap_cards/src/data/repository/quiz_generation_repository.dart#QuizGenerationRepository',
         types: const [
-          _i29.QuizGenerationRepository,
-          _i38.ListCrudRepository<_i28.QuizGenerationEntity, String>,
-          _i38.CrudRepository<_i28.QuizGenerationEntity, String>,
-          _i38.DataRepository<_i28.QuizGenerationEntity, String>,
-          _i38.ListCrudRepository<dynamic, dynamic>,
-          _i38.CrudRepository<dynamic, dynamic>,
-          _i38.DataRepository<dynamic, dynamic>,
+          _i31.QuizGenerationRepository,
+          _i41.ListCrudRepository<_i30.QuizGenerationEntity, String>,
+          _i41.CrudRepository<_i30.QuizGenerationEntity, String>,
+          _i41.DataRepository<_i30.QuizGenerationEntity, String>,
+          _i41.ListCrudRepository<dynamic, dynamic>,
+          _i41.CrudRepository<dynamic, dynamic>,
+          _i41.DataRepository<dynamic, dynamic>,
         ],
         create: (r) => _$QuizGenerationRepositoryImpl.$create(r),
         aopProxy: const _i2.AopProxyFactory.pruned(
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i31.QuizRepository>(
+      _i2.BeanDefinition<_i33.QuizRepository>(
         name: r'quizRepository',
         source: r'package:snap_cards/src/data/repository/quiz_repository.dart#QuizRepository',
         types: const [
-          _i31.QuizRepository,
-          _i38.ListCrudRepository<_i30.QuizEntity, String>,
-          _i38.CrudRepository<_i30.QuizEntity, String>,
-          _i38.DataRepository<_i30.QuizEntity, String>,
-          _i38.ListCrudRepository<dynamic, dynamic>,
-          _i38.CrudRepository<dynamic, dynamic>,
-          _i38.DataRepository<dynamic, dynamic>,
+          _i33.QuizRepository,
+          _i41.ListCrudRepository<_i32.QuizEntity, String>,
+          _i41.CrudRepository<_i32.QuizEntity, String>,
+          _i41.DataRepository<_i32.QuizEntity, String>,
+          _i41.ListCrudRepository<dynamic, dynamic>,
+          _i41.CrudRepository<dynamic, dynamic>,
+          _i41.DataRepository<dynamic, dynamic>,
         ],
         create: (r) => _$QuizRepositoryImpl.$create(r),
         aopProxy: const _i2.AopProxyFactory.pruned(
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i39.AppleChatModel>(
+      _i2.BeanDefinition<_i42.AppleChatModel>(
         name: r'appleChatModel',
         source: r'package:snap_cards/src/features/ai/apple_chat_model.dart#AppleChatModel',
         types: const [
-          _i39.AppleChatModel,
-          _i40.LocalChatModel,
-          _i41.ChatModel,
+          _i42.AppleChatModel,
+          _i43.LocalChatModel,
+          _i44.ChatModel,
           _i2.BeanFactoryAware,
           _i2.Aware,
         ],
         order: 1,
         dependencies: const [
-          _i2.Dependency(_i42.TokenCountEstimator, name: r'_estimator'),
+          _i2.Dependency(_i45.TokenCountEstimator, name: r'_estimator'),
         ],
-        create: (r) => _i39.AppleChatModel(
-          r.dependency<_i42.TokenCountEstimator>(name: r'_estimator'),
+        create: (r) => _i42.AppleChatModel(
+          r.dependency<_i45.TokenCountEstimator>(name: r'_estimator'),
         ),
         postConstruct: (bean) async {
           await bean.start();
@@ -684,13 +697,13 @@ _i2.BeanModule get $application {
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i43.GemmaChatModel>(
+      _i2.BeanDefinition<_i46.GemmaChatModel>(
         name: r'gemmaChatModel',
         source: r'package:snap_cards/src/features/ai/gemma_chat_model.dart#GemmaChatModel',
         types: const [
-          _i43.GemmaChatModel,
-          _i40.LocalChatModel,
-          _i41.ChatModel,
+          _i46.GemmaChatModel,
+          _i43.LocalChatModel,
+          _i44.ChatModel,
           _i2.BeanFactoryAware,
           _i2.Aware,
         ],
@@ -700,7 +713,7 @@ _i2.BeanModule get $application {
             r'asset:assets/ai/models/gemma-4-E2B-it.litertlm',
           ),
         ],
-        create: (r) => _i43.GemmaChatModel(
+        create: (r) => _i46.GemmaChatModel(
           r.value<_i2.Resource>(
             r'asset:assets/ai/models/gemma-4-E2B-it.litertlm',
           ),
@@ -716,22 +729,22 @@ _i2.BeanModule get $application {
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i23.ModelChoice>(
+      _i2.BeanDefinition<_i25.ModelChoice>(
         name: r'modelChoice',
         source:
             r'package:snap_cards/src/features/ai/model_choice.dart#ModelChoice',
         dependencies: const [
-          _i2.Dependency.collection(_i40.LocalChatModel, optional: true),
+          _i2.Dependency.collection(_i43.LocalChatModel, optional: true),
           _i2.Dependency(
-            _i41.ChatModel,
+            _i44.ChatModel,
             qualifier: r'anthropicChatModel',
             name: r'claude',
           ),
         ],
         create: (r) => _$ModelChoiceSignals(
-          r.optionalDependencyList<_i40.LocalChatModel>() ??
-              <_i40.LocalChatModel>[],
-          r.dependency<_i41.ChatModel>(
+          r.optionalDependencyList<_i43.LocalChatModel>() ??
+              <_i43.LocalChatModel>[],
+          r.dependency<_i44.ChatModel>(
             qualifier: r'anthropicChatModel',
             name: r'claude',
           ),
@@ -741,16 +754,16 @@ _i2.BeanModule get $application {
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i23.SelectedChatModel>(
+      _i2.BeanDefinition<_i25.SelectedChatModel>(
         name: r'selectedChatModel',
         source: r'package:snap_cards/src/features/ai/model_choice.dart#SelectedChatModel',
-        types: const [_i23.SelectedChatModel, _i41.ChatModel],
+        types: const [_i25.SelectedChatModel, _i44.ChatModel],
         primary: true,
         dependencies: const [
-          _i2.Dependency(_i23.ModelChoice, name: r'_choice'),
+          _i2.Dependency(_i25.ModelChoice, name: r'_choice'),
         ],
-        create: (r) => _i23.SelectedChatModel(
-          r.dependency<_i23.ModelChoice>(name: r'_choice'),
+        create: (r) => _i25.SelectedChatModel(
+          r.dependency<_i25.ModelChoice>(name: r'_choice'),
         ),
         annotations: const [_i2.Component(), _i2.Primary()],
         aopProxy: const _i2.AopProxyFactory.pruned(
@@ -806,7 +819,7 @@ _i2.BeanModule get $application {
             isFuture: true,
             invoke: _$invoke5,
             annotations: [
-              _i44.Tool(
+              _i47.Tool(
                 description:
                     r'The text of the PDF document the quiz is made from',
               ),
@@ -823,7 +836,7 @@ _i2.BeanModule get $application {
               parameterTypes: [r'ToolContext'],
               parameterNames: [r'context'],
               annotations: [
-                _i44.Tool(
+                _i47.Tool(
                   description:
                       r'The text of the PDF document the quiz is made from',
                 ),
@@ -835,7 +848,7 @@ _i2.BeanModule get $application {
               bean is _$PdfToolsProxy ? (bean..aopInvoker = invoker) : null,
         ),
       ),
-      _i2.BeanDefinition<_i26.QuizSelections>(
+      _i2.BeanDefinition<_i28.QuizSelections>(
         name: r'quizSelections',
         source: r'package:snap_cards/src/features/dynamic_quiz/quiz_selections.dart#QuizSelections',
         create: (r) => _$QuizSelectionsSignals(),
@@ -844,35 +857,35 @@ _i2.BeanModule get $application {
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i45.QuizSession>(
+      _i2.BeanDefinition<_i48.QuizSession>(
         name: r'quizSession',
         source: r'package:snap_cards/src/features/quiz/quiz_session.dart#QuizSession',
-        create: (r) => _i45.QuizSession(),
+        create: (r) => _i48.QuizSession(),
         annotations: const [_i2.Component()],
         aopProxy: const _i2.AopProxyFactory.pruned(
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i46.QuizGenerator>(
+      _i2.BeanDefinition<_i49.QuizGenerator>(
         name: r'quizGenerator',
         source: r'package:snap_cards/src/features/quiz/service/quiz_generator.dart#QuizGenerator',
         dependencies: const [
-          _i2.Dependency(_i47.ChatClientBuilder, name: r'builder'),
-          _i2.Dependency(_i48.A2uiCatalog, name: r'_catalog'),
+          _i2.Dependency(_i50.ChatClientBuilder, name: r'builder'),
+          _i2.Dependency(_i51.A2uiCatalog, name: r'_catalog'),
           _i2.Dependency(_i1.PdfTools, name: r'_pdfTools'),
           _i2.Dependency(_i2.ObjectMapper, name: r'_mapper'),
-          _i2.Dependency(_i23.ModelChoice, name: r'_models'),
+          _i2.Dependency(_i25.ModelChoice, name: r'_models'),
           _i2.Dependency.value(r'resources:prompts/quiz-system.st'),
           _i2.Dependency.value(r'resources:prompts/quiz-user.st'),
           _i2.Dependency.value(r'resources:prompts/quiz-image-system.st'),
           _i2.Dependency.value(r'resources:prompts/quiz-image-user.st'),
         ],
-        create: (r) => _i46.QuizGenerator(
-          r.dependency<_i47.ChatClientBuilder>(name: r'builder'),
-          r.dependency<_i48.A2uiCatalog>(name: r'_catalog'),
+        create: (r) => _i49.QuizGenerator(
+          r.dependency<_i50.ChatClientBuilder>(name: r'builder'),
+          r.dependency<_i51.A2uiCatalog>(name: r'_catalog'),
           r.dependency<_i1.PdfTools>(name: r'_pdfTools'),
           r.dependency<_i2.ObjectMapper>(name: r'_mapper'),
-          r.dependency<_i23.ModelChoice>(name: r'_models'),
+          r.dependency<_i25.ModelChoice>(name: r'_models'),
           r.value<_i2.Resource>(r'resources:prompts/quiz-system.st'),
           r.value<_i2.Resource>(r'resources:prompts/quiz-user.st'),
           r.value<_i2.Resource>(r'resources:prompts/quiz-image-system.st'),
@@ -887,12 +900,12 @@ _i2.BeanModule get $application {
         name: r'quizHistory',
         source: r'package:snap_cards/src/features/quiz/service/quiz_history.dart#QuizHistory',
         dependencies: const [
-          _i2.Dependency(_i31.QuizRepository, name: r'_quizzes'),
-          _i2.Dependency(_i29.QuizGenerationRepository, name: r'_generations'),
+          _i2.Dependency(_i33.QuizRepository, name: r'_quizzes'),
+          _i2.Dependency(_i31.QuizGenerationRepository, name: r'_generations'),
         ],
         create: (r) => _$QuizHistoryProxy(
-          r.dependency<_i31.QuizRepository>(name: r'_quizzes'),
-          r.dependency<_i29.QuizGenerationRepository>(name: r'_generations'),
+          r.dependency<_i33.QuizRepository>(name: r'_quizzes'),
+          r.dependency<_i31.QuizGenerationRepository>(name: r'_generations'),
         ),
         annotations: const [_i2.Service(), _i2.Log()],
         aopProxy: _i2.AopProxyFactory.subclass(
@@ -903,7 +916,7 @@ _i2.BeanModule get $application {
               returnType: r'Future',
               parameterTypes: [r'QuizModel'],
               parameterNames: [r'quiz'],
-              annotations: [_i49.Transactional()],
+              annotations: [_i52.Transactional()],
               annotationTypes: [r'Transactional'],
             ),
           ],
@@ -912,17 +925,17 @@ _i2.BeanModule get $application {
               bean is _$QuizHistoryProxy ? (bean..aopInvoker = invoker) : null,
         ),
       ),
-      _i2.BeanDefinition<_i50.QuizResults>(
+      _i2.BeanDefinition<_i53.QuizResults>(
         name: r'quizResults',
         source: r'package:snap_cards/src/features/quiz/service/quiz_results.dart#QuizResults',
         dependencies: const [
-          _i2.Dependency(_i45.QuizSession, name: r'_session'),
+          _i2.Dependency(_i48.QuizSession, name: r'_session'),
           _i2.Dependency(_i5.QuizHistory, name: r'_history'),
           _i2.Dependency(_i2.IdGenerator, name: r'_ids'),
           _i2.Dependency(_i2.ApplicationEventPublisher, name: r'_events'),
         ],
-        create: (r) => _i50.QuizResults(
-          r.dependency<_i45.QuizSession>(name: r'_session'),
+        create: (r) => _i53.QuizResults(
+          r.dependency<_i48.QuizSession>(name: r'_session'),
           r.dependency<_i5.QuizHistory>(name: r'_history'),
           r.dependency<_i2.IdGenerator>(name: r'_ids'),
           r.dependency<_i2.ApplicationEventPublisher>(name: r'_events'),
@@ -932,138 +945,175 @@ _i2.BeanModule get $application {
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i51.QuizSurface>(
+      _i2.BeanDefinition<_i54.QuizSurface>(
         name: r'quizSurface',
         source: r'package:snap_cards/src/features/quiz/service/quiz_surface.dart#QuizSurface',
         dependencies: const [
-          _i2.Dependency(_i48.A2uiCatalog, name: r'_catalog'),
+          _i2.Dependency(_i51.A2uiCatalog, name: r'_catalog'),
         ],
         create: (r) =>
-            _i51.QuizSurface(r.dependency<_i48.A2uiCatalog>(name: r'_catalog')),
+            _i54.QuizSurface(r.dependency<_i51.A2uiCatalog>(name: r'_catalog')),
         annotations: const [_i2.Service(), _i2.Log()],
         aopProxy: const _i2.AopProxyFactory.pruned(
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i52.RoadBillboards>(
+      _i2.BeanDefinition<_i55.RoadBillboards>(
         name: r'roadBillboards',
         source: r'package:snap_cards/src/features/scene/road_billboards.dart#RoadBillboards',
-        types: const [_i52.RoadBillboards, _i53.SceneCustomizer],
+        types: const [_i55.RoadBillboards, _i56.SceneCustomizer],
         order: 2,
         dependencies: const [
           _i2.Dependency(_i2.ResourcePatternResolver, name: r'_resources'),
-          _i2.Dependency.provider(_i54.SceneMaterials, name: r'_materials'),
+          _i2.Dependency.provider(_i57.SceneMaterials, name: r'_materials'),
         ],
-        create: (r) => _i52.RoadBillboards(
+        create: (r) => _i55.RoadBillboards(
           r.dependency<_i2.ResourcePatternResolver>(name: r'_resources'),
-          r.provider<_i54.SceneMaterials>(name: r'_materials'),
+          r.provider<_i57.SceneMaterials>(name: r'_materials'),
         ),
         annotations: const [_i2.Component(), _i2.Order(2)],
         aopProxy: const _i2.AopProxyFactory.pruned(
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i55.SynthwaveBackdrop>(
+      _i2.BeanDefinition<_i58.SynthwaveBackdrop>(
         name: r'synthwaveBackdrop',
         source: r'package:snap_cards/src/features/scene/synthwave_backdrop.dart#SynthwaveBackdrop',
-        types: const [_i55.SynthwaveBackdrop, _i53.SceneCustomizer],
-        create: (r) => _i55.SynthwaveBackdrop(),
+        types: const [_i58.SynthwaveBackdrop, _i56.SceneCustomizer],
+        create: (r) => _i58.SynthwaveBackdrop(),
         annotations: const [_i2.Component()],
         aopProxy: const _i2.AopProxyFactory.pruned(
           knownAdvisors: _$knownAdvisors4,
         ),
       ),
-      _i2.BeanDefinition<_i15.SpringWidgetBindings>(
+      _i2.BeanDefinition<_i39.ContentTransitionKindRegistrar>(
+        name: r'contentTransitionKindRegistrar',
+        source: r'package:snap_cards/src/shared/content_transition_kind.dart#ContentTransitionKindRegistrar',
+        types: const [
+          _i39.ContentTransitionKindRegistrar,
+          _i2.BeanFactoryPostProcessor,
+        ],
+        create: (r) => _i39.ContentTransitionKindRegistrar(),
+        annotations: const [_i2.Component()],
+      ),
+      _i2.BeanDefinition<_i7.GlitchTransitionKind>(
+        name: r'glitchTransitionKind',
+        source: r'package:snap_cards/src/shared/glitch_transition.dart#GlitchTransitionKind',
+        types: const [_i7.GlitchTransitionKind, _i39.TransitionKind],
+        create: (r) => _$GlitchTransitionKindProxy(),
+        annotations: const [
+          _i2.Component(),
+          _i2.Log(),
+          _i39.ContentTransitionKind(r'glitch'),
+        ],
+        aopProxy: _i2.AopProxyFactory.subclass(
+          signatures: const [
+            _i2.MethodSignature.of(
+              r'build',
+              _$target8,
+              declaringType: r'TransitionKind',
+              declaringTypes: [r'GlitchTransitionKind', r'TransitionKind'],
+              returnType: r'Widget',
+              parameterTypes: [r'Widget', r'Animation'],
+              parameterNames: [r'child', r'animation'],
+            ),
+          ],
+          advise: (bean, invoker) => bean is _$GlitchTransitionKindProxy
+              ? (bean..aopInvoker = invoker)
+              : null,
+        ),
+      ),
+      _i2.BeanDefinition<_i18.SpringWidgetBindings>(
         name: r'flutterSpringWidgetBindings#application',
         source: r'package:spring_boot_starter_flutter/spring_boot_starter_flutter.dart#SpringWidgetBindings',
         autowireCandidate: false,
-        create: (r) => _i15.SpringWidgetBindings([
-          _i15.SpringWidgetBinding(
+        create: (r) => _i18.SpringWidgetBindings([
+          _i18.SpringWidgetBinding(
             widget: r'package:snap_cards/src/features/dynamic_quiz/components/dynamic_quiz.dart#_DynamicQuizState',
-            beans: _i17.DynamicQuizBeans,
+            beans: _i20.DynamicQuizBeans,
             types: const [
-              _i46.QuizGenerator,
-              _i51.QuizSurface,
-              _i26.QuizSelections,
-              _i50.QuizResults,
+              _i49.QuizGenerator,
+              _i54.QuizSurface,
+              _i28.QuizSelections,
+              _i53.QuizResults,
             ],
             resolve: (f) => (
-              _i15.SpringWidgetBinding.bean<_i46.QuizGenerator>(f),
-              _i15.SpringWidgetBinding.bean<_i51.QuizSurface>(f),
-              _i15.SpringWidgetBinding.bean<_i26.QuizSelections>(f),
-              _i15.SpringWidgetBinding.bean<_i50.QuizResults>(f),
+              _i18.SpringWidgetBinding.bean<_i49.QuizGenerator>(f),
+              _i18.SpringWidgetBinding.bean<_i54.QuizSurface>(f),
+              _i18.SpringWidgetBinding.bean<_i28.QuizSelections>(f),
+              _i18.SpringWidgetBinding.bean<_i53.QuizResults>(f),
             ),
             values: (r) {
               final v =
                   (r
                       as (
-                        _i46.QuizGenerator,
-                        _i51.QuizSurface,
-                        _i26.QuizSelections,
-                        _i50.QuizResults,
+                        _i49.QuizGenerator,
+                        _i54.QuizSurface,
+                        _i28.QuizSelections,
+                        _i53.QuizResults,
                       ));
               return [v.$1, v.$2, v.$3, v.$4];
             },
           ),
-          _i15.SpringWidgetBinding(
+          _i18.SpringWidgetBinding(
             widget: r'package:snap_cards/src/features/quiz/quiz_history_page.dart#_QuizHistoryPageState',
-            beans: _i56.QuizHistoryPageBeans,
+            beans: _i59.QuizHistoryPageBeans,
             types: const [_i5.QuizHistory],
             resolve: (f) =>
-                (_i15.SpringWidgetBinding.bean<_i5.QuizHistory>(f),),
+                (_i18.SpringWidgetBinding.bean<_i5.QuizHistory>(f),),
             values: (r) {
               final v = (r as (_i5.QuizHistory,));
               return [v.$1];
             },
           ),
-          _i15.SpringWidgetBinding(
+          _i18.SpringWidgetBinding(
             widget: r'package:snap_cards/src/features/quiz/quiz_result_page.dart#QuizResultPage',
-            beans: _$typeOf<(_i45.QuizSession,)>(),
-            types: const [_i45.QuizSession],
+            beans: _$typeOf<(_i48.QuizSession,)>(),
+            types: const [_i48.QuizSession],
             resolve: (f) =>
-                (_i15.SpringWidgetBinding.bean<_i45.QuizSession>(f),),
+                (_i18.SpringWidgetBinding.bean<_i48.QuizSession>(f),),
             values: (r) {
-              final v = (r as (_i45.QuizSession,));
+              final v = (r as (_i48.QuizSession,));
               return [v.$1];
             },
           ),
         ]),
       ),
-      _i2.BeanDefinition<_i57.ScreenRoutes>(
+      _i2.BeanDefinition<_i60.ScreenRoutes>(
         name: r'screenRoutes#application',
         source: r'package:spring_boot_starter_flutter_navigation/spring_boot_starter_flutter_navigation.dart#ScreenRoutes',
-        create: (r) => _i57.ScreenRoutes.route(source: r'application')
+        create: (r) => _i60.ScreenRoutes.route(source: r'application')
             .screen(
               r'/quiz',
-              (r) => const _i58.DynamicQuizPage(),
+              (r) => const _i61.DynamicQuizPage(),
               name: r'dynamic-quiz-page',
               params: {r'file': String, r'type': String},
               source: r'package:snap_cards/src/features/dynamic_quiz/dynamic_quiz_page.dart#DynamicQuizPage',
             )
-            .notFound((r) => const _i59.ErrorPage())
+            .notFound((r) => const _i62.ErrorPage())
             .screen(
               r'/',
-              (r) => const _i60.ExplorerPage(),
+              (r) => const _i63.ExplorerPage(),
               name: r'explorer-page',
               title: r'Snap Cards',
               source: r'package:snap_cards/src/features/explorer/explorer_page.dart#ExplorerPage',
             )
             .screen(
               r'/history',
-              (r) => const _i56.QuizHistoryPage(),
+              (r) => const _i59.QuizHistoryPage(),
               name: r'quiz-history-page',
               source: r'package:snap_cards/src/features/quiz/quiz_history_page.dart#QuizHistoryPage',
             )
             .screen(
               r'/retake',
-              (r) => const _i61.QuizReTakePage(),
+              (r) => const _i64.QuizReTakePage(),
               name: r'quiz-re-take-page',
               extra: _i6.QuizModel,
               source: r'package:snap_cards/src/features/quiz/quiz_re_take_page.dart#QuizReTakePage',
             )
             .screen(
               r'/result',
-              (r) => const _i62.QuizResultPage(),
+              (r) => const _i65.QuizResultPage(),
               name: r'quiz-result-page',
               source: r'package:snap_cards/src/features/quiz/quiz_result_page.dart#QuizResultPage',
             )
@@ -1072,54 +1122,54 @@ _i2.BeanModule get $application {
       if (!const bool.fromEnvironment('dart.vm.product') &&
           !const bool.fromEnvironment('dart.vm.profile'))
         ..._$debugWidgetFields,
-      _i2.BeanDefinition<_i27.EntityIntrospections>(
+      _i2.BeanDefinition<_i29.EntityIntrospections>(
         name: r'entityIntrospections#application',
         source: r'package:spring_boot_starter_data#EntityIntrospections',
-        types: const [_i27.EntityIntrospections],
-        create: (r) => _i27.EntityIntrospections([
-          _i27.EntityIntrospection<_i30.QuizEntity>(
+        types: const [_i29.EntityIntrospections],
+        create: (r) => _i29.EntityIntrospections([
+          _i29.EntityIntrospection<_i32.QuizEntity>(
             r'QuizEntity',
             const [
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'id',
                 _i2.ClassType<String>(),
-                annotations: [_i63.Id()],
+                annotations: [_i66.Id()],
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'title',
                 _i2.ClassType<String>(),
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'questions',
                 _i2.ListType<_i6.QuizQuestion>(
                   _i2.ClassType<_i6.QuizQuestion>(),
                 ),
-                annotations: [_i63.Json()],
+                annotations: [_i66.Json()],
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'version',
                 _i2.ClassType<int>(),
-                annotations: [_i63.Version()],
+                annotations: [_i66.Version()],
                 parameter: true,
                 writable: true,
                 hasDefaultValue: true,
                 defaultValue: 0,
               ),
             ],
-            annotations: const [_i63.Table(r'quizzes')],
+            annotations: const [_i66.Table(r'quizzes')],
             get: (e, i) => switch (i) {
               0 => e.id,
               1 => e.title,
               2 => e.questions,
               _ => e.version,
             },
-            create: (v) => _i30.QuizEntity(
+            create: (v) => _i32.QuizEntity(
               id: v[0] as String,
               title: v[1] as String,
               questions: v[2] as List<_i6.QuizQuestion>,
@@ -1133,61 +1183,61 @@ _i2.BeanModule get $application {
               _ => null,
             },
           ),
-          _i27.EntityIntrospection<_i28.QuizGenerationEntity>(
+          _i29.EntityIntrospection<_i30.QuizGenerationEntity>(
             r'QuizGenerationEntity',
             const [
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'quizId',
                 _i2.ClassType<String>(),
                 annotations: [
-                  _i63.Id(),
-                  _i63.Reference(_i30.QuizEntity),
-                  _i63.OnDelete(_i63.OnDeleteAction.cascade),
+                  _i66.Id(),
+                  _i66.Reference(_i32.QuizEntity),
+                  _i66.OnDelete(_i66.OnDeleteAction.cascade),
                 ],
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'model',
                 _i2.ClassType<String>(),
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'inputTokens',
                 _i2.ClassType<int>(),
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'answerTokens',
                 _i2.ClassType<int>(),
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'cachedTokens',
                 _i2.ClassType<int>(),
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'generationMs',
                 _i2.ClassType<int>(),
                 parameter: true,
                 writable: true,
               ),
-              _i27.EntityProperty(
+              _i29.EntityProperty(
                 r'version',
                 _i2.ClassType<int>(),
-                annotations: [_i63.Version()],
+                annotations: [_i66.Version()],
                 parameter: true,
                 writable: true,
                 hasDefaultValue: true,
                 defaultValue: 0,
               ),
             ],
-            annotations: const [_i63.Table(r'quiz_generations')],
+            annotations: const [_i66.Table(r'quiz_generations')],
             get: (e, i) => switch (i) {
               0 => e.quizId,
               1 => e.model,
@@ -1197,7 +1247,7 @@ _i2.BeanModule get $application {
               5 => e.generationMs,
               _ => e.version,
             },
-            create: (v) => _i28.QuizGenerationEntity(
+            create: (v) => _i30.QuizGenerationEntity(
               quizId: v[0] as String,
               model: v[1] as String,
               inputTokens: v[2] as int,
@@ -1219,11 +1269,11 @@ _i2.BeanModule get $application {
           ),
         ]),
       ),
-      _i2.BeanDefinition<_i27.JdbcDriver>(
+      _i2.BeanDefinition<_i29.JdbcDriver>(
         name: r'sqlite3JdbcDriver',
         source: r'package:spring_boot_starter_data#sqlite3',
-        types: const [_i27.JdbcDriver],
-        conditions: [_i27.ConditionalOnMissingBean.named(r'sqlite3JdbcDriver')],
+        types: const [_i29.JdbcDriver],
+        conditions: [_i29.ConditionalOnMissingBean.named(r'sqlite3JdbcDriver')],
         create: (r) => _$sqlite3JdbcDriver(),
       ),
     ],
@@ -1256,24 +1306,24 @@ _i2.BeanModule get $application {
             signatures: const [
               _i2.MethodSignature.of(
                 r'cacheDuration',
-                _$target8,
+                _$target9,
                 kind: _i2.MemberKind.getter,
                 returnType: r'Duration',
-                annotations: [_i64.DurationUnit(_i2.ChronoUnit.seconds)],
+                annotations: [_i67.DurationUnit(_i2.ChronoUnit.seconds)],
                 annotationTypes: [r'DurationUnit'],
               ),
               _i2.MethodSignature.of(
                 r'cacheDuration',
-                _$target8,
+                _$target9,
                 kind: _i2.MemberKind.setter,
                 returnType: r'Duration',
-                annotations: [_i64.DurationUnit(_i2.ChronoUnit.seconds)],
+                annotations: [_i67.DurationUnit(_i2.ChronoUnit.seconds)],
                 annotationTypes: [r'DurationUnit'],
               ),
             ],
             knownAdvisors: _$knownAdvisors4,
             create: (target, invoker) => _$MessagesPropertiesProxy(
-              (target as _i7.MessagesProperties),
+              (target as _i10.MessagesProperties),
               invoker,
             ),
           ),
@@ -1282,57 +1332,57 @@ _i2.BeanModule get $application {
             signatures: const [
               _i2.MethodSignature.of(
                 r'exceptionConversionWord',
-                _$target9,
+                _$target10,
                 kind: _i2.MemberKind.getter,
                 returnType: r'String',
-                annotations: [_i64.RawValue()],
+                annotations: [_i67.RawValue()],
                 annotationTypes: [r'RawValue'],
               ),
               _i2.MethodSignature.of(
                 r'exceptionConversionWord',
-                _$target9,
+                _$target10,
                 kind: _i2.MemberKind.setter,
                 returnType: r'String',
-                annotations: [_i64.RawValue()],
+                annotations: [_i67.RawValue()],
                 annotationTypes: [r'RawValue'],
               ),
             ],
             knownAdvisors: _$knownAdvisors4,
             create: (target, invoker) => _$LoggingPropertiesProxy(
-              (target as _i8.LoggingProperties),
+              (target as _i11.LoggingProperties),
               invoker,
             ),
           ),
     },
-    introspections: [..._i65.$applicationIntrospections],
-    typeTests: {_i30.QuizEntity: (value) => value is _i30.QuizEntity},
-    typeDepths: {_i30.QuizEntity: 1},
+    introspections: [..._i68.$applicationIntrospections],
+    typeTests: {_i32.QuizEntity: (value) => value is _i32.QuizEntity},
+    typeDepths: {_i32.QuizEntity: 1},
   );
 }
 
-final class _$Sqlite3Binding implements _i27.SqliteBinding {
+final class _$Sqlite3Binding implements _i29.SqliteBinding {
   const _$Sqlite3Binding();
 
   @override
-  _i27.SqliteDatabase open(
+  _i29.SqliteDatabase open(
     String filename, {
-    _i27.SqliteOpenMode mode = _i27.SqliteOpenMode.readWriteCreate,
+    _i29.SqliteOpenMode mode = _i29.SqliteOpenMode.readWriteCreate,
     bool uri = false,
   }) => _$sqlite3Guard(
     () => _$Sqlite3Database(
-      _i66.sqlite3.open(
+      _i69.sqlite3.open(
         filename,
-        mode: _i66.OpenMode.values.byName(mode.name),
+        mode: _i69.OpenMode.values.byName(mode.name),
         uri: uri,
       ),
     ),
   );
 }
 
-final class _$Sqlite3Database implements _i27.SqliteDatabase {
+final class _$Sqlite3Database implements _i29.SqliteDatabase {
   _$Sqlite3Database(this._database);
 
-  final _i66.Database _database;
+  final _i69.Database _database;
 
   @override
   void execute(String sql, [List<Object?> parameters = const []]) =>
@@ -1348,7 +1398,7 @@ final class _$Sqlite3Database implements _i27.SqliteDatabase {
   });
 
   @override
-  _i27.SqliteCursor cursor(String sql, [List<Object?> parameters = const []]) =>
+  _i29.SqliteCursor cursor(String sql, [List<Object?> parameters = const []]) =>
       _$sqlite3Guard(() {
         final statement = _database.prepare(sql);
         try {
@@ -1368,7 +1418,7 @@ final class _$Sqlite3Database implements _i27.SqliteDatabase {
     () => _database.createFunction(
       functionName: name,
       function: function,
-      argumentCount: _i66.AllowedArgumentCount(argumentCount),
+      argumentCount: _i69.AllowedArgumentCount(argumentCount),
       deterministic: true,
     ),
   );
@@ -1386,11 +1436,11 @@ final class _$Sqlite3Database implements _i27.SqliteDatabase {
   void close() => _$sqlite3Guard(_database.close);
 }
 
-final class _$Sqlite3Cursor implements _i27.SqliteCursor {
+final class _$Sqlite3Cursor implements _i29.SqliteCursor {
   _$Sqlite3Cursor(this._statement, this._cursor);
 
-  final _i66.PreparedStatement _statement;
-  final _i66.IteratingCursor _cursor;
+  final _i69.PreparedStatement _statement;
+  final _i69.IteratingCursor _cursor;
 
   @override
   List<String> get columns => _cursor.columnNames;
@@ -1414,8 +1464,8 @@ final class _$Sqlite3Cursor implements _i27.SqliteCursor {
 T _$sqlite3Guard<T>(T Function() action) {
   try {
     return action();
-  } on _i66.SqliteException catch (e) {
-    throw _i27.SqlError(
+  } on _i69.SqliteException catch (e) {
+    throw _i29.SqlError(
       e.message,
       vendorCode: e.resultCode,
       extendedCode: e.extendedResultCode,
@@ -1423,52 +1473,52 @@ T _$sqlite3Guard<T>(T Function() action) {
   }
 }
 
-_i27.JdbcDriver _$sqlite3JdbcDriver() =>
-    _i27.SqliteJdbcDriver(const _$Sqlite3Binding());
+_i29.JdbcDriver _$sqlite3JdbcDriver() =>
+    _i29.SqliteJdbcDriver(const _$Sqlite3Binding());
 
 /// The `@SpringBootApplication` of the current code (a getter, so it is
 /// up to date after a hot reload).
-_i9.SpringApplication get springApplication => _i9.SpringApplication(
+_i12.SpringApplication get springApplication => _i12.SpringApplication(
   [$application],
   autoConfigurations: [
-    _i67.springBootAutoConfiguration,
-    _i67.springBootResilienceAutoConfiguration,
-    _i68.springBootStarterAiAnthropicAutoConfiguration,
-    _i68.springBootStarterAiAutoConfiguration,
-    _i68.springBootStarterAiCl100kTokenizerAutoConfiguration,
-    _i10.springBootStarterDataAutoConfiguration,
-    _i10.springBootStarterDataResilienceAutoConfiguration,
-    _i11.springBootStarterFlutterAutoConfiguration,
-    _i11.springBootStarterFlutterDebugConsoleAutoConfiguration,
-    _i11.springBootStarterFlutterDebugConsoleCommandsAutoConfiguration,
-    _i11.springBootStarterFlutterDebugConsoleFilterAutoConfiguration,
-    _i11.springBootStarterFlutterDebugConsoleFpsAutoConfiguration,
-    _i11.springBootStarterFlutterDebugConsoleFramesLostAutoConfiguration,
-    _i11.springBootStarterFlutterDebugConsoleLogsAutoConfiguration,
-    _i69.springBootStarterFlutterAiAutoConfiguration,
-    _i12.springBootStarterFlutterNavigationAutoConfiguration,
-    _i13.springBootStarterFlutterSceneAutoConfiguration,
-    _i13.springBootStarterFlutterSceneDebugConsoleAutoConfiguration,
-    _i14.springBootStarterFlutterSignalsAutoConfiguration,
-    _i14.springBootStarterFlutterSignalsDebugConsolePaneAutoConfiguration,
-    _i70.springBootStarterLoggingAutoConfiguration,
-    _i71.springBootStarterRestclientAutoConfiguration,
-    _i71.springBootStarterRestclientResilienceAutoConfiguration,
+    _i70.springBootAutoConfiguration,
+    _i70.springBootResilienceAutoConfiguration,
+    _i71.springBootStarterAiAnthropicAutoConfiguration,
+    _i71.springBootStarterAiAutoConfiguration,
+    _i71.springBootStarterAiCl100kTokenizerAutoConfiguration,
+    _i13.springBootStarterDataAutoConfiguration,
+    _i13.springBootStarterDataResilienceAutoConfiguration,
+    _i14.springBootStarterFlutterAutoConfiguration,
+    _i14.springBootStarterFlutterDebugConsoleAutoConfiguration,
+    _i14.springBootStarterFlutterDebugConsoleCommandsAutoConfiguration,
+    _i14.springBootStarterFlutterDebugConsoleFilterAutoConfiguration,
+    _i14.springBootStarterFlutterDebugConsoleFpsAutoConfiguration,
+    _i14.springBootStarterFlutterDebugConsoleFramesLostAutoConfiguration,
+    _i14.springBootStarterFlutterDebugConsoleLogsAutoConfiguration,
+    _i72.springBootStarterFlutterAiAutoConfiguration,
+    _i15.springBootStarterFlutterNavigationAutoConfiguration,
+    _i16.springBootStarterFlutterSceneAutoConfiguration,
+    _i16.springBootStarterFlutterSceneDebugConsoleAutoConfiguration,
+    _i17.springBootStarterFlutterSignalsAutoConfiguration,
+    _i17.springBootStarterFlutterSignalsDebugConsolePaneAutoConfiguration,
+    _i73.springBootStarterLoggingAutoConfiguration,
+    _i74.springBootStarterRestclientAutoConfiguration,
+    _i74.springBootStarterRestclientResilienceAutoConfiguration,
     if (!const bool.fromEnvironment('dart.vm.product') &&
         !const bool.fromEnvironment('dart.vm.profile'))
       ..._$debugAutoConfigurations,
   ],
   autoConfigurationMetadata: {
-    _i68.springBootStarterAiAnthropicAutoConfiguration:
-        const _i9.AutoConfigurationModule(
+    _i71.springBootStarterAiAnthropicAutoConfiguration:
+        const _i12.AutoConfigurationModule(
           after: [r'springBootStarterRestclientAutoConfiguration'],
         ),
-    _i68.springBootStarterAiAutoConfiguration:
-        const _i9.AutoConfigurationModule(
+    _i71.springBootStarterAiAutoConfiguration:
+        const _i12.AutoConfigurationModule(
           after: [r'springBootStarterRestclientAutoConfiguration'],
         ),
-    _i71.springBootStarterRestclientAutoConfiguration:
-        const _i9.AutoConfigurationModule(
+    _i74.springBootStarterRestclientAutoConfiguration:
+        const _i12.AutoConfigurationModule(
           after: [r'springBootStarterFlutterSecurityAutoConfiguration'],
         ),
     ...!const bool.fromEnvironment('dart.vm.product') &&
@@ -1487,17 +1537,17 @@ _i9.SpringApplication get springApplication => _i9.SpringApplication(
 /// Starts the application: config files, environment, context, runners
 /// (asynchronous runners go on one after another after it returns;
 /// [runApplicationAsync] waits for them).
-_i9.ConfigurableApplicationContext runApplication(List<String> args) =>
+_i12.ConfigurableApplicationContext runApplication(List<String> args) =>
     springApplication.run(args, hotReload: () => springApplication);
 
 /// Like [runApplication], reading config files asynchronously (Flutter assets)
 /// and completing once every runner has finished.
-Future<_i9.ConfigurableApplicationContext> runApplicationAsync(
+Future<_i12.ConfigurableApplicationContext> runApplicationAsync(
   List<String> args,
 ) => springApplication.runAsync(args, hotReload: () => springApplication);
 
 /// The route of [DynamicQuizPage]: its path, name, values and `to`.
-extension DynamicQuizPageRoute on _i58.DynamicQuizPage {
+extension DynamicQuizPageRoute on _i61.DynamicQuizPage {
   /// The path pattern.
   static const pattern = r'/quiz';
 
@@ -1505,21 +1555,21 @@ extension DynamicQuizPageRoute on _i58.DynamicQuizPage {
   static const routeName = r'dynamic-quiz-page';
 
   /// The query parameter `file`.
-  static const file = _i57.RouteParam<String>(r'file');
+  static const file = _i60.RouteParam<String>(r'file');
 
   /// The query parameter `type`.
-  static const type = _i57.RouteParam<String>(r'type');
+  static const type = _i60.RouteParam<String>(r'type');
 
   /// The location of this screen with these values.
-  static _i57.RouteLocation to({String? file, String? type}) =>
-      _i57.RouteLocation.expand(
+  static _i60.RouteLocation to({String? file, String? type}) =>
+      _i60.RouteLocation.expand(
         pattern,
         params: {r'file': file, r'type': type},
       );
 }
 
 /// The route of [ExplorerPage]: its path, name, values and `to`.
-extension ExplorerPageRoute on _i60.ExplorerPage {
+extension ExplorerPageRoute on _i63.ExplorerPage {
   /// The path pattern.
   static const pattern = r'/';
 
@@ -1527,11 +1577,11 @@ extension ExplorerPageRoute on _i60.ExplorerPage {
   static const routeName = r'explorer-page';
 
   /// The location of this screen with these values.
-  static _i57.RouteLocation to() => _i57.RouteLocation.expand(pattern);
+  static _i60.RouteLocation to() => _i60.RouteLocation.expand(pattern);
 }
 
 /// The route of [QuizHistoryPage]: its path, name, values and `to`.
-extension QuizHistoryPageRoute on _i56.QuizHistoryPage {
+extension QuizHistoryPageRoute on _i59.QuizHistoryPage {
   /// The path pattern.
   static const pattern = r'/history';
 
@@ -1539,11 +1589,11 @@ extension QuizHistoryPageRoute on _i56.QuizHistoryPage {
   static const routeName = r'quiz-history-page';
 
   /// The location of this screen with these values.
-  static _i57.RouteLocation to() => _i57.RouteLocation.expand(pattern);
+  static _i60.RouteLocation to() => _i60.RouteLocation.expand(pattern);
 }
 
 /// The route of [QuizReTakePage]: its path, name, values and `to`.
-extension QuizReTakePageRoute on _i61.QuizReTakePage {
+extension QuizReTakePageRoute on _i64.QuizReTakePage {
   /// The path pattern.
   static const pattern = r'/retake';
 
@@ -1551,15 +1601,15 @@ extension QuizReTakePageRoute on _i61.QuizReTakePage {
   static const routeName = r'quiz-re-take-page';
 
   /// The extra object, not in the address.
-  static const extra = _i57.RouteExtra<_i6.QuizModel>();
+  static const extra = _i60.RouteExtra<_i6.QuizModel>();
 
   /// The location of this screen with these values.
-  static _i57.RouteLocation to({_i6.QuizModel? extra}) =>
-      _i57.RouteLocation.expand(pattern, extra: extra);
+  static _i60.RouteLocation to({_i6.QuizModel? extra}) =>
+      _i60.RouteLocation.expand(pattern, extra: extra);
 }
 
 /// The route of [QuizResultPage]: its path, name, values and `to`.
-extension QuizResultPageRoute on _i62.QuizResultPage {
+extension QuizResultPageRoute on _i65.QuizResultPage {
   /// The path pattern.
   static const pattern = r'/result';
 
@@ -1567,16 +1617,16 @@ extension QuizResultPageRoute on _i62.QuizResultPage {
   static const routeName = r'quiz-result-page';
 
   /// The location of this screen with these values.
-  static _i57.RouteLocation to() => _i57.RouteLocation.expand(pattern);
+  static _i60.RouteLocation to() => _i60.RouteLocation.expand(pattern);
 }
 
 /// `@Log` of [AppleChatModel]: the logger 'snap_cards.AppleChatModel'.
-extension $AppleChatModelLog on _i39.AppleChatModel {
+extension $AppleChatModelLog on _i42.AppleChatModel {
   _i2.SpringLog get log => const _i2.SpringLog(r'snap_cards.AppleChatModel');
 }
 
 /// `@Log` of [GemmaChatModel]: the logger 'snap_cards.GemmaChatModel'.
-extension $GemmaChatModelLog on _i43.GemmaChatModel {
+extension $GemmaChatModelLog on _i46.GemmaChatModel {
   _i2.SpringLog get log => const _i2.SpringLog(r'snap_cards.GemmaChatModel');
 }
 
@@ -1586,7 +1636,7 @@ extension $PdfToolsLog on _i1.PdfTools {
 }
 
 /// `@Log` of [QuizGenerator]: the logger 'snap_cards.QuizGenerator'.
-extension $QuizGeneratorLog on _i46.QuizGenerator {
+extension $QuizGeneratorLog on _i49.QuizGenerator {
   _i2.SpringLog get log => const _i2.SpringLog(r'snap_cards.QuizGenerator');
 }
 
@@ -1596,6 +1646,13 @@ extension $QuizHistoryLog on _i5.QuizHistory {
 }
 
 /// `@Log` of [QuizSurface]: the logger 'snap_cards.QuizSurface'.
-extension $QuizSurfaceLog on _i51.QuizSurface {
+extension $QuizSurfaceLog on _i54.QuizSurface {
   _i2.SpringLog get log => const _i2.SpringLog(r'snap_cards.QuizSurface');
+}
+
+/// `@Log` of [GlitchTransitionKind]: the logger
+/// 'snap_cards.GlitchTransitionKind'.
+extension $GlitchTransitionKindLog on _i7.GlitchTransitionKind {
+  _i2.SpringLog get log =>
+      const _i2.SpringLog(r'snap_cards.GlitchTransitionKind');
 }

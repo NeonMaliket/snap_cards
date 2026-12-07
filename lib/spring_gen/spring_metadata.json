@@ -193,6 +193,32 @@
       ]
     },
     {
+      "name": "contentTransitionKindRegistrar",
+      "type": "ContentTransitionKindRegistrar",
+      "types": [
+        "ContentTransitionKindRegistrar",
+        "BeanFactoryPostProcessor"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/shared/content_transition_kind.dart",
+      "line": 15,
+      "injects": [],
+      "members": [
+        {
+          "name": "postProcessBeanFactory",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "ConfigurableListableBeanFactory beanFactory"
+          ]
+        }
+      ]
+    },
+    {
       "name": "gemmaChatModel",
       "type": "GemmaChatModel",
       "types": [
@@ -287,6 +313,33 @@
           "type": "Stream<ChatResponse>",
           "parameters": [
             "Prompt prompt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "glitchTransitionKind",
+      "type": "GlitchTransitionKind",
+      "types": [
+        "GlitchTransitionKind",
+        "TransitionKind"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/shared/glitch_transition.dart",
+      "line": 14,
+      "injects": [],
+      "members": [
+        {
+          "name": "build",
+          "kind": "method",
+          "type": "Widget",
+          "parameters": [
+            "Widget child",
+            "Animation<double> animation"
           ]
         }
       ]
@@ -1464,13 +1517,6 @@
         "glow",
         "primary"
       ]
-    }
-  ],
-  "contentTransitions": [
-    {
-      "name": "glitch",
-      "source": "package:snap_cards/main.dart",
-      "line": 12
     }
   ],
   "routes": [

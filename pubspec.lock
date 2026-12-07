@@ -1034,49 +1034,49 @@ packages:
   spring_boot_actuator:
     dependency: "direct overridden"
     description:
-      path: "../spring_core_dart/spring_boot_actuator"
+      path: "../spring_core_dart/framework/core/spring_boot_actuator"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_dart:
     dependency: "direct overridden"
     description:
-      path: "../spring_core_dart/spring_boot_dart"
+      path: "../spring_core_dart/framework/core/spring_boot_dart"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_starter_ai:
     dependency: "direct main"
     description:
-      path: "../spring_core_dart/spring_boot_starter_ai"
+      path: "../spring_core_dart/framework/starters/ai/spring_boot_starter_ai"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_starter_data:
     dependency: "direct main"
     description:
-      path: "../spring_core_dart/spring_boot_starter_data"
+      path: "../spring_core_dart/framework/starters/data/spring_boot_starter_data"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_starter_flutter:
     dependency: "direct overridden"
     description:
-      path: "../spring_core_dart/spring_boot_starter_flutter"
+      path: "../spring_core_dart/framework/starters/flutter/spring_boot_starter_flutter"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_starter_flutter_ai:
     dependency: "direct main"
     description:
-      path: "../spring_core_dart/spring_boot_starter_flutter_ai"
+      path: "../spring_core_dart/framework/starters/flutter/spring_boot_starter_flutter_ai"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_starter_flutter_navigation:
     dependency: "direct main"
     description:
-      path: "../spring_core_dart/spring_boot_starter_flutter_navigation"
+      path: "../spring_core_dart/framework/starters/flutter/spring_boot_starter_flutter_navigation"
       relative: true
     source: path
     version: "0.11.2"
@@ -1091,49 +1091,49 @@ packages:
   spring_boot_starter_flutter_signals:
     dependency: "direct main"
     description:
-      path: "../spring_core_dart/spring_boot_starter_flutter_signals"
+      path: "../spring_core_dart/framework/starters/flutter/spring_boot_starter_flutter_signals"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_starter_logging:
     dependency: "direct overridden"
     description:
-      path: "../spring_core_dart/spring_boot_starter_logging"
+      path: "../spring_core_dart/framework/starters/core/spring_boot_starter_logging"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_starter_restclient:
     dependency: "direct overridden"
     description:
-      path: "../spring_core_dart/spring_boot_starter_restclient"
+      path: "../spring_core_dart/framework/starters/web/spring_boot_starter_restclient"
       relative: true
     source: path
     version: "0.11.2"
   spring_boot_starter_test:
     dependency: "direct dev"
     description:
-      path: "../spring_core_dart/spring_boot_starter_test"
+      path: "../spring_core_dart/framework/starters/core/spring_boot_starter_test"
       relative: true
     source: path
     version: "0.11.2"
   spring_core_dart:
     dependency: "direct overridden"
     description:
-      path: "../spring_core_dart/spring_core_dart"
+      path: "../spring_core_dart/framework/core/spring_core_dart"
       relative: true
     source: path
     version: "0.11.2"
   spring_core_dart_generator:
     dependency: "direct dev"
     description:
-      path: "../spring_core_dart/spring_core_dart_generator"
+      path: "../spring_core_dart/framework/core/spring_core_dart_generator"
       relative: true
     source: path
     version: "0.11.2"
   spring_web_dart:
     dependency: "direct overridden"
     description:
-      path: "../spring_core_dart/spring_web_dart"
+      path: "../spring_core_dart/framework/core/spring_web_dart"
       relative: true
     source: path
     version: "0.11.2"

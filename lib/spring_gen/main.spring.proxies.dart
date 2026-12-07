@@ -52,14 +52,39 @@ class _$QuizHistoryProxy extends _i5.QuizHistory with _i2.AdvisedSubclass {
   }
 }
 
+/// `GlitchTransitionKind` as its own proxy: once advice matches it at run time,
+/// each call runs that advice (each member says what the build found for it).
+class _$GlitchTransitionKindProxy extends _i7.GlitchTransitionKind
+    with _i2.AdvisedSubclass {
+  _$GlitchTransitionKindProxy();
+
+  /// build: no advice of its own found by the build
+  @override
+  _i8.Widget build(_i8.Widget child, _i9.Animation<double> animation) {
+    final _$invoker = this.aopInvoker;
+    return _$invoker == null
+        ? super.build(child, animation)
+        : (_$invoker.invoke(
+            proxy: this,
+            target: this,
+            methodIndex: 0,
+            arguments: [child, animation],
+            original: (args) => super.build(
+              (args[0] as _i8.Widget),
+              (args[1] as _i9.Animation<double>),
+            ),
+          ) as _i8.Widget);
+  }
+}
+
 /// Wraps `MessagesProperties`: each call runs the advice that matches it at run
 /// time (each member says what the build found for it).
 class _$MessagesPropertiesProxy
     with _i2.AdvisedWrapper
-    implements _i7.MessagesProperties {
+    implements _i10.MessagesProperties {
   _$MessagesPropertiesProxy(this._target, this.aopInvoker);
 
-  final _i7.MessagesProperties _target;
+  final _i10.MessagesProperties _target;
 
   @override
   final _i2.ProxyInvoker aopInvoker;
@@ -156,10 +181,10 @@ class _$MessagesPropertiesProxy
 /// time (each member says what the build found for it).
 class _$LoggingPropertiesProxy
     with _i2.AdvisedWrapper
-    implements _i8.LoggingProperties {
+    implements _i11.LoggingProperties {
   _$LoggingPropertiesProxy(this._target, this.aopInvoker);
 
-  final _i8.LoggingProperties _target;
+  final _i11.LoggingProperties _target;
 
   @override
   final _i2.ProxyInvoker aopInvoker;
@@ -211,22 +236,22 @@ class _$LoggingPropertiesProxy
   bool get includeApplicationName => this._target.includeApplicationName;
 
   @override
-  _i8.LoggingPatternProperties get pattern => this._target.pattern;
+  _i11.LoggingPatternProperties get pattern => this._target.pattern;
 
   @override
-  _i8.LoggingThresholdProperties get threshold => this._target.threshold;
+  _i11.LoggingThresholdProperties get threshold => this._target.threshold;
 
   @override
-  _i8.LoggingConsoleProperties get console => this._target.console;
+  _i11.LoggingConsoleProperties get console => this._target.console;
 
   @override
-  _i8.LoggingBufferProperties get buffer => this._target.buffer;
+  _i11.LoggingBufferProperties get buffer => this._target.buffer;
 
   @override
-  _i8.LoggingFileProperties get file => this._target.file;
+  _i11.LoggingFileProperties get file => this._target.file;
 
   @override
-  _i8.LoggingCharsetProperties get charset => this._target.charset;
+  _i11.LoggingCharsetProperties get charset => this._target.charset;
 
   @override
   set enabled(bool value) {
@@ -254,32 +279,32 @@ class _$LoggingPropertiesProxy
   }
 
   @override
-  set pattern(_i8.LoggingPatternProperties value) {
+  set pattern(_i11.LoggingPatternProperties value) {
     this._target.pattern = value;
   }
 
   @override
-  set threshold(_i8.LoggingThresholdProperties value) {
+  set threshold(_i11.LoggingThresholdProperties value) {
     this._target.threshold = value;
   }
 
   @override
-  set console(_i8.LoggingConsoleProperties value) {
+  set console(_i11.LoggingConsoleProperties value) {
     this._target.console = value;
   }
 
   @override
-  set buffer(_i8.LoggingBufferProperties value) {
+  set buffer(_i11.LoggingBufferProperties value) {
     this._target.buffer = value;
   }
 
   @override
-  set file(_i8.LoggingFileProperties value) {
+  set file(_i11.LoggingFileProperties value) {
     this._target.file = value;
   }
 
   @override
-  set charset(_i8.LoggingCharsetProperties value) {
+  set charset(_i11.LoggingCharsetProperties value) {
     this._target.charset = value;
   }
 }
