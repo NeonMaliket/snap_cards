@@ -30,7 +30,6 @@ class NeonBackdrop extends StatelessWidget {
   Widget build(BuildContext context) => SceneBackdrop(
     name: name,
     margin: margin,
-    tilt: 10,
     placeholder: placeholder,
     scene: (context, surface) => [
       _Neon(
