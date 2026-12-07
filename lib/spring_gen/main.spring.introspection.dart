@@ -215,9 +215,10 @@ List<_i4.Introspection<Object>> get $applicationIntrospections => [
         get: _$get11,
         annotations: [
           _i4.JsonPropertyDescription(
-            r'Exactly 3 short answers; exactly one has isCorrect true',
+            r'Exactly 3 short, different answers; exactly one has isCorrect true',
           ),
           _i4.Length(min: 3, max: 3),
+          _i3.DistinctAnswers(),
         ],
       ),
     ],

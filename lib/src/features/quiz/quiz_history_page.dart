@@ -30,26 +30,33 @@ class _QuizHistoryPageState
   Widget build(BuildContext context) {
     final theme = context.theme;
     return SafeArea(
-      child: FutureBuilder<List<QuizModel>>(
-        future: _history,
-        builder: (context, snapshot) => SingleChildScrollView(
-          padding: const EdgeInsets.all(10),
-          child: Column(
-            crossAxisAlignment: .stretch,
-            spacing: 20,
-            children: [
-              NeonText(
-                'History',
-                style: theme.typography.displaySmall,
-                flicker: true,
-                neon: theme.tokens.neon.sign,
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          children: [
+            Expanded(
+              child: FutureBuilder<List<QuizModel>>(
+                future: _history,
+                builder: (context, snapshot) => SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: .stretch,
+                    spacing: 20,
+                    children: [
+                      NeonText(
+                        'History',
+                        style: theme.typography.displaySmall,
+                        flicker: true,
+                        neon: theme.tokens.neon.sign,
+                      ),
+                      for (final quiz in snapshot.data ?? const <QuizModel>[])
+                        _HistoryItem(quiz),
+                    ],
+                  ),
+                ),
               ),
-              for (final quiz in snapshot.data ?? const <QuizModel>[])
-                _HistoryItem(quiz),
-              const SizedBox(height: 30),
-              const MenuButton(),
-            ],
-          ),
+            ),
+            const MenuButton(),
+          ],
         ),
       ),
     );

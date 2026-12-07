@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snap_cards/src/features/ai/model_choice.dart';
 import 'package:snap_cards/src/features/quiz/service/quiz_generator.dart';
 import 'package:spring_boot_starter_ai/testing.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart';
@@ -32,6 +33,7 @@ void runSpringTests() {
     );
     _sbt.setUp(() {
       $instance.generator = $app.getBean();
+      $instance.choice = $app.getBean();
     });
     _sbt.setUp(() => $instance.reset());
     _sbt.test(
@@ -41,6 +43,10 @@ void runSpringTests() {
     _sbt.test(
       'a long photo goes to the model in readable pieces, without the PDF tool',
       () => $instance.generatesFromPhoto(),
+    );
+    _sbt.test(
+      'a model of a small context gets one readable piece at random',
+      () => $instance.shrinksForSmallModels(),
     );
   });
 }

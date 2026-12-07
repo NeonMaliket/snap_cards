@@ -103,7 +103,7 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/ai/apple_chat_model.dart",
-      "line": 19,
+      "line": 20,
       "injects": [
         {
           "parameter": "_estimator",
@@ -773,7 +773,7 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/quiz/service/quiz_generator.dart",
-      "line": 15,
+      "line": 16,
       "injects": [
         {
           "parameter": "builder",
@@ -793,6 +793,11 @@
         {
           "parameter": "_mapper",
           "type": "ObjectMapper",
+          "qualifier": null
+        },
+        {
+          "parameter": "_models",
+          "type": "ModelChoice",
           "qualifier": null
         }
       ],
@@ -1459,6 +1464,13 @@
         "glow",
         "primary"
       ]
+    }
+  ],
+  "contentTransitions": [
+    {
+      "name": "glitch",
+      "source": "package:snap_cards/main.dart",
+      "line": 12
     }
   ],
   "routes": [

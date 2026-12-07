@@ -24,9 +24,10 @@ class QuizCardComponent {
   final String question;
 
   @JsonPropertyDescription(
-    'Exactly 3 short answers; exactly one has isCorrect true',
+    'Exactly 3 short, different answers; exactly one has isCorrect true',
   )
   @Length(min: 3, max: 3)
+  @DistinctAnswers()
   final List<QuizAnswerComponent> answers;
 }
 
@@ -54,4 +55,20 @@ class QuizAnswerComponent {
 @Introspected()
 class PickAnswer {
   const PickAnswer();
+}
+
+class DistinctAnswers extends Constraint {
+  const DistinctAnswers({super.message});
+
+  @override
+  String get name => 'DistinctAnswers';
+
+  @override
+  String get defaultMessage => 'the answers of a card must all differ';
+
+  @override
+  bool isValid(Object? value) =>
+      value is! List<QuizAnswerComponent> ||
+      value.map((a) => a.answer.trim().toLowerCase()).toSet().length ==
+          value.length;
 }

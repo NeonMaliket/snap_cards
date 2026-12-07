@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_local_ai/flutter_local_ai.dart'
     show
@@ -32,6 +33,7 @@ class AppleChatModel extends LocalChatModel {
     contextWindow: 4096,
     maxOutputTokens: _maxOutputTokens,
     tools: _backend?.supportsToolCalling ?? false,
+    images: _backend?.supportsVision ?? false,
   );
 
   @override
@@ -66,11 +68,12 @@ class AppleChatModel extends LocalChatModel {
       return ModelUnavailable(reason);
     }
     final backend = _backend = await LocalAi.capabilities();
-    _model ??= await LocalAiModel.create();
+    _model ??= await LocalAiModel.create(supportImage: backend.supportsVision);
     log.info(
       '${backend.apiName} ready '
       '(tools: ${_yesNo(backend.supportsToolCalling)}, '
-      'exact tokens: ${_yesNo(backend.supportsTokenCount)})',
+      'exact tokens: ${_yesNo(backend.supportsTokenCount)}, '
+      'images: ${_yesNo(backend.supportsVision)})',
     );
     return const ModelAvailable();
   }
@@ -88,6 +91,7 @@ class AppleChatModel extends LocalChatModel {
       final text = await _answer(
         session,
         _conversation.textOf(prompt),
+        _images(prompt),
         options,
       );
       log.trace('Model answer:\n$text');
@@ -140,8 +144,12 @@ class AppleChatModel extends LocalChatModel {
   Future<String> _answer(
     LocalAiSession session,
     String text,
+    List<Uint8List> images,
     ChatOptions options,
   ) async {
+    for (final image in images) {
+      await session.addImage(image);
+    }
     await session.addQueryChunk(text);
     final overrides = LocalAiGenerationOverrides(
       temperature: options.temperature,
@@ -151,6 +159,13 @@ class AppleChatModel extends LocalChatModel {
     );
     return session.getResponse(overrides: overrides);
   }
+
+  static List<Uint8List> _images(Prompt prompt) => [
+    for (final message in prompt.messages)
+      for (final media in message.media)
+        if (media.mimeType.startsWith('image/') && media.bytes != null)
+          media.bytes!,
+  ];
 
   String _input(
     Prompt prompt,

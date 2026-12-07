@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snap_cards/src/features/ai/model_choice.dart';
 import 'package:snap_cards/src/features/quiz/service/quiz_generator.dart';
 import 'package:spring_boot_starter_ai/testing.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart';
@@ -46,6 +47,9 @@ class QuizGeneratorTest {
   @Autowired()
   late QuizGenerator generator;
 
+  @Autowired()
+  late ModelChoice choice;
+
   @BeforeEach()
   void reset() => model.reset();
 
@@ -77,6 +81,7 @@ class QuizGeneratorTest {
     'a long photo goes to the model in readable pieces, without the PDF tool',
   )
   Future<void> generatesFromPhoto() async {
+    choice.select(choice.models.last);
     model.respondStream([expressReply]);
     final photo = File('${Directory.systemTemp.path}/quiz-photo.png')
       ..writeAsBytesSync(await png(1000, 4000));
@@ -94,6 +99,26 @@ class QuizGeneratorTest {
     expect(await sizeOf(media.last.bytes!), (1000, 864));
     expect(prompt.options?.toolContext, isEmpty);
     expect(prompt.systemMessage?.text, contains('about the image'));
+  }
+
+  @Test('a model of a small context gets one readable piece at random')
+  Future<void> shrinksForSmallModels() async {
+    choice.select(choice.models.first);
+    model.respondStream([expressReply]);
+    final photo = File('${Directory.systemTemp.path}/quiz-small.png')
+      ..writeAsBytesSync(await png(1000, 4000));
+
+    final (conversation, _) = await generator.generate(photo.path, image: true);
+    while (conversation.busy) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    addTearDown(conversation.dispose);
+
+    final media = model.lastPrompt.userMessage!.media;
+    expect(media, hasLength(1));
+    final (width, height) = await sizeOf(media.single.bytes!);
+    expect(width, 1000);
+    expect(height, lessThanOrEqualTo(768));
   }
 }
 

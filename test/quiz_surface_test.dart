@@ -37,6 +37,31 @@ void main() {
     expect(surface.componentsModel.get('root')?.type, 'Quiz');
   });
 
+  testWidgets('a card with the same answer twice goes back to the model', (
+    _,
+  ) async {
+    final repeated = QuizComponent(
+      title: 'Capitals',
+      cards: [
+        for (final card in quiz.cards)
+          QuizCardComponent(
+            question: card.question,
+            answers: [
+              card.answers[0],
+              card.answers[1],
+              QuizAnswerComponent(answer: 'berlin ', isCorrect: false),
+            ],
+          ),
+      ],
+    );
+    final (processor, surface) = app.getBean<QuizSurface>().render(repeated);
+    addTearDown(processor.dispose);
+
+    final errors = app.getBean<A2uiCatalog>().validate(surface);
+    expect(errors, isNotEmpty);
+    expect(errors.first.message, contains('must all differ'));
+  });
+
   testWidgets('a tap on an answer picks it', (tester) async {
     final selections = app.getBean<QuizSelections>()..clear();
     final (processor, surface) = app.getBean<QuizSurface>().render(quiz);

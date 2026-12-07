@@ -38,25 +38,30 @@ class QuizFailure extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
-    return Column(
-      mainAxisAlignment: .center,
-      spacing: 24,
-      children: [
-        NeonText(
-          text,
-          style: theme.typography.headlineSmall,
-          neon: theme.tokens.message.warning,
-          flicker: true,
-        ),
-        SnapBox.button(
-          'Try again',
-          width: 200,
-          height: 50,
-          style: theme.styles.goButton,
-          onPressed: onRetry,
-        ),
-        const MenuButton(),
-      ],
+    return Padding(
+      padding: const .symmetric(horizontal: 20),
+      child: Column(
+        spacing: 24,
+        children: [
+          const Spacer(),
+          NeonText(
+            text,
+            style: theme.typography.headlineSmall,
+            neon: theme.tokens.message.warning,
+            flicker: true,
+          ),
+          SnapBox.button(
+            'Try again',
+            width: double.infinity,
+            height: 50,
+            style: theme.styles.goButton,
+            onPressed: onRetry,
+          ),
+          const Spacer(),
+          const MenuButton(),
+          const SizedBox(height: 10),
+        ],
+      ),
     );
   }
 }
