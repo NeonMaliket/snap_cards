@@ -26,9 +26,11 @@ class ExplorerPage extends StatelessWidget {
           spacing: 20,
           children: [
             const Spacer(),
-            Text(
+            NeonText(
               'Upload content for splitting',
               style: theme.typography.headlineSmall,
+              flicker: true,
+              neon: theme.tokens.neon.sign,
             ),
             Column(
               spacing: 5,

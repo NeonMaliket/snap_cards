@@ -1,0 +1,41 @@
+material {
+  name: "Hologram",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  parameters: [
+    { type: sampler2d, name: picture, hint: default_white },
+    { type: vec4, name: tint, hint: source_color, default: [0.3, 0.9, 1.0, 1.0] },
+    { type: float, name: time, default: 0 },
+    { type: float, name: seed, default: 0 },
+    { type: float, name: fade, default: 1 },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  float Hash(float x) {
+    return fract(sin(x * 91.3458 + material_params.seed * 47.853) * 43758.5453);
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec2 uv = GetUV0();
+    float time = material_params.time;
+    float slot = floor(time * 4.0);
+    float glitch = step(0.9, Hash(slot));
+    float band = floor(uv.y * 40.0);
+    uv.x += (Hash(band + slot) - 0.5) * 0.03 * glitch;
+    uv.x += sin(uv.y * 80.0 + time * 30.0) * 0.0015;
+    float split = 0.004 + 0.01 * glitch;
+    vec4 base = texture(picture, uv);
+    float red = texture(picture, uv + vec2(split, 0.0)).r;
+    float blue = texture(picture, uv - vec2(split, 0.0)).b;
+    vec3 color = vec3(red, base.g, blue);
+    color = mix(color, color * material_params.tint.rgb * 1.4, 0.35);
+    float scan = 0.75 + 0.25 * sin(uv.y * 220.0 - time * 6.0);
+    float flicker = 0.9 + 0.1 * sin(time * 47.0 + material_params.seed * 10.0);
+    float alpha = base.a * 0.7 * scan * flicker * material_params.fade;
+    material.base_color = vec4(color * alpha, alpha);
+  }
+}

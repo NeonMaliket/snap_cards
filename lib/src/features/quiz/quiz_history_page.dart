@@ -38,10 +38,11 @@ class _QuizHistoryPageState
             crossAxisAlignment: .stretch,
             spacing: 20,
             children: [
-              Text(
+              NeonText(
                 'History',
-                textAlign: .center,
                 style: theme.typography.displaySmall,
+                flicker: true,
+                neon: theme.tokens.neon.sign,
               ),
               for (final quiz in snapshot.data ?? const <QuizModel>[])
                 _HistoryItem(quiz),

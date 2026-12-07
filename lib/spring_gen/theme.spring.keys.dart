@@ -28,9 +28,6 @@ final class AppTheme {
   AppThemeTokens get tokens => AppThemeTokens._(_values);
   AppThemeStyles get styles => AppThemeStyles._(_values);
   AppThemeLoaders get loaders => AppThemeLoaders._(_values);
-
-  /// The `background` of the active theme; null in a theme without one.
-  ThemeBackgroundData? get background => _values.theme.background;
 }
 
 /// `colors.*` of the active theme.
@@ -79,6 +76,9 @@ final class AppThemeTokens {
 
   /// `tokens.message`
   AppThemeTokensMessage get message => AppThemeTokensMessage._(_values);
+
+  /// `tokens.neon`
+  AppThemeTokensNeon get neon => AppThemeTokensNeon._(_values);
 }
 
 /// `tokens.message.*` of the active theme.
@@ -91,6 +91,18 @@ final class AppThemeTokensMessage {
 
   /// `tokens.message.warning`
   Color get warning => _values.tokenColor('message.warning');
+}
+
+/// `tokens.neon.*` of the active theme.
+final class AppThemeTokensNeon {
+  const AppThemeTokensNeon._(this._values);
+  final ThemeKeyReader _values;
+
+  /// `tokens.neon.info`
+  Color get info => _values.tokenColor('neon.info');
+
+  /// `tokens.neon.sign`
+  Color get sign => _values.tokenColor('neon.sign');
 }
 
 /// `styles.*` of the active theme: a `ThemeStyle` per name.
@@ -170,6 +182,9 @@ final class AppStyleAnswerValues {
   /// `styles.answer.fill`
   Color get fill => _values.color('fill');
 
+  /// `styles.answer.glow`
+  double get glow => _values.number('glow');
+
   /// `styles.answer.padding`
   double get padding => _values.number('padding');
 
@@ -206,6 +221,9 @@ final class AppStyleGoButtonValues {
 
   /// `styles.go-button.fill`
   Color get fill => _values.color('fill');
+
+  /// `styles.go-button.glow`
+  double get glow => _values.number('glow');
 
   /// `styles.go-button.padding`
   double get padding => _values.number('padding');
@@ -245,6 +263,9 @@ final class AppStyleHistoryButtonValues {
   /// `styles.history-button.fill`
   Color get fill => _values.color('fill');
 
+  /// `styles.history-button.glow`
+  double get glow => _values.number('glow');
+
   /// `styles.history-button.padding`
   double get padding => _values.number('padding');
 
@@ -283,6 +304,9 @@ final class AppStyleHistoryItemValues {
   /// `styles.history-item.fill`
   Color get fill => _values.color('fill');
 
+  /// `styles.history-item.glow`
+  double get glow => _values.number('glow');
+
   /// `styles.history-item.padding`
   double get padding => _values.number('padding');
 
@@ -319,6 +343,9 @@ final class AppStyleMenuButtonValues {
 
   /// `styles.menu-button.fill`
   Color get fill => _values.color('fill');
+
+  /// `styles.menu-button.glow`
+  double get glow => _values.number('glow');
 
   /// `styles.menu-button.padding`
   double get padding => _values.number('padding');
@@ -358,6 +385,9 @@ final class AppStyleModelOptionValues {
   /// `styles.model-option.fill`
   Color get fill => _values.color('fill');
 
+  /// `styles.model-option.glow`
+  double get glow => _values.number('glow');
+
   /// `styles.model-option.padding`
   double get padding => _values.number('padding');
 
@@ -394,6 +424,9 @@ final class AppStylePdfButtonValues {
 
   /// `styles.pdf-button.fill`
   Color get fill => _values.color('fill');
+
+  /// `styles.pdf-button.glow`
+  double get glow => _values.number('glow');
 
   /// `styles.pdf-button.padding`
   double get padding => _values.number('padding');
@@ -433,6 +466,9 @@ final class AppStylePhotoButtonValues {
   /// `styles.photo-button.fill`
   Color get fill => _values.color('fill');
 
+  /// `styles.photo-button.glow`
+  double get glow => _values.number('glow');
+
   /// `styles.photo-button.padding`
   double get padding => _values.number('padding');
 
@@ -470,6 +506,9 @@ final class AppStyleQuizCardValues {
   /// `styles.quiz-card.fill`
   Color get fill => _values.color('fill');
 
+  /// `styles.quiz-card.glow`
+  double get glow => _values.number('glow');
+
   /// `styles.quiz-card.padding`
   double get padding => _values.number('padding');
 
@@ -506,6 +545,9 @@ final class AppStyleQuizTitleValues {
 
   /// `styles.quiz-title.fill`
   Color get fill => _values.color('fill');
+
+  /// `styles.quiz-title.glow`
+  double get glow => _values.number('glow');
 
   /// `styles.quiz-title.padding`
   double get padding => _values.number('padding');
@@ -545,6 +587,9 @@ final class AppStyleResultCorrectValues {
   /// `styles.result-correct.fill`
   Color get fill => _values.color('fill');
 
+  /// `styles.result-correct.glow`
+  double get glow => _values.number('glow');
+
   /// `styles.result-correct.padding`
   double get padding => _values.number('padding');
 
@@ -583,6 +628,9 @@ final class AppStyleResultWrongValues {
   /// `styles.result-wrong.fill`
   Color get fill => _values.color('fill');
 
+  /// `styles.result-wrong.glow`
+  double get glow => _values.number('glow');
+
   /// `styles.result-wrong.padding`
   double get padding => _values.number('padding');
 
@@ -604,6 +652,28 @@ final class AppThemeLoaders {
 
   /// `loaders.quiz`
   ThemeLoaderSpec get quiz => _values.loader('quiz');
+}
+
+/// The keys of the loaders of the kind `neon-wave`, as the
+/// painter or widget of that kind reads them.
+final class NeonWaveLoaderProps {
+  const NeonWaveLoaderProps._(this.values);
+
+  /// The keys of the loader, untyped.
+  final LoaderValues values;
+
+  /// The keys a loader of this kind takes besides `kind`,
+  /// `phases` and `web`; `null` while no theme gives any.
+  static const List<String>? keys = ['primary', 'accent', 'glow'];
+
+  /// `loaders.*.accent`
+  Color get accent => values.color('accent');
+
+  /// `loaders.*.glow`
+  double get glow => values.number('glow');
+
+  /// `loaders.*.primary`
+  Color get primary => values.color('primary');
 }
 
 /// The names of the themes, for `ThemeSelection.select`.

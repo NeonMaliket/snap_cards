@@ -13,11 +13,11 @@ class ErrorPage extends StatelessWidget {
       crossAxisAlignment: .center,
       spacing: 25,
       children: [
-        Text(
+        NeonText(
           'Something went wrong',
-          style: context.theme.typography.headlineSmall.copyWith(
-            color: context.theme.tokens.message.warning,
-          ),
+          style: context.theme.typography.headlineSmall,
+          flicker: true,
+          neon: context.theme.tokens.message.warning,
         ),
         const MenuButton(),
       ],

@@ -1,3 +1,12 @@
 spring:
+  flutter:
+    scene:
+      enabled: false
+    debug:
+      console:
+        enabled: false
+    theme:
+      motion:
+        content-change: { type: none }
   datasource:
     url: 'sqlite::memory:'

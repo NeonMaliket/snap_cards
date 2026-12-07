@@ -2820,6 +2820,94 @@ const Map<String, String> _$dartDefines = {
     'SPRING_FLUTTER_SCANOSENVIRONMENT': String.fromEnvironment(
       'SPRING_FLUTTER_SCANOSENVIRONMENT',
     ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_APP_CAMERA_FOV'))
+    'SPRING_FLUTTER_SCENE_APP_CAMERA_FOV': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_APP_CAMERA_FOV',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_APP_CAMERA_POSITION'))
+    'SPRING_FLUTTER_SCENE_APP_CAMERA_POSITION': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_APP_CAMERA_POSITION',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_APP_CAMERA_TARGET'))
+    'SPRING_FLUTTER_SCENE_APP_CAMERA_TARGET': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_APP_CAMERA_TARGET',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_APP_ENABLED'))
+    'SPRING_FLUTTER_SCENE_APP_ENABLED': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_APP_ENABLED',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_APP_PLACEMENT'))
+    'SPRING_FLUTTER_SCENE_APP_PLACEMENT': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_APP_PLACEMENT',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_CANVAS'))
+    'SPRING_FLUTTER_SCENE_CANVAS': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_CANVAS',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_DEBUG_ENABLED'))
+    'SPRING_FLUTTER_SCENE_DEBUG_ENABLED': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_DEBUG_ENABLED',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_ENABLED'))
+    'SPRING_FLUTTER_SCENE_ENABLED': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_ENABLED',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_ENGINELOG'))
+    'SPRING_FLUTTER_SCENE_ENGINELOG': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_ENGINELOG',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_LIGHTCLUSTERING'))
+    'SPRING_FLUTTER_SCENE_LIGHTCLUSTERING': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_LIGHTCLUSTERING',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_HOLOGRAM_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_HOLOGRAM_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_HOLOGRAM_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_HOLOGRAM_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_HOLOGRAM_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_HOLOGRAM_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_NEON_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_NEON_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_NEON_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_NEON_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_NEON_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_NEON_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MAXFRAMERATE'))
+    'SPRING_FLUTTER_SCENE_MAXFRAMERATE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MAXFRAMERATE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_PAUSEOFFSCREEN'))
+    'SPRING_FLUTTER_SCENE_PAUSEOFFSCREEN': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_PAUSEOFFSCREEN',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_PIXELRATIO'))
+    'SPRING_FLUTTER_SCENE_PIXELRATIO': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_PIXELRATIO',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_RENDER'))
+    'SPRING_FLUTTER_SCENE_RENDER': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_RENDER',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_SLOW_AFTER'))
+    'SPRING_FLUTTER_SCENE_SLOW_AFTER': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_SLOW_AFTER',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_SLOW_FRAMETIME'))
+    'SPRING_FLUTTER_SCENE_SLOW_FRAMETIME': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_SLOW_FRAMETIME',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_SLOW_PROBE'))
+    'SPRING_FLUTTER_SCENE_SLOW_PROBE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_SLOW_PROBE',
+    ),
   if (bool.hasEnvironment('SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0'))
     'SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0': String.fromEnvironment(
       'SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0',
@@ -6370,6 +6458,94 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('spring.flutter.scan-os-environment'))
     'spring.flutter.scan-os-environment': String.fromEnvironment(
       'spring.flutter.scan-os-environment',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.app.camera.fov'))
+    'spring.flutter.scene.app.camera.fov': String.fromEnvironment(
+      'spring.flutter.scene.app.camera.fov',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.app.camera.position'))
+    'spring.flutter.scene.app.camera.position': String.fromEnvironment(
+      'spring.flutter.scene.app.camera.position',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.app.camera.target'))
+    'spring.flutter.scene.app.camera.target': String.fromEnvironment(
+      'spring.flutter.scene.app.camera.target',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.app.enabled'))
+    'spring.flutter.scene.app.enabled': String.fromEnvironment(
+      'spring.flutter.scene.app.enabled',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.app.placement'))
+    'spring.flutter.scene.app.placement': String.fromEnvironment(
+      'spring.flutter.scene.app.placement',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.canvas'))
+    'spring.flutter.scene.canvas': String.fromEnvironment(
+      'spring.flutter.scene.canvas',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.debug.enabled'))
+    'spring.flutter.scene.debug.enabled': String.fromEnvironment(
+      'spring.flutter.scene.debug.enabled',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.enabled'))
+    'spring.flutter.scene.enabled': String.fromEnvironment(
+      'spring.flutter.scene.enabled',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.engine-log'))
+    'spring.flutter.scene.engine-log': String.fromEnvironment(
+      'spring.flutter.scene.engine-log',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.light-clustering'))
+    'spring.flutter.scene.light-clustering': String.fromEnvironment(
+      'spring.flutter.scene.light-clustering',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.hologram.preload'))
+    'spring.flutter.scene.materials.hologram.preload': String.fromEnvironment(
+      'spring.flutter.scene.materials.hologram.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.hologram.source'))
+    'spring.flutter.scene.materials.hologram.source': String.fromEnvironment(
+      'spring.flutter.scene.materials.hologram.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.neon.preload'))
+    'spring.flutter.scene.materials.neon.preload': String.fromEnvironment(
+      'spring.flutter.scene.materials.neon.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.neon.source'))
+    'spring.flutter.scene.materials.neon.source': String.fromEnvironment(
+      'spring.flutter.scene.materials.neon.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.max-frame-rate'))
+    'spring.flutter.scene.max-frame-rate': String.fromEnvironment(
+      'spring.flutter.scene.max-frame-rate',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.pause-off-screen'))
+    'spring.flutter.scene.pause-off-screen': String.fromEnvironment(
+      'spring.flutter.scene.pause-off-screen',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.pixel-ratio'))
+    'spring.flutter.scene.pixel-ratio': String.fromEnvironment(
+      'spring.flutter.scene.pixel-ratio',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.preload'))
+    'spring.flutter.scene.preload': String.fromEnvironment(
+      'spring.flutter.scene.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.render'))
+    'spring.flutter.scene.render': String.fromEnvironment(
+      'spring.flutter.scene.render',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.slow.after'))
+    'spring.flutter.scene.slow.after': String.fromEnvironment(
+      'spring.flutter.scene.slow.after',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.slow.frame-time'))
+    'spring.flutter.scene.slow.frame-time': String.fromEnvironment(
+      'spring.flutter.scene.slow.frame-time',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.slow.probe'))
+    'spring.flutter.scene.slow.probe': String.fromEnvironment(
+      'spring.flutter.scene.slow.probe',
     ),
   if (bool.hasEnvironment('spring.flutter.shortcuts.debug.open[0]'))
     'spring.flutter.shortcuts.debug.open[0]': String.fromEnvironment(

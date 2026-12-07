@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:snap_cards/spring_gen/main.spring.dart';
+import 'package:snap_cards/src/shared/shared.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart'
     show
         ChatModel,
@@ -25,21 +26,20 @@ class ModelStatus extends StatelessWidget {
       builder: (context, snapshot) => SizedBox(
         height: 60,
         child: switch (snapshot.data) {
-          ModelUnavailable(:final reason) => Text(
+          ModelUnavailable(:final reason) => NeonText(
             reason,
-            textAlign: .center,
-            style: theme.typography.bodyMedium.copyWith(
-              color: theme.tokens.message.failure,
-            ),
+            style: theme.typography.bodyMedium,
+            neon: theme.tokens.message.failure,
           ),
           ModelPreparing(:final progress) => Column(
             spacing: 8,
             children: [
-              ThemeLoader(theme.loaders.quiz),
+              ThemeLoader(theme.loaders.quiz, size: const Size(200, 36)),
               if (progress != null)
-                Text(
+                NeonText(
                   'Loading ${(progress * 100).round()}%',
                   style: theme.typography.bodyMedium,
+                  neon: theme.tokens.neon.info,
                 ),
             ],
           ),

@@ -8,6 +8,4 @@ spring:
     shortcuts:
       debug.open: [primary+shift+d, taps:4+hold:1s]
     debug:
-      console:
-        shown-panes: [logs, signals]
       theme: default

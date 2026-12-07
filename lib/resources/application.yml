@@ -26,10 +26,28 @@ spring:
   flutter:
     app:
       debug-banner: false
+    scene:
+      max-frame-rate: 60
+      preload: eager
+      materials:
+        neon:
+          source: assets/materials/neon.fmat
+          preload: eager
+        hologram:
+          source: assets/materials/hologram.fmat
+          preload: eager
+      app:
+        enabled: true
+        placement: background
+        camera:
+          position: 0, 0, 0
+          target: 0, 0.12, 1
+          fov: 70
     debug:
       console:
         enabled: true
         panes: [logs, commands, signals]
+        shown-panes: [logs, signals]
 
 snap-cards:
   pdf:

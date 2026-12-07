@@ -975,7 +975,7 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/quiz/service/quiz_results.dart",
-      "line": 10,
+      "line": 16,
       "injects": [
         {
           "parameter": "_session",
@@ -990,6 +990,11 @@
         {
           "parameter": "_ids",
           "type": "IdGenerator",
+          "qualifier": null
+        },
+        {
+          "parameter": "_events",
+          "type": "ApplicationEventPublisher",
           "qualifier": null
         }
       ],
@@ -1148,6 +1153,43 @@
       ]
     },
     {
+      "name": "roadBillboards",
+      "type": "RoadBillboards",
+      "types": [
+        "RoadBillboards",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/road_billboards.dart",
+      "line": 12,
+      "injects": [
+        {
+          "parameter": "_resources",
+          "type": "ResourcePatternResolver",
+          "qualifier": null
+        },
+        {
+          "parameter": "_materials",
+          "type": "SceneMaterials",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
       "name": "selectedChatModel",
       "type": "SelectedChatModel",
       "types": [
@@ -1191,6 +1233,32 @@
           ]
         }
       ]
+    },
+    {
+      "name": "synthwaveBackdrop",
+      "type": "SynthwaveBackdrop",
+      "types": [
+        "SynthwaveBackdrop",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/synthwave_backdrop.dart",
+      "line": 5,
+      "injects": [],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
     }
   ],
   "profiles": [
@@ -1229,6 +1297,9 @@
     "springBootStarterFlutterDebugWidgetsGraphAutoConfiguration",
     "springBootStarterFlutterNavigationAutoConfiguration",
     "springBootStarterFlutterNavigationDebugGraphAutoConfiguration",
+    "springBootStarterFlutterSceneAutoConfiguration",
+    "springBootStarterFlutterSceneDebugAutoConfiguration",
+    "springBootStarterFlutterSceneDebugConsoleAutoConfiguration",
     "springBootStarterFlutterSignalsAutoConfiguration",
     "springBootStarterFlutterSignalsDebugAutoConfiguration",
     "springBootStarterFlutterSignalsDebugConsolePaneAutoConfiguration",
@@ -1375,6 +1446,19 @@
       "source": "package:snap_cards/src/data/repository/quiz_repository.dart",
       "line": 4,
       "methods": []
+    }
+  ],
+  "loaderKinds": [
+    {
+      "name": "neon-wave",
+      "class": "NeonWaveLoader",
+      "source": "package:snap_cards/src/shared/neon_wave_loader.dart",
+      "line": 7,
+      "props": [
+        "accent",
+        "glow",
+        "primary"
+      ]
     }
   ],
   "routes": [

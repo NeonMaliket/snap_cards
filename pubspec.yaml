@@ -17,6 +17,10 @@ dependencies:
    spring_boot_starter_flutter_navigation: ^0.11.1
    spring_boot_starter_data: ^0.11.1
    spring_boot_starter_ai: ^0.11.1
+   spring_boot_starter_flutter_scene: ^0.11.2
+   flutter_scene: ^0.24.3
+   vector_math: ^2.1.4
+   hooks: ^2.0.0
    sqlite3: ^3.9.2
    pdfrx: ^3.2.0
 
@@ -36,7 +40,12 @@ dev_dependencies:
 flutter:
    uses-material-design: true
 
+   shaders:
+      - shaders/glitch.frag
+
    assets:
       - assets/ai/models/
+      - lib/spring_gen/flutter_scene_generated/
       - assets/img/
+      - assets/img/billboards/
       - assets/fonts/

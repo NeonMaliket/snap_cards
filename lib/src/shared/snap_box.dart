@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:snap_cards/spring_gen/main.spring.dart';
+import 'package:snap_cards/src/shared/neon_backdrop.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart'
     show StateStyle, StyleValues, ThemeStates, ThemeStyle;
 
@@ -53,18 +54,15 @@ class SnapBox extends StatelessWidget {
       onPressed: onPressed,
       selected: selected,
       error: error,
-      builder: (context, values) => Transform.scale(
-        scale: values.number('scale'),
-        child: Container(
-          width: width,
-          height: height,
+      builder: (context, values) {
+        final decoration = BoxDecoration(
+          color: values.color('fill'),
+          border: Border.all(color: values.color('border')),
+          borderRadius: BorderRadius.circular(values.number('radius')),
+        );
+        final box = Container(
           alignment: center ? Alignment.center : Alignment.centerLeft,
           padding: values.insets('padding'),
-          decoration: BoxDecoration(
-            color: values.color('fill'),
-            border: Border.all(color: values.color('border')),
-            borderRadius: BorderRadius.circular(values.number('radius')),
-          ),
           child: Column(
             mainAxisSize: .min,
             crossAxisAlignment: center ? .center : .start,
@@ -74,16 +72,45 @@ class SnapBox extends StatelessWidget {
                 Text(
                   label.text,
                   textAlign: center ? .center : .start,
-                  style: (label.style ?? typography.labelLarge).copyWith(
-                    color: values.color(label.accent ? 'accent' : 'text'),
+                  style: _glow(
+                    values.number('glow'),
+                    (label.style ?? typography.labelLarge).copyWith(
+                      color: values.color(label.accent ? 'accent' : 'text'),
+                    ),
                   ),
                 ),
             ],
           ),
-        ),
-      ),
+        );
+        return Transform.scale(
+          scale: values.number('scale'),
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: NeonBackdrop(
+              name: 'neon ${labels.first.text}',
+              neon: values.color('border'),
+              bright: selected,
+              lit: values.number('glow'),
+              placeholder: DecoratedBox(decoration: decoration),
+              child: box,
+            ),
+          ),
+        );
+      },
     );
   }
+
+  TextStyle _glow(double glow, TextStyle style) => glow > 0
+      ? style.copyWith(
+          shadows: [
+            Shadow(
+              color: style.color!.withValues(alpha: 0.8 * glow),
+              blurRadius: 8,
+            ),
+          ],
+        )
+      : style;
 }
 
 final class _Values implements ThemeStyle<StyleValues> {

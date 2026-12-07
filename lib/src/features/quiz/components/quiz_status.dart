@@ -13,11 +13,17 @@ class QuizLoading extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.theme;
     return Column(
-      mainAxisAlignment: .center,
+      mainAxisAlignment: .end,
       spacing: 24,
       children: [
-        ThemeLoader(theme.loaders.quiz),
-        Text(text, textAlign: .center, style: theme.typography.headlineSmall),
+        ThemeLoader(theme.loaders.quiz, size: const Size(280, 80)),
+        NeonText(
+          text,
+          style: theme.typography.headlineSmall,
+          neon: theme.tokens.neon.sign,
+          flicker: true,
+        ),
+        const SizedBox(height: 120),
       ],
     );
   }
@@ -36,12 +42,11 @@ class QuizFailure extends StatelessWidget {
       mainAxisAlignment: .center,
       spacing: 24,
       children: [
-        Text(
+        NeonText(
           text,
-          textAlign: .center,
-          style: theme.typography.headlineSmall.copyWith(
-            color: theme.tokens.message.warning,
-          ),
+          style: theme.typography.headlineSmall,
+          neon: theme.tokens.message.warning,
+          flicker: true,
         ),
         SnapBox.button(
           'Try again',

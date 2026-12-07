@@ -19,16 +19,17 @@ class QuizResultPage extends SpringStatelessWidget<(QuizSession,)> {
         crossAxisAlignment: .stretch,
         spacing: 20,
         children: [
-          Text(
+          NeonText(
             'Quiz Result',
-            textAlign: .center,
             style: theme.typography.displaySmall,
+            flicker: true,
+            neon: theme.tokens.neon.sign,
           ),
           if (session.stats case final stats?)
-            Text(
+            NeonText(
               stats.summary,
-              textAlign: .center,
               style: theme.typography.bodyMedium,
+              neon: theme.tokens.neon.info,
             ),
           for (final report in session.report) _ReportItem(report),
           const MenuButton(),

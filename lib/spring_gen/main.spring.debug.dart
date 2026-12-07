@@ -28,8 +28,9 @@ List<_i9.BeanModule> get _$debugAutoConfigurations => [
   _i11.springBootStarterFlutterDebugTimelineAutoConfiguration,
   _i11.springBootStarterFlutterDebugWidgetsGraphAutoConfiguration,
   _i12.springBootStarterFlutterNavigationDebugGraphAutoConfiguration,
-  _i13.springBootStarterFlutterSignalsDebugAutoConfiguration,
-  _i13.springBootStarterFlutterSignalsDebugGraphAutoConfiguration,
+  _i13.springBootStarterFlutterSceneDebugAutoConfiguration,
+  _i14.springBootStarterFlutterSignalsDebugAutoConfiguration,
+  _i14.springBootStarterFlutterSignalsDebugGraphAutoConfiguration,
 ];
 
 /// The orderings of [_$debugAutoConfigurations] (`AutoConfigurationModule`).
@@ -47,7 +48,7 @@ get _$debugAutoConfigurationMetadata => {
 
 /// The hash of the generated code, which a hot reload compares to restart
 /// the application only when its beans changed (`SpringApplication.reload`).
-const _$fingerprint = '719e9f37';
+const _$fingerprint = '86c18fca';
 
 /// For hot reload: [running] if the generated code is unchanged, else a
 /// restarted application with the new beans and the same arguments;
@@ -66,31 +67,50 @@ Future<_i9.ConfigurableApplicationContext> reloadApplicationAsync(
 /// The public fields of the application's widgets and their states, which the
 /// cards of the debug graph show (`DebugWidgetFields`).
 List<_i2.BeanDefinition<Object>> get _$debugWidgetFields => [
-  _i2.BeanDefinition<_i14.DebugWidgetFields>(
+  _i2.BeanDefinition<_i15.DebugWidgetFields>(
     name: r'debugWidgetFields',
     source: r'package:spring_boot_starter_flutter/spring_boot_starter_flutter.dart#DebugWidgetFields',
     lazy: true,
-    create: (r) => _i14.DebugWidgetFields({
-      _i15.ModelStatus: [(r'model', (o) => (o as _i15.ModelStatus).model)],
-      _i16.DynamicQuiz: [
-        (r'path', (o) => (o as _i16.DynamicQuiz).path),
-        (r'retake', (o) => (o as _i16.DynamicQuiz).retake),
-        (r'image', (o) => (o as _i16.DynamicQuiz).image),
+    create: (r) => _i15.DebugWidgetFields({
+      _i16.ModelStatus: [(r'model', (o) => (o as _i16.ModelStatus).model)],
+      _i17.DynamicQuiz: [
+        (r'path', (o) => (o as _i17.DynamicQuiz).path),
+        (r'retake', (o) => (o as _i17.DynamicQuiz).retake),
+        (r'image', (o) => (o as _i17.DynamicQuiz).image),
       ],
-      _i17.QuizLoading: [(r'text', (o) => (o as _i17.QuizLoading).text)],
-      _i17.QuizFailure: [
-        (r'text', (o) => (o as _i17.QuizFailure).text),
-        (r'onRetry', (o) => (o as _i17.QuizFailure).onRetry),
+      _i18.QuizLoading: [(r'text', (o) => (o as _i18.QuizLoading).text)],
+      _i18.QuizFailure: [
+        (r'text', (o) => (o as _i18.QuizFailure).text),
+        (r'onRetry', (o) => (o as _i18.QuizFailure).onRetry),
       ],
-      _i18.SnapBox: [
-        (r'style', (o) => (o as _i18.SnapBox).style),
-        (r'labels', (o) => (o as _i18.SnapBox).labels),
-        (r'onPressed', (o) => (o as _i18.SnapBox).onPressed),
-        (r'selected', (o) => (o as _i18.SnapBox).selected),
-        (r'error', (o) => (o as _i18.SnapBox).error),
-        (r'width', (o) => (o as _i18.SnapBox).width),
-        (r'height', (o) => (o as _i18.SnapBox).height),
-        (r'center', (o) => (o as _i18.SnapBox).center),
+      _i19.GlitchTransition: [
+        (r'program', (o) => (o as _i19.GlitchTransition).program),
+        (r'animation', (o) => (o as _i19.GlitchTransition).animation),
+        (r'child', (o) => (o as _i19.GlitchTransition).child),
+      ],
+      _i20.NeonBackdrop: [
+        (r'name', (o) => (o as _i20.NeonBackdrop).name),
+        (r'neon', (o) => (o as _i20.NeonBackdrop).neon),
+        (r'bright', (o) => (o as _i20.NeonBackdrop).bright),
+        (r'lit', (o) => (o as _i20.NeonBackdrop).lit),
+        (r'placeholder', (o) => (o as _i20.NeonBackdrop).placeholder),
+        (r'child', (o) => (o as _i20.NeonBackdrop).child),
+      ],
+      _i21.NeonText: [
+        (r'text', (o) => (o as _i21.NeonText).text),
+        (r'style', (o) => (o as _i21.NeonText).style),
+        (r'neon', (o) => (o as _i21.NeonText).neon),
+        (r'flicker', (o) => (o as _i21.NeonText).flicker),
+      ],
+      _i22.SnapBox: [
+        (r'style', (o) => (o as _i22.SnapBox).style),
+        (r'labels', (o) => (o as _i22.SnapBox).labels),
+        (r'onPressed', (o) => (o as _i22.SnapBox).onPressed),
+        (r'selected', (o) => (o as _i22.SnapBox).selected),
+        (r'error', (o) => (o as _i22.SnapBox).error),
+        (r'width', (o) => (o as _i22.SnapBox).width),
+        (r'height', (o) => (o as _i22.SnapBox).height),
+        (r'center', (o) => (o as _i22.SnapBox).center),
       ],
     }),
   ),
