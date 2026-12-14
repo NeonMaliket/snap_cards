@@ -251,6 +251,10 @@ const Map<String, String> _$dartDefines = {
     ),
   if (bool.hasEnvironment('SNAPCARDS_GEMMA_URL'))
     'SNAPCARDS_GEMMA_URL': String.fromEnvironment('SNAPCARDS_GEMMA_URL'),
+  if (bool.hasEnvironment('SNAPCARDS_NOTIFICATIONS_ENABLED'))
+    'SNAPCARDS_NOTIFICATIONS_ENABLED': String.fromEnvironment(
+      'SNAPCARDS_NOTIFICATIONS_ENABLED',
+    ),
   if (bool.hasEnvironment('SNAPCARDS_PDF_MAXCHARACTERS'))
     'SNAPCARDS_PDF_MAXCHARACTERS': String.fromEnvironment(
       'SNAPCARDS_PDF_MAXCHARACTERS',
@@ -3920,6 +3924,10 @@ const Map<String, String> _$dartDefines = {
     ),
   if (bool.hasEnvironment('snap-cards.gemma.url'))
     'snap-cards.gemma.url': String.fromEnvironment('snap-cards.gemma.url'),
+  if (bool.hasEnvironment('snap-cards.notifications.enabled'))
+    'snap-cards.notifications.enabled': String.fromEnvironment(
+      'snap-cards.notifications.enabled',
+    ),
   if (bool.hasEnvironment('snap-cards.pdf.max-characters'))
     'snap-cards.pdf.max-characters': String.fromEnvironment(
       'snap-cards.pdf.max-characters',

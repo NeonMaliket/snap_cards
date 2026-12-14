@@ -50,6 +50,8 @@ spring:
         shown-panes: [logs, signals]
 
 snap-cards:
+  notifications:
+    enabled: true
   gemma:
     url: https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm
   pdf:

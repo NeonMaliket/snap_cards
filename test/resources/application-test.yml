@@ -10,3 +10,6 @@ spring:
         content-change: { type: none }
   datasource:
     url: 'sqlite::memory:'
+snap-cards:
+  notifications:
+    enabled: false

@@ -9,8 +9,18 @@
       "default": null,
       "deprecated": null,
       "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
-      "line": 14,
+      "line": 16,
       "class": "new"
+    },
+    {
+      "name": "snap-cards.notifications.enabled",
+      "type": "String",
+      "description": null,
+      "default": null,
+      "deprecated": null,
+      "source": "package:snap_cards/src/listener/model_installed_listener.dart",
+      "line": 7,
+      "class": ""
     },
     {
       "name": "snap-cards.pdf.max-characters",
@@ -159,8 +169,14 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
-      "line": 13,
-      "injects": [],
+      "line": 14,
+      "injects": [
+        {
+          "parameter": "_events",
+          "type": "ApplicationEventPublisher",
+          "qualifier": null
+        }
+      ],
       "members": [
         {
           "name": "call",
@@ -350,6 +366,74 @@
         },
         {
           "name": "stop",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "modelInstalledListener",
+      "type": "ModelInstalledListener",
+      "types": [
+        "ModelInstalledListener"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [
+        "@ConditionalOnProperty('snap-cards.notifications.enabled')"
+      ],
+      "source": "package:snap_cards/src/listener/model_installed_listener.dart",
+      "line": 7,
+      "injects": [
+        {
+          "parameter": "_notifications",
+          "type": "Notifications",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "installed",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "ModelInstalled event"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "type": "Notifications",
+      "types": [
+        "Notifications"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [
+        "@ConditionalOnProperty('snap-cards.notifications.enabled')"
+      ],
+      "source": "package:snap_cards/src/shared/notifications.dart",
+      "line": 10,
+      "injects": [],
+      "members": [
+        {
+          "name": "show",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "int id",
+            "String title",
+            "String body"
+          ]
+        },
+        {
+          "name": "start",
           "kind": "method",
           "type": "Future<void>",
           "parameters": []
@@ -639,6 +723,39 @@
       ]
     },
     {
+      "name": "quizGeneratedListener",
+      "type": "QuizGeneratedListener",
+      "types": [
+        "QuizGeneratedListener"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [
+        "@ConditionalOnProperty('snap-cards.notifications.enabled')"
+      ],
+      "source": "package:snap_cards/src/listener/quiz_generated_listener.dart",
+      "line": 7,
+      "injects": [
+        {
+          "parameter": "_notifications",
+          "type": "Notifications",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "generated",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "QuizGenerated event"
+          ]
+        }
+      ]
+    },
+    {
       "name": "quizGenerationRepository",
       "type": "QuizGenerationRepository",
       "types": [
@@ -763,7 +880,7 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/quiz/service/quiz_generator.dart",
-      "line": 16,
+      "line": 17,
       "injects": [
         {
           "parameter": "builder",
@@ -788,6 +905,11 @@
         {
           "parameter": "_models",
           "type": "ModelChoice",
+          "qualifier": null
+        },
+        {
+          "parameter": "_events",
+          "type": "ApplicationEventPublisher",
           "qualifier": null
         }
       ],

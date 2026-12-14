@@ -52,15 +52,63 @@ class _$QuizHistoryProxy extends _i5.QuizHistory with _i2.AdvisedSubclass {
   }
 }
 
+/// `ModelInstalledListener` as its own proxy: once advice matches it at run
+/// time, each call runs that advice (each member says what the build found for
+/// it).
+class _$ModelInstalledListenerProxy extends _i7.ModelInstalledListener
+    with _i2.AdvisedSubclass {
+  _$ModelInstalledListenerProxy(super.p0);
+
+  /// installed: no advice of its own found by the build
+  @override
+  _i3.Future<void> installed(_i8.ModelInstalled event) {
+    final _$invoker = this.aopInvoker;
+    return _$invoker == null
+        ? super.installed(event)
+        : _$invoker.invokeAsync<void>(
+            proxy: this,
+            target: this,
+            methodIndex: 0,
+            arguments: [event],
+            original: (args) =>
+                super.installed((args[0] as _i8.ModelInstalled)),
+          );
+  }
+}
+
+/// `QuizGeneratedListener` as its own proxy: once advice matches it at run
+/// time, each call runs that advice (each member says what the build found for
+/// it).
+class _$QuizGeneratedListenerProxy extends _i9.QuizGeneratedListener
+    with _i2.AdvisedSubclass {
+  _$QuizGeneratedListenerProxy(super.p0);
+
+  /// generated: no advice of its own found by the build
+  @override
+  _i3.Future<void> generated(_i10.QuizGenerated event) {
+    final _$invoker = this.aopInvoker;
+    return _$invoker == null
+        ? super.generated(event)
+        : _$invoker.invokeAsync<void>(
+            proxy: this,
+            target: this,
+            methodIndex: 0,
+            arguments: [event],
+            original: (args) =>
+                super.generated((args[0] as _i10.QuizGenerated)),
+          );
+  }
+}
+
 /// `GlitchTransitionKind` as its own proxy: once advice matches it at run time,
 /// each call runs that advice (each member says what the build found for it).
-class _$GlitchTransitionKindProxy extends _i7.GlitchTransitionKind
+class _$GlitchTransitionKindProxy extends _i11.GlitchTransitionKind
     with _i2.AdvisedSubclass {
   _$GlitchTransitionKindProxy();
 
   /// build: no advice of its own found by the build
   @override
-  _i8.Widget build(_i8.Widget child, _i9.Animation<double> animation) {
+  _i12.Widget build(_i12.Widget child, _i13.Animation<double> animation) {
     final _$invoker = this.aopInvoker;
     return _$invoker == null
         ? super.build(child, animation)
@@ -70,10 +118,50 @@ class _$GlitchTransitionKindProxy extends _i7.GlitchTransitionKind
             methodIndex: 0,
             arguments: [child, animation],
             original: (args) => super.build(
-              (args[0] as _i8.Widget),
-              (args[1] as _i9.Animation<double>),
+              (args[0] as _i12.Widget),
+              (args[1] as _i13.Animation<double>),
             ),
-          ) as _i8.Widget);
+          ) as _i12.Widget);
+  }
+}
+
+/// `Notifications` as its own proxy: once advice matches it at run time, each
+/// call runs that advice (each member says what the build found for it).
+class _$NotificationsProxy extends _i14.Notifications with _i2.AdvisedSubclass {
+  _$NotificationsProxy();
+
+  /// start: no advice of its own found by the build
+  @override
+  _i3.Future<void> start() {
+    final _$invoker = this.aopInvoker;
+    return _$invoker == null
+        ? super.start()
+        : _$invoker.invokeAsync<void>(
+            proxy: this,
+            target: this,
+            methodIndex: 0,
+            arguments: const [],
+            original: (args) => super.start(),
+          );
+  }
+
+  /// show: no advice of its own found by the build
+  @override
+  _i3.Future<void> show(int id, String title, String body) {
+    final _$invoker = this.aopInvoker;
+    return _$invoker == null
+        ? super.show(id, title, body)
+        : _$invoker.invokeAsync<void>(
+            proxy: this,
+            target: this,
+            methodIndex: 1,
+            arguments: [id, title, body],
+            original: (args) => super.show(
+              (args[0] as int),
+              (args[1] as String),
+              (args[2] as String),
+            ),
+          );
   }
 }
 
@@ -81,10 +169,10 @@ class _$GlitchTransitionKindProxy extends _i7.GlitchTransitionKind
 /// time (each member says what the build found for it).
 class _$MessagesPropertiesProxy
     with _i2.AdvisedWrapper
-    implements _i10.MessagesProperties {
+    implements _i15.MessagesProperties {
   _$MessagesPropertiesProxy(this._target, this.aopInvoker);
 
-  final _i10.MessagesProperties _target;
+  final _i15.MessagesProperties _target;
 
   @override
   final _i2.ProxyInvoker aopInvoker;
@@ -181,10 +269,10 @@ class _$MessagesPropertiesProxy
 /// time (each member says what the build found for it).
 class _$LoggingPropertiesProxy
     with _i2.AdvisedWrapper
-    implements _i11.LoggingProperties {
+    implements _i16.LoggingProperties {
   _$LoggingPropertiesProxy(this._target, this.aopInvoker);
 
-  final _i11.LoggingProperties _target;
+  final _i16.LoggingProperties _target;
 
   @override
   final _i2.ProxyInvoker aopInvoker;
@@ -236,28 +324,28 @@ class _$LoggingPropertiesProxy
   bool get includeApplicationName => this._target.includeApplicationName;
 
   @override
-  _i11.LoggingPatternProperties get pattern => this._target.pattern;
+  _i16.LoggingPatternProperties get pattern => this._target.pattern;
 
   @override
-  _i11.LoggingThresholdProperties get threshold => this._target.threshold;
+  _i16.LoggingThresholdProperties get threshold => this._target.threshold;
 
   @override
-  _i11.LoggingConsoleProperties get console => this._target.console;
+  _i16.LoggingConsoleProperties get console => this._target.console;
 
   @override
-  _i11.LoggingBufferProperties get buffer => this._target.buffer;
+  _i16.LoggingBufferProperties get buffer => this._target.buffer;
 
   @override
-  _i11.LoggingFileProperties get file => this._target.file;
+  _i16.LoggingFileProperties get file => this._target.file;
 
   @override
-  _i11.LoggingCharsetProperties get charset => this._target.charset;
+  _i16.LoggingCharsetProperties get charset => this._target.charset;
 
   @override
-  _i11.LoggingAsyncProperties get async => this._target.async;
+  _i16.LoggingAsyncProperties get async => this._target.async;
 
   @override
-  _i11.LoggingMessageProperties get message => this._target.message;
+  _i16.LoggingMessageProperties get message => this._target.message;
 
   @override
   set enabled(bool value) {
@@ -285,42 +373,42 @@ class _$LoggingPropertiesProxy
   }
 
   @override
-  set pattern(_i11.LoggingPatternProperties value) {
+  set pattern(_i16.LoggingPatternProperties value) {
     this._target.pattern = value;
   }
 
   @override
-  set threshold(_i11.LoggingThresholdProperties value) {
+  set threshold(_i16.LoggingThresholdProperties value) {
     this._target.threshold = value;
   }
 
   @override
-  set console(_i11.LoggingConsoleProperties value) {
+  set console(_i16.LoggingConsoleProperties value) {
     this._target.console = value;
   }
 
   @override
-  set buffer(_i11.LoggingBufferProperties value) {
+  set buffer(_i16.LoggingBufferProperties value) {
     this._target.buffer = value;
   }
 
   @override
-  set file(_i11.LoggingFileProperties value) {
+  set file(_i16.LoggingFileProperties value) {
     this._target.file = value;
   }
 
   @override
-  set charset(_i11.LoggingCharsetProperties value) {
+  set charset(_i16.LoggingCharsetProperties value) {
     this._target.charset = value;
   }
 
   @override
-  set async(_i11.LoggingAsyncProperties value) {
+  set async(_i16.LoggingAsyncProperties value) {
     this._target.async = value;
   }
 
   @override
-  set message(_i11.LoggingMessageProperties value) {
+  set message(_i16.LoggingMessageProperties value) {
     this._target.message = value;
   }
 }

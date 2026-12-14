@@ -15,6 +15,7 @@ import 'package:snap_cards/src/features/quiz/service/quiz_generator.dart'
 import 'package:snap_cards/src/features/quiz/service/quiz_history.dart' as _i6;
 import 'package:snap_cards/src/features/quiz/service/quiz_surface.dart' as _i7;
 import 'package:snap_cards/src/shared/glitch_transition.dart' as _i8;
+import 'package:snap_cards/src/shared/notifications.dart' as _i9;
 import 'package:spring_core_dart/spring_core_dart.dart' as _i1;
 
 /// `@Log` of [GemmaChatModel]: the logger 'snap_cards.GemmaChatModel', for
@@ -93,4 +94,15 @@ abstract final class GlitchTransitionKindLog {
 /// [GlitchTransitionKindLog.log].
 extension $GlitchTransitionKindLog on _i8.GlitchTransitionKind {
   _i1.SpringLog get log => GlitchTransitionKindLog.log;
+}
+
+/// `@Log` of [Notifications]: the logger 'snap_cards.Notifications', for static
+/// code.
+abstract final class NotificationsLog {
+  static const log = _i1.SpringLog(r'snap_cards.Notifications');
+}
+
+/// `@Log` of [Notifications]: `log` in its instances, [NotificationsLog.log].
+extension $NotificationsLog on _i9.Notifications {
+  _i1.SpringLog get log => NotificationsLog.log;
 }

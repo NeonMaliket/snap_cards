@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:snap_cards/spring_gen/log.spring.dart';
 import 'package:snap_cards/src/features/ai/model_choice.dart';
 import 'package:snap_cards/src/features/ai/pdf_tools.dart';
+import 'package:snap_cards/src/features/quiz/service/quiz_generated.dart';
 import 'package:snap_cards/src/features/quiz/service/quiz_usage.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart';
 
@@ -20,6 +21,7 @@ class QuizGenerator {
     this._pdfTools,
     this._mapper,
     this._models,
+    this._events,
     @Value('resources:prompts/quiz-system.st') this._pdfInstructions,
     @Value('resources:prompts/quiz-user.st') this._pdfRequest,
     @Value('resources:prompts/quiz-image-system.st') this._imageInstructions,
@@ -37,6 +39,7 @@ class QuizGenerator {
   final PdfTools _pdfTools;
   final ObjectMapper _mapper;
   final ModelChoice _models;
+  final ApplicationEventPublisher _events;
   final Resource _pdfInstructions;
   final Resource _pdfRequest;
   final Resource _imageInstructions;
@@ -62,13 +65,22 @@ class QuizGenerator {
     );
     _logProblems(conversation);
     final request = await (image ? _imageRequest : _pdfRequest).readAsString();
+    final media = image ? await _photos(path, one: _small) : const <Media>[];
     unawaited(
-      conversation.send(
-        request,
-        media: image ? await _photos(path, one: _small) : const [],
-      ),
+      conversation
+          .send(request, media: media)
+          .then<void>((_) => _announce(conversation, usage)),
     );
     return (conversation, usage);
+  }
+
+  void _announce(A2uiConversation conversation, QuizUsage usage) {
+    final done = conversation.entries.any(
+      (entry) => entry.kind == A2uiEntryKind.surface,
+    );
+    if (done) {
+      _events.publishEvent(QuizGenerated(usage.stats));
+    }
   }
 
   bool get _small => switch (_models.selected) {
