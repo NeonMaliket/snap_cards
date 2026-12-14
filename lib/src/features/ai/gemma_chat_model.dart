@@ -4,23 +4,21 @@ import 'dart:typed_data';
 
 import 'package:flutter_edge_ai/flutter_edge_ai.dart' as edge;
 import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
-import 'package:snap_cards/spring_gen/main.spring.dart';
+import 'package:snap_cards/spring_gen/log.spring.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart';
 
 @Component()
 @Order(2)
 @Log()
 class GemmaChatModel extends LocalChatModel {
-  GemmaChatModel(
-    @Value('asset:assets/ai/models/gemma-4-E2B-it.litertlm') this._file,
-  );
+  GemmaChatModel(@Value(r'${snap-cards.gemma.url}') this._url);
 
   static const name = 'Gemma 4 E2B';
   static const _contextWindow = 8192;
   static const _tokensPerImage = 280;
   static const _conversationText = ConversationText();
 
-  final Resource _file;
+  final String _url;
   edge.InferenceModel? _model;
 
   @override
@@ -47,9 +45,11 @@ class GemmaChatModel extends LocalChatModel {
       await edge.FlutterEdgeAi.initialize(
         inferenceEngines: const [LiteRtLmEngine()],
       );
-      await _installer().install();
+      await _installer(progress).install();
       _model = await edge.FlutterEdgeAi.getActiveModel(
         maxTokens: _contextWindow,
+        preferredBackend: edge.PreferredBackend.cpu,
+        preferredVisionBackend: edge.PreferredBackend.cpu,
         supportImage: true,
       );
       log.info('$name ready');
@@ -64,18 +64,13 @@ class GemmaChatModel extends LocalChatModel {
     }
   }
 
-  edge.InferenceInstallationBuilder _installer() {
-    final file = _file as AssetResource;
-    final installer = edge.FlutterEdgeAi.installModel(
-      modelType: edge.ModelType.gemma4,
-      fileType: edge.ModelFileType.litertlm,
-    );
-    return switch (file.nativeLocation()) {
-      AssetFile(:final path) => installer.fromFile(path),
-      AndroidAsset() => installer.fromAsset(file.key),
-      AssetUrl() => throw UnsupportedError('$name does not run on the web'),
-    };
-  }
+  edge.InferenceInstallationBuilder _installer(ProgressSink? progress) =>
+      edge.FlutterEdgeAi.installModel(
+            modelType: edge.ModelType.gemma4,
+            fileType: edge.ModelFileType.litertlm,
+          )
+          .fromNetwork(_url)
+          .withProgress((percent) => progress?.call(percent / 100));
 
   @override
   Stream<ChatResponse> generate(Prompt prompt) async* {

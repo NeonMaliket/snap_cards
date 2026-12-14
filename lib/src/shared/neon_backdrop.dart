@@ -30,6 +30,7 @@ class NeonBackdrop extends StatelessWidget {
   Widget build(BuildContext context) => SceneBackdrop(
     name: name,
     margin: margin,
+    maxFrameRate: 15,
     placeholder: placeholder,
     scene: (context, surface) => [
       _Neon(

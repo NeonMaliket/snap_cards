@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:snap_cards/spring_gen/main.spring.dart';
+import 'package:snap_cards/spring_gen/log.spring.dart';
 import 'package:snap_cards/src/shared/content_transition_kind.dart';
 import 'package:spring_boot_starter_flutter_scene/spring_boot_starter_flutter_scene.dart';
 

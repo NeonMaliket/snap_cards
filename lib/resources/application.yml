@@ -29,6 +29,8 @@ spring:
     scene:
       max-frame-rate: 60
       preload: eager
+      when:
+        generating: still
       materials:
         neon:
           source: assets/materials/neon.fmat
@@ -50,5 +52,7 @@ spring:
         shown-panes: [logs, signals]
 
 snap-cards:
+  gemma:
+    url: https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm
   pdf:
     max-characters: 4000

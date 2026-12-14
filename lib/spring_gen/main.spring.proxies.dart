@@ -34,7 +34,7 @@ class _$PdfToolsProxy extends _i1.PdfTools with _i2.AdvisedSubclass {
 /// `QuizHistory` as its own proxy: once advice matches it at run time, each
 /// call runs that advice (each member says what the build found for it).
 class _$QuizHistoryProxy extends _i5.QuizHistory with _i2.AdvisedSubclass {
-  _$QuizHistoryProxy(super.p0, super.p1);
+  _$QuizHistoryProxy(super.p0, super.p1, super.p2);
 
   /// save: `@Transactional()`
   @override
@@ -254,6 +254,12 @@ class _$LoggingPropertiesProxy
   _i11.LoggingCharsetProperties get charset => this._target.charset;
 
   @override
+  _i11.LoggingAsyncProperties get async => this._target.async;
+
+  @override
+  _i11.LoggingMessageProperties get message => this._target.message;
+
+  @override
   set enabled(bool value) {
     this._target.enabled = value;
   }
@@ -306,5 +312,15 @@ class _$LoggingPropertiesProxy
   @override
   set charset(_i11.LoggingCharsetProperties value) {
     this._target.charset = value;
+  }
+
+  @override
+  set async(_i11.LoggingAsyncProperties value) {
+    this._target.async = value;
+  }
+
+  @override
+  set message(_i11.LoggingMessageProperties value) {
+    this._target.message = value;
   }
 }

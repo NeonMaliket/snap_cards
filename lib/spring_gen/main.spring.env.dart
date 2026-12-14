@@ -16,6 +16,24 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('ANTHROPIC_API_KEY'))
     'ANTHROPIC_API_KEY': String.fromEnvironment('ANTHROPIC_API_KEY'),
   if (bool.hasEnvironment('DEBUG')) 'DEBUG': String.fromEnvironment('DEBUG'),
+  if (bool.hasEnvironment('LOGGING_ASYNC_ENABLED'))
+    'LOGGING_ASYNC_ENABLED': String.fromEnvironment('LOGGING_ASYNC_ENABLED'),
+  if (bool.hasEnvironment('LOGGING_ASYNC_MAXFLUSHTIME'))
+    'LOGGING_ASYNC_MAXFLUSHTIME': String.fromEnvironment(
+      'LOGGING_ASYNC_MAXFLUSHTIME',
+    ),
+  if (bool.hasEnvironment('LOGGING_ASYNC_MAXINMEMORYSIZE'))
+    'LOGGING_ASYNC_MAXINMEMORYSIZE': String.fromEnvironment(
+      'LOGGING_ASYNC_MAXINMEMORYSIZE',
+    ),
+  if (bool.hasEnvironment('LOGGING_ASYNC_NEVERBLOCK'))
+    'LOGGING_ASYNC_NEVERBLOCK': String.fromEnvironment(
+      'LOGGING_ASYNC_NEVERBLOCK',
+    ),
+  if (bool.hasEnvironment('LOGGING_ASYNC_QUEUESIZE'))
+    'LOGGING_ASYNC_QUEUESIZE': String.fromEnvironment(
+      'LOGGING_ASYNC_QUEUESIZE',
+    ),
   if (bool.hasEnvironment('LOGGING_BUFFER_CAPACITY'))
     'LOGGING_BUFFER_CAPACITY': String.fromEnvironment(
       'LOGGING_BUFFER_CAPACITY',
@@ -81,6 +99,10 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('LOGGING_LEVEL_SNAP_CARDS_APPLECHATMODEL'))
     'LOGGING_LEVEL_SNAP_CARDS_APPLECHATMODEL': String.fromEnvironment(
       'LOGGING_LEVEL_SNAP_CARDS_APPLECHATMODEL',
+    ),
+  if (bool.hasEnvironment('LOGGING_MESSAGE_MAXLENGTH'))
+    'LOGGING_MESSAGE_MAXLENGTH': String.fromEnvironment(
+      'LOGGING_MESSAGE_MAXLENGTH',
     ),
   if (bool.hasEnvironment('LOGGING_PATTERN_CONSOLE'))
     'LOGGING_PATTERN_CONSOLE': String.fromEnvironment(
@@ -227,6 +249,8 @@ const Map<String, String> _$dartDefines = {
     'MANAGEMENT_INFO_OS_ENABLED': String.fromEnvironment(
       'MANAGEMENT_INFO_OS_ENABLED',
     ),
+  if (bool.hasEnvironment('SNAPCARDS_GEMMA_URL'))
+    'SNAPCARDS_GEMMA_URL': String.fromEnvironment('SNAPCARDS_GEMMA_URL'),
   if (bool.hasEnvironment('SNAPCARDS_PDF_MAXCHARACTERS'))
     'SNAPCARDS_PDF_MAXCHARACTERS': String.fromEnvironment(
       'SNAPCARDS_PDF_MAXCHARACTERS',
@@ -2908,6 +2932,10 @@ const Map<String, String> _$dartDefines = {
     'SPRING_FLUTTER_SCENE_SLOW_PROBE': String.fromEnvironment(
       'SPRING_FLUTTER_SCENE_SLOW_PROBE',
     ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_WHEN_GENERATING'))
+    'SPRING_FLUTTER_SCENE_WHEN_GENERATING': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_WHEN_GENERATING',
+    ),
   if (bool.hasEnvironment('SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0'))
     'SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0': String.fromEnvironment(
       'SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0',
@@ -3028,6 +3056,15 @@ const Map<String, String> _$dartDefines = {
     'SPRING_FLUTTER_SPLASH_YIELDFRAMES': String.fromEnvironment(
       'SPRING_FLUTTER_SPLASH_YIELDFRAMES',
     ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_WEB_CONTENTSECURITYPOLICY'))
+    'SPRING_FLUTTER_WEB_CONTENTSECURITYPOLICY': String.fromEnvironment(
+      'SPRING_FLUTTER_WEB_CONTENTSECURITYPOLICY',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_WEB_CONTENTSECURITYPOLICYREPORTONLY'))
+    'SPRING_FLUTTER_WEB_CONTENTSECURITYPOLICYREPORTONLY':
+        String.fromEnvironment(
+          'SPRING_FLUTTER_WEB_CONTENTSECURITYPOLICYREPORTONLY',
+        ),
   if (bool.hasEnvironment('SPRING_FLUTTER_WEB_DEVSERVER_BASEHREF'))
     'SPRING_FLUTTER_WEB_DEVSERVER_BASEHREF': String.fromEnvironment(
       'SPRING_FLUTTER_WEB_DEVSERVER_BASEHREF',
@@ -3641,6 +3678,24 @@ const Map<String, String> _$dartDefines = {
         ),
   if (bool.hasEnvironment('TRACE')) 'TRACE': String.fromEnvironment('TRACE'),
   if (bool.hasEnvironment('debug')) 'debug': String.fromEnvironment('debug'),
+  if (bool.hasEnvironment('logging.async.enabled'))
+    'logging.async.enabled': String.fromEnvironment('logging.async.enabled'),
+  if (bool.hasEnvironment('logging.async.max-flush-time'))
+    'logging.async.max-flush-time': String.fromEnvironment(
+      'logging.async.max-flush-time',
+    ),
+  if (bool.hasEnvironment('logging.async.max-in-memory-size'))
+    'logging.async.max-in-memory-size': String.fromEnvironment(
+      'logging.async.max-in-memory-size',
+    ),
+  if (bool.hasEnvironment('logging.async.never-block'))
+    'logging.async.never-block': String.fromEnvironment(
+      'logging.async.never-block',
+    ),
+  if (bool.hasEnvironment('logging.async.queue-size'))
+    'logging.async.queue-size': String.fromEnvironment(
+      'logging.async.queue-size',
+    ),
   if (bool.hasEnvironment('logging.buffer.capacity'))
     'logging.buffer.capacity': String.fromEnvironment(
       'logging.buffer.capacity',
@@ -3707,6 +3762,10 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('logging.level.snap_cards.AppleChatModel'))
     'logging.level.snap_cards.AppleChatModel': String.fromEnvironment(
       'logging.level.snap_cards.AppleChatModel',
+    ),
+  if (bool.hasEnvironment('logging.message.max-length'))
+    'logging.message.max-length': String.fromEnvironment(
+      'logging.message.max-length',
     ),
   if (bool.hasEnvironment('logging.pattern.console'))
     'logging.pattern.console': String.fromEnvironment(
@@ -3855,6 +3914,8 @@ const Map<String, String> _$dartDefines = {
     'management.info.os.enabled': String.fromEnvironment(
       'management.info.os.enabled',
     ),
+  if (bool.hasEnvironment('snap-cards.gemma.url'))
+    'snap-cards.gemma.url': String.fromEnvironment('snap-cards.gemma.url'),
   if (bool.hasEnvironment('snap-cards.pdf.max-characters'))
     'snap-cards.pdf.max-characters': String.fromEnvironment(
       'snap-cards.pdf.max-characters',
@@ -6547,6 +6608,10 @@ const Map<String, String> _$dartDefines = {
     'spring.flutter.scene.slow.probe': String.fromEnvironment(
       'spring.flutter.scene.slow.probe',
     ),
+  if (bool.hasEnvironment('spring.flutter.scene.when.generating'))
+    'spring.flutter.scene.when.generating': String.fromEnvironment(
+      'spring.flutter.scene.when.generating',
+    ),
   if (bool.hasEnvironment('spring.flutter.shortcuts.debug.open[0]'))
     'spring.flutter.shortcuts.debug.open[0]': String.fromEnvironment(
       'spring.flutter.shortcuts.debug.open[0]',
@@ -6667,6 +6732,17 @@ const Map<String, String> _$dartDefines = {
     'spring.flutter.splash.yield-frames': String.fromEnvironment(
       'spring.flutter.splash.yield-frames',
     ),
+  if (bool.hasEnvironment('spring.flutter.web.content-security-policy'))
+    'spring.flutter.web.content-security-policy': String.fromEnvironment(
+      'spring.flutter.web.content-security-policy',
+    ),
+  if (bool.hasEnvironment(
+    'spring.flutter.web.content-security-policy-report-only',
+  ))
+    'spring.flutter.web.content-security-policy-report-only':
+        String.fromEnvironment(
+          'spring.flutter.web.content-security-policy-report-only',
+        ),
   if (bool.hasEnvironment('spring.flutter.web.dev-server.base-href'))
     'spring.flutter.web.dev-server.base-href': String.fromEnvironment(
       'spring.flutter.web.dev-server.base-href',

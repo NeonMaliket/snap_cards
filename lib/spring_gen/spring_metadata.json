@@ -3,6 +3,16 @@
   "package": "snap_cards",
   "properties": [
     {
+      "name": "snap-cards.gemma.url",
+      "type": "String",
+      "description": null,
+      "default": null,
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
+      "line": 14,
+      "class": "new"
+    },
+    {
       "name": "snap-cards.pdf.max-characters",
       "type": "String",
       "description": null,
@@ -369,6 +379,95 @@
       ]
     },
     {
+      "name": "localGeneration",
+      "type": "LocalGeneration",
+      "types": [
+        "LocalGeneration",
+        "ChangeNotifier",
+        "Listenable",
+        "SceneCondition"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/local_generation.dart",
+      "line": 5,
+      "injects": [],
+      "members": [
+        {
+          "name": "addListener",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "void Function() listener"
+          ]
+        },
+        {
+          "name": "dispose",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "during",
+          "kind": "method",
+          "type": "Future<T>",
+          "parameters": [
+            "Future<T> work"
+          ]
+        },
+        {
+          "name": "hasListeners",
+          "kind": "getter",
+          "type": "bool"
+        },
+        {
+          "name": "holds",
+          "kind": "getter",
+          "type": "bool"
+        },
+        {
+          "name": "name",
+          "kind": "getter",
+          "type": "String"
+        },
+        {
+          "name": "notifyListeners",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "removeListener",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "void Function() listener"
+          ]
+        },
+        {
+          "name": "settled",
+          "kind": "getter",
+          "type": "bool"
+        },
+        {
+          "name": "state",
+          "kind": "getter",
+          "type": "String"
+        },
+        {
+          "name": "whileListening",
+          "kind": "method",
+          "type": "Stream<T>",
+          "parameters": [
+            "Stream<T> stream"
+          ]
+        }
+      ]
+    },
+    {
       "name": "modelChoice",
       "type": "ModelChoice",
       "types": [
@@ -380,7 +479,7 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/ai/model_choice.dart",
-      "line": 7,
+      "line": 8,
       "injects": [
         {
           "parameter": null,
@@ -878,7 +977,7 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/quiz/service/quiz_history.dart",
-      "line": 11,
+      "line": 10,
       "injects": [
         {
           "parameter": "_quizzes",
@@ -888,6 +987,11 @@
         {
           "parameter": "_generations",
           "type": "QuizGenerationRepository",
+          "qualifier": null
+        },
+        {
+          "parameter": "_mapper",
+          "type": "QuizHistoryMapper",
           "qualifier": null
         }
       ],
@@ -904,6 +1008,73 @@
           "type": "Future<void>",
           "parameters": [
             "QuizModel quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quizHistoryMapper",
+      "type": "QuizHistoryMapper",
+      "types": [
+        "QuizHistoryMapper"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/quiz/mapping/quiz_history_mapper.dart",
+      "line": 7,
+      "injects": [],
+      "members": [
+        {
+          "name": "toDuration",
+          "kind": "method",
+          "type": "Duration",
+          "parameters": [
+            "int milliseconds"
+          ]
+        },
+        {
+          "name": "toEntity",
+          "kind": "method",
+          "type": "QuizEntity",
+          "parameters": [
+            "QuizModel quiz"
+          ]
+        },
+        {
+          "name": "toGeneration",
+          "kind": "method",
+          "type": "QuizGenerationEntity",
+          "parameters": [
+            "QuizStats stats",
+            "String quizId"
+          ]
+        },
+        {
+          "name": "toMilliseconds",
+          "kind": "method",
+          "type": "int",
+          "parameters": [
+            "Duration duration"
+          ]
+        },
+        {
+          "name": "toModel",
+          "kind": "method",
+          "type": "QuizModel",
+          "parameters": [
+            "QuizEntity quiz",
+            "QuizStats? stats"
+          ]
+        },
+        {
+          "name": "toStats",
+          "kind": "method",
+          "type": "QuizStats",
+          "parameters": [
+            "QuizGenerationEntity generation"
           ]
         }
       ]
@@ -1260,11 +1431,16 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/ai/model_choice.dart",
-      "line": 38,
+      "line": 39,
       "injects": [
         {
           "parameter": "_choice",
           "type": "ModelChoice",
+          "qualifier": null
+        },
+        {
+          "parameter": "_generation",
+          "type": "LocalGeneration",
           "qualifier": null
         }
       ],

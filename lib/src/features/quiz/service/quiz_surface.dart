@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:snap_cards/spring_gen/main.spring.dart';
+import 'package:snap_cards/spring_gen/log.spring.dart';
 import 'package:snap_cards/src/features/dynamic_quiz/components/quiz_components.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart';
 

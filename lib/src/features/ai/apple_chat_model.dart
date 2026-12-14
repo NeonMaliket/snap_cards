@@ -11,7 +11,7 @@ import 'package:flutter_local_ai/flutter_local_ai.dart'
         LocalAiModel,
         LocalAiSession,
         LocalAiTool;
-import 'package:snap_cards/spring_gen/main.spring.dart';
+import 'package:snap_cards/spring_gen/log.spring.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart';
 
 @Component()

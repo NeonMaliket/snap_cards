@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:math' show Random, min;
 import 'dart:ui' as ui;
 
-import 'package:snap_cards/spring_gen/main.spring.dart';
+import 'package:snap_cards/spring_gen/log.spring.dart';
 import 'package:snap_cards/src/features/ai/model_choice.dart';
 import 'package:snap_cards/src/features/ai/pdf_tools.dart';
 import 'package:snap_cards/src/features/quiz/service/quiz_usage.dart';
