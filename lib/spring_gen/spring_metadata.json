@@ -21,6 +21,26 @@
       "source": "package:snap_cards/src/features/ai/pdf_tools.dart",
       "line": 24,
       "class": "new"
+    },
+    {
+      "name": "snap-cards.system-model.context-window",
+      "type": "String",
+      "description": null,
+      "default": "4096",
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/system_chat_model.dart",
+      "line": 25,
+      "class": "new"
+    },
+    {
+      "name": "snap-cards.system-model.name",
+      "type": "String",
+      "description": null,
+      "default": "System",
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/system_chat_model.dart",
+      "line": 23,
+      "class": "new"
     }
   ],
   "hints": [],
@@ -94,111 +114,6 @@
           "kind": "method",
           "type": "IdGenerator",
           "parameters": []
-        }
-      ]
-    },
-    {
-      "name": "appleChatModel",
-      "type": "AppleChatModel",
-      "types": [
-        "AppleChatModel",
-        "LocalChatModel",
-        "ChatModel",
-        "BeanFactoryAware",
-        "Aware"
-      ],
-      "scope": "singleton",
-      "primary": false,
-      "qualifiers": [],
-      "profiles": [],
-      "conditions": [],
-      "source": "package:snap_cards/src/features/ai/apple_chat_model.dart",
-      "line": 20,
-      "injects": [
-        {
-          "parameter": "_estimator",
-          "type": "TokenCountEstimator",
-          "qualifier": null
-        }
-      ],
-      "members": [
-        {
-          "name": "call",
-          "kind": "method",
-          "type": "Future<ChatResponse>",
-          "parameters": [
-            "Prompt prompt"
-          ]
-        },
-        {
-          "name": "capabilities",
-          "kind": "getter",
-          "type": "ModelCapabilities"
-        },
-        {
-          "name": "defaultOptions",
-          "kind": "getter",
-          "type": "ChatOptions"
-        },
-        {
-          "name": "generate",
-          "kind": "method",
-          "type": "Stream<ChatResponse>",
-          "parameters": [
-            "Prompt prompt"
-          ]
-        },
-        {
-          "name": "prepare",
-          "kind": "method",
-          "type": "Future<void>",
-          "parameters": [
-            "[void Function(double)? progress]"
-          ]
-        },
-        {
-          "name": "readiness",
-          "kind": "getter",
-          "type": "ModelReadiness"
-        },
-        {
-          "name": "readinessChanges",
-          "kind": "getter",
-          "type": "Stream<ModelReadiness>"
-        },
-        {
-          "name": "release",
-          "kind": "method",
-          "type": "Future<void>",
-          "parameters": []
-        },
-        {
-          "name": "setBeanFactory",
-          "kind": "method",
-          "type": "void",
-          "parameters": [
-            "BeanFactory beanFactory"
-          ]
-        },
-        {
-          "name": "start",
-          "kind": "method",
-          "type": "Future<void>",
-          "parameters": []
-        },
-        {
-          "name": "stop",
-          "kind": "method",
-          "type": "Future<void>",
-          "parameters": []
-        },
-        {
-          "name": "stream",
-          "kind": "method",
-          "type": "Stream<ChatResponse>",
-          "parameters": [
-            "Prompt prompt"
-          ]
         }
       ]
     },
@@ -379,95 +294,6 @@
       ]
     },
     {
-      "name": "localGeneration",
-      "type": "LocalGeneration",
-      "types": [
-        "LocalGeneration",
-        "ChangeNotifier",
-        "Listenable",
-        "SceneCondition"
-      ],
-      "scope": "singleton",
-      "primary": false,
-      "qualifiers": [],
-      "profiles": [],
-      "conditions": [],
-      "source": "package:snap_cards/src/features/scene/local_generation.dart",
-      "line": 5,
-      "injects": [],
-      "members": [
-        {
-          "name": "addListener",
-          "kind": "method",
-          "type": "void",
-          "parameters": [
-            "void Function() listener"
-          ]
-        },
-        {
-          "name": "dispose",
-          "kind": "method",
-          "type": "void",
-          "parameters": []
-        },
-        {
-          "name": "during",
-          "kind": "method",
-          "type": "Future<T>",
-          "parameters": [
-            "Future<T> work"
-          ]
-        },
-        {
-          "name": "hasListeners",
-          "kind": "getter",
-          "type": "bool"
-        },
-        {
-          "name": "holds",
-          "kind": "getter",
-          "type": "bool"
-        },
-        {
-          "name": "name",
-          "kind": "getter",
-          "type": "String"
-        },
-        {
-          "name": "notifyListeners",
-          "kind": "method",
-          "type": "void",
-          "parameters": []
-        },
-        {
-          "name": "removeListener",
-          "kind": "method",
-          "type": "void",
-          "parameters": [
-            "void Function() listener"
-          ]
-        },
-        {
-          "name": "settled",
-          "kind": "getter",
-          "type": "bool"
-        },
-        {
-          "name": "state",
-          "kind": "getter",
-          "type": "String"
-        },
-        {
-          "name": "whileListening",
-          "kind": "method",
-          "type": "Stream<T>",
-          "parameters": [
-            "Stream<T> stream"
-          ]
-        }
-      ]
-    },
-    {
       "name": "modelChoice",
       "type": "ModelChoice",
       "types": [
@@ -479,7 +305,7 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/ai/model_choice.dart",
-      "line": 8,
+      "line": 9,
       "injects": [
         {
           "parameter": null,
@@ -493,6 +319,12 @@
         }
       ],
       "members": [
+        {
+          "name": "follow",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
         {
           "name": "models",
           "kind": "field",
@@ -515,6 +347,12 @@
           "name": "selectedIndex",
           "kind": "field",
           "type": "int"
+        },
+        {
+          "name": "stop",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
         }
       ]
     },
@@ -1431,16 +1269,11 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/ai/model_choice.dart",
-      "line": 39,
+      "line": 69,
       "injects": [
         {
           "parameter": "_choice",
           "type": "ModelChoice",
-          "qualifier": null
-        },
-        {
-          "parameter": "_generation",
-          "type": "LocalGeneration",
           "qualifier": null
         }
       ],
@@ -1493,10 +1326,122 @@
           ]
         }
       ]
+    },
+    {
+      "name": "systemChatModel",
+      "type": "SystemChatModel",
+      "types": [
+        "SystemChatModel",
+        "LocalChatModel",
+        "ChatModel",
+        "BeanFactoryAware",
+        "Aware"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/system_chat_model.dart",
+      "line": 20,
+      "injects": [
+        {
+          "parameter": "_estimator",
+          "type": "TokenCountEstimator",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "call",
+          "kind": "method",
+          "type": "Future<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        },
+        {
+          "name": "capabilities",
+          "kind": "getter",
+          "type": "ModelCapabilities"
+        },
+        {
+          "name": "defaultOptions",
+          "kind": "getter",
+          "type": "ChatOptions"
+        },
+        {
+          "name": "generate",
+          "kind": "method",
+          "type": "Stream<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        },
+        {
+          "name": "name",
+          "kind": "field",
+          "type": "String"
+        },
+        {
+          "name": "prepare",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "[void Function(double)? progress]"
+          ]
+        },
+        {
+          "name": "readiness",
+          "kind": "getter",
+          "type": "ModelReadiness"
+        },
+        {
+          "name": "readinessChanges",
+          "kind": "getter",
+          "type": "Stream<ModelReadiness>"
+        },
+        {
+          "name": "release",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "setBeanFactory",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "BeanFactory beanFactory"
+          ]
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "stop",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "stream",
+          "kind": "method",
+          "type": "Stream<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        }
+      ]
     }
   ],
   "profiles": [
+    "android",
     "debug",
+    "ios",
     "test"
   ],
   "autoConfigurations": [

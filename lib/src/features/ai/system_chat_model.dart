@@ -17,20 +17,27 @@ import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.da
 @Component()
 @Order(1)
 @Log()
-class AppleChatModel extends LocalChatModel {
-  AppleChatModel(this._estimator);
+class SystemChatModel extends LocalChatModel {
+  SystemChatModel(
+    this._estimator,
+    @Value(r'${snap-cards.system-model.name:System}') this.name,
+    @Value(r'${snap-cards.system-model.context-window:4096}')
+    this._contextWindow,
+  );
 
   static const _maxOutputTokens = 1500;
   static const _conversation = ConversationText();
 
   final TokenCountEstimator _estimator;
+  final String name;
+  final int _contextWindow;
 
   LocalAiModel? _model;
   LocalAiBackendCapabilities? _backend;
 
   @override
   ModelCapabilities get capabilities => ModelCapabilities(
-    contextWindow: 4096,
+    contextWindow: _contextWindow,
     maxOutputTokens: _maxOutputTokens,
     tools: _backend?.supportsToolCalling ?? false,
     images: _backend?.supportsVision ?? false,

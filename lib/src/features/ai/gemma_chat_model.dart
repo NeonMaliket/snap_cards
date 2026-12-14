@@ -46,6 +46,7 @@ class GemmaChatModel extends LocalChatModel {
         inferenceEngines: const [LiteRtLmEngine()],
       );
       await _installer(progress).install();
+      readiness = const ModelPreparing();
       _model = await edge.FlutterEdgeAi.getActiveModel(
         maxTokens: _contextWindow,
         preferredBackend: edge.PreferredBackend.cpu,
@@ -66,11 +67,12 @@ class GemmaChatModel extends LocalChatModel {
 
   edge.InferenceInstallationBuilder _installer(ProgressSink? progress) =>
       edge.FlutterEdgeAi.installModel(
-            modelType: edge.ModelType.gemma4,
-            fileType: edge.ModelFileType.litertlm,
-          )
-          .fromNetwork(_url)
-          .withProgress((percent) => progress?.call(percent / 100));
+        modelType: edge.ModelType.gemma4,
+        fileType: edge.ModelFileType.litertlm,
+      ).fromNetwork(_url).withProgress((percent) {
+        readiness = ModelPreparing(percent / 100);
+        progress?.call(percent / 100);
+      });
 
   @override
   Stream<ChatResponse> generate(Prompt prompt) async* {

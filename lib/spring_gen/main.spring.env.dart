@@ -255,6 +255,14 @@ const Map<String, String> _$dartDefines = {
     'SNAPCARDS_PDF_MAXCHARACTERS': String.fromEnvironment(
       'SNAPCARDS_PDF_MAXCHARACTERS',
     ),
+  if (bool.hasEnvironment('SNAPCARDS_SYSTEMMODEL_CONTEXTWINDOW'))
+    'SNAPCARDS_SYSTEMMODEL_CONTEXTWINDOW': String.fromEnvironment(
+      'SNAPCARDS_SYSTEMMODEL_CONTEXTWINDOW',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SYSTEMMODEL_NAME'))
+    'SNAPCARDS_SYSTEMMODEL_NAME': String.fromEnvironment(
+      'SNAPCARDS_SYSTEMMODEL_NAME',
+    ),
   if (bool.hasEnvironment('SPRING_AI_A2UI_CATALOGID'))
     'SPRING_AI_A2UI_CATALOGID': String.fromEnvironment(
       'SPRING_AI_A2UI_CATALOGID',
@@ -2932,10 +2940,6 @@ const Map<String, String> _$dartDefines = {
     'SPRING_FLUTTER_SCENE_SLOW_PROBE': String.fromEnvironment(
       'SPRING_FLUTTER_SCENE_SLOW_PROBE',
     ),
-  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_WHEN_GENERATING'))
-    'SPRING_FLUTTER_SCENE_WHEN_GENERATING': String.fromEnvironment(
-      'SPRING_FLUTTER_SCENE_WHEN_GENERATING',
-    ),
   if (bool.hasEnvironment('SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0'))
     'SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0': String.fromEnvironment(
       'SPRING_FLUTTER_SHORTCUTS_DEBUG_OPEN_0',
@@ -3919,6 +3923,14 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('snap-cards.pdf.max-characters'))
     'snap-cards.pdf.max-characters': String.fromEnvironment(
       'snap-cards.pdf.max-characters',
+    ),
+  if (bool.hasEnvironment('snap-cards.system-model.context-window'))
+    'snap-cards.system-model.context-window': String.fromEnvironment(
+      'snap-cards.system-model.context-window',
+    ),
+  if (bool.hasEnvironment('snap-cards.system-model.name'))
+    'snap-cards.system-model.name': String.fromEnvironment(
+      'snap-cards.system-model.name',
     ),
   if (bool.hasEnvironment('spring.ai.a2ui.catalog-id'))
     'spring.ai.a2ui.catalog-id': String.fromEnvironment(
@@ -6607,10 +6619,6 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('spring.flutter.scene.slow.probe'))
     'spring.flutter.scene.slow.probe': String.fromEnvironment(
       'spring.flutter.scene.slow.probe',
-    ),
-  if (bool.hasEnvironment('spring.flutter.scene.when.generating'))
-    'spring.flutter.scene.when.generating': String.fromEnvironment(
-      'spring.flutter.scene.when.generating',
     ),
   if (bool.hasEnvironment('spring.flutter.shortcuts.debug.open[0]'))
     'spring.flutter.shortcuts.debug.open[0]': String.fromEnvironment(

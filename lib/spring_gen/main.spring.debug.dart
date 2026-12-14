@@ -48,7 +48,7 @@ get _$debugAutoConfigurationMetadata => {
 
 /// The hash of the generated code, which a hot reload compares to restart
 /// the application only when its beans changed (`SpringApplication.reload`).
-const _$fingerprint = '5e1fb99e';
+const _$fingerprint = '4626c2eb';
 
 /// For hot reload: [running] if the generated code is unchanged, else a
 /// restarted application with the new beans and the same arguments;
@@ -88,29 +88,34 @@ List<_i2.BeanDefinition<Object>> get _$debugWidgetFields => [
         (r'animation', (o) => (o as _i7.GlitchTransition).animation),
         (r'child', (o) => (o as _i7.GlitchTransition).child),
       ],
-      _i22.NeonBackdrop: [
-        (r'name', (o) => (o as _i22.NeonBackdrop).name),
-        (r'neon', (o) => (o as _i22.NeonBackdrop).neon),
-        (r'bright', (o) => (o as _i22.NeonBackdrop).bright),
-        (r'lit', (o) => (o as _i22.NeonBackdrop).lit),
-        (r'placeholder', (o) => (o as _i22.NeonBackdrop).placeholder),
-        (r'child', (o) => (o as _i22.NeonBackdrop).child),
+      _i22.GradientLabel: [
+        (r'text', (o) => (o as _i22.GradientLabel).text),
+        (r'style', (o) => (o as _i22.GradientLabel).style),
+        (r'colors', (o) => (o as _i22.GradientLabel).colors),
       ],
-      _i23.NeonText: [
-        (r'text', (o) => (o as _i23.NeonText).text),
-        (r'style', (o) => (o as _i23.NeonText).style),
-        (r'neon', (o) => (o as _i23.NeonText).neon),
-        (r'flicker', (o) => (o as _i23.NeonText).flicker),
+      _i23.NeonBackdrop: [
+        (r'name', (o) => (o as _i23.NeonBackdrop).name),
+        (r'neon', (o) => (o as _i23.NeonBackdrop).neon),
+        (r'bright', (o) => (o as _i23.NeonBackdrop).bright),
+        (r'lit', (o) => (o as _i23.NeonBackdrop).lit),
+        (r'placeholder', (o) => (o as _i23.NeonBackdrop).placeholder),
+        (r'child', (o) => (o as _i23.NeonBackdrop).child),
       ],
-      _i24.SnapBox: [
-        (r'style', (o) => (o as _i24.SnapBox).style),
-        (r'labels', (o) => (o as _i24.SnapBox).labels),
-        (r'onPressed', (o) => (o as _i24.SnapBox).onPressed),
-        (r'selected', (o) => (o as _i24.SnapBox).selected),
-        (r'error', (o) => (o as _i24.SnapBox).error),
-        (r'width', (o) => (o as _i24.SnapBox).width),
-        (r'height', (o) => (o as _i24.SnapBox).height),
-        (r'center', (o) => (o as _i24.SnapBox).center),
+      _i24.NeonText: [
+        (r'text', (o) => (o as _i24.NeonText).text),
+        (r'style', (o) => (o as _i24.NeonText).style),
+        (r'neon', (o) => (o as _i24.NeonText).neon),
+        (r'flicker', (o) => (o as _i24.NeonText).flicker),
+      ],
+      _i25.SnapBox: [
+        (r'style', (o) => (o as _i25.SnapBox).style),
+        (r'labels', (o) => (o as _i25.SnapBox).labels),
+        (r'onPressed', (o) => (o as _i25.SnapBox).onPressed),
+        (r'selected', (o) => (o as _i25.SnapBox).selected),
+        (r'error', (o) => (o as _i25.SnapBox).error),
+        (r'width', (o) => (o as _i25.SnapBox).width),
+        (r'height', (o) => (o as _i25.SnapBox).height),
+        (r'center', (o) => (o as _i25.SnapBox).center),
       ],
     }),
   ),

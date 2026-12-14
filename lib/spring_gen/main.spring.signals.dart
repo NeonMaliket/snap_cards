@@ -10,22 +10,22 @@
 part of 'main.spring.dart';
 
 /// `ModelChoice` on signals: its followed members go straight to their signals.
-class _$ModelChoiceSignals extends _i25.ModelChoice
-    implements _i26.SignalBeanHolder {
+class _$ModelChoiceSignals extends _i26.ModelChoice
+    implements _i27.SignalBeanHolder {
   _$ModelChoiceSignals(super.p0, super.p1);
 
   @override
-  final _i26.SignalBean signalBean = _i26.ProbedSignalBean('ModelChoice');
+  final _i27.SignalBean signalBean = _i27.ProbedSignalBean('ModelChoice');
 
-  late final _i26.ValueMember _selectedIndexSignal = signalBean.field(
+  late final _i27.ValueMember _selectedIndexSignal = signalBean.field(
     'selectedIndex',
     () => super.selectedIndex,
     type: 'int',
-    options: const _i27.Signal(),
+    options: const _i28.Signal(),
   );
 
   @override
-  Map<String, _i26.SignalMember Function()> get signalMembers => {
+  Map<String, _i27.SignalMember Function()> get signalMembers => {
     'selectedIndex': () => _selectedIndexSignal,
   };
 
@@ -46,23 +46,23 @@ class _$ModelChoiceSignals extends _i25.ModelChoice
 
 /// `QuizSelections` on signals: its followed members go straight to their
 /// signals.
-class _$QuizSelectionsSignals extends _i28.QuizSelections
-    implements _i26.SignalBeanHolder {
+class _$QuizSelectionsSignals extends _i29.QuizSelections
+    implements _i27.SignalBeanHolder {
   _$QuizSelectionsSignals();
 
   @override
-  final _i26.SignalBean signalBean = _i26.ProbedSignalBean('QuizSelections');
+  final _i27.SignalBean signalBean = _i27.ProbedSignalBean('QuizSelections');
 
-  late final _i26.ValueMember _answersSignal = signalBean.field(
+  late final _i27.ValueMember _answersSignal = signalBean.field(
     'answers',
     () => super.answers,
     arguments: const [_i2.TypeCapture<String>(), _i2.TypeCapture<String>()],
     type: 'Map',
-    options: const _i27.Signal(),
+    options: const _i28.Signal(),
   );
 
   @override
-  Map<String, _i26.SignalMember Function()> get signalMembers => {
+  Map<String, _i27.SignalMember Function()> get signalMembers => {
     'answers': () => _answersSignal,
   };
 

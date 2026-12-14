@@ -7,26 +7,15 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:snap_cards/src/features/ai/apple_chat_model.dart' as _i2;
-import 'package:snap_cards/src/features/ai/gemma_chat_model.dart' as _i3;
-import 'package:snap_cards/src/features/ai/pdf_tools.dart' as _i4;
+import 'package:snap_cards/src/features/ai/gemma_chat_model.dart' as _i2;
+import 'package:snap_cards/src/features/ai/pdf_tools.dart' as _i3;
+import 'package:snap_cards/src/features/ai/system_chat_model.dart' as _i4;
 import 'package:snap_cards/src/features/quiz/service/quiz_generator.dart'
     as _i5;
 import 'package:snap_cards/src/features/quiz/service/quiz_history.dart' as _i6;
 import 'package:snap_cards/src/features/quiz/service/quiz_surface.dart' as _i7;
 import 'package:snap_cards/src/shared/glitch_transition.dart' as _i8;
 import 'package:spring_core_dart/spring_core_dart.dart' as _i1;
-
-/// `@Log` of [AppleChatModel]: the logger 'snap_cards.AppleChatModel', for
-/// static code.
-abstract final class AppleChatModelLog {
-  static const log = _i1.SpringLog(r'snap_cards.AppleChatModel');
-}
-
-/// `@Log` of [AppleChatModel]: `log` in its instances, [AppleChatModelLog.log].
-extension $AppleChatModelLog on _i2.AppleChatModel {
-  _i1.SpringLog get log => AppleChatModelLog.log;
-}
 
 /// `@Log` of [GemmaChatModel]: the logger 'snap_cards.GemmaChatModel', for
 /// static code.
@@ -35,7 +24,7 @@ abstract final class GemmaChatModelLog {
 }
 
 /// `@Log` of [GemmaChatModel]: `log` in its instances, [GemmaChatModelLog.log].
-extension $GemmaChatModelLog on _i3.GemmaChatModel {
+extension $GemmaChatModelLog on _i2.GemmaChatModel {
   _i1.SpringLog get log => GemmaChatModelLog.log;
 }
 
@@ -45,8 +34,20 @@ abstract final class PdfToolsLog {
 }
 
 /// `@Log` of [PdfTools]: `log` in its instances, [PdfToolsLog.log].
-extension $PdfToolsLog on _i4.PdfTools {
+extension $PdfToolsLog on _i3.PdfTools {
   _i1.SpringLog get log => PdfToolsLog.log;
+}
+
+/// `@Log` of [SystemChatModel]: the logger 'snap_cards.SystemChatModel', for
+/// static code.
+abstract final class SystemChatModelLog {
+  static const log = _i1.SpringLog(r'snap_cards.SystemChatModel');
+}
+
+/// `@Log` of [SystemChatModel]: `log` in its instances,
+/// [SystemChatModelLog.log].
+extension $SystemChatModelLog on _i4.SystemChatModel {
+  _i1.SpringLog get log => SystemChatModelLog.log;
 }
 
 /// `@Log` of [QuizGenerator]: the logger 'snap_cards.QuizGenerator', for static

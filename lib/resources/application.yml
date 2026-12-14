@@ -29,8 +29,6 @@ spring:
     scene:
       max-frame-rate: 60
       preload: eager
-      when:
-        generating: still
       materials:
         neon:
           source: assets/materials/neon.fmat

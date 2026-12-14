@@ -32,15 +32,22 @@ class ModelStatus extends StatelessWidget {
             neon: theme.tokens.message.failure,
           ),
           ModelPreparing(:final progress) => Column(
-            spacing: 8,
+            spacing: 6,
             children: [
-              ThemeLoader(theme.loaders.quiz, size: const Size(200, 36)),
-              if (progress != null)
-                NeonText(
-                  'Loading ${(progress * 100).round()}%',
-                  style: theme.typography.bodyMedium,
-                  neon: theme.tokens.neon.info,
-                ),
+              GradientLabel(
+                switch (progress) {
+                  final done? => 'Installing ${(done * 100).round()}%',
+                  null => 'Loading model…',
+                },
+                style: theme.typography.bodyLarge,
+                colors: [
+                  theme.loaders.quiz.values?.color('primary') ??
+                      theme.tokens.neon.info,
+                  theme.loaders.quiz.values?.color('accent') ??
+                      theme.tokens.neon.sign,
+                ],
+              ),
+              ThemeLoader(theme.loaders.quiz, size: const Size(200, 28)),
             ],
           ),
           _ => const SizedBox.shrink(),
