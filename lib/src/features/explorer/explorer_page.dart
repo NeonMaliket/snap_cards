@@ -22,63 +22,75 @@ class ExplorerPage extends StatelessWidget {
       final model = choice.selected;
       return SafeArea(
         child: Column(
-          mainAxisAlignment: .center,
           spacing: 20,
           children: [
-            const Spacer(),
-            NeonText(
-              'Upload content for splitting',
-              style: theme.typography.headlineSmall,
-              flicker: true,
-              neon: theme.tokens.neon.sign,
-            ),
-            Column(
-              spacing: 5,
-              children: [
-                Row(
-                  spacing: 5,
-                  mainAxisAlignment: .center,
-                  children: [
-                    SnapBox.button(
-                      'PDF',
-                      style: theme.styles.pdfButton,
-                      onPressed: () => _pick(context, model, FileType.custom),
-                    ),
-                    SnapBox.button(
-                      'Photo',
-                      style: theme.styles.photoButton,
-                      onPressed: ModelChoice.seesImages(model)
-                          ? () => _pick(context, model, FileType.image)
-                          : null,
-                    ),
-                  ],
-                ),
-                SnapBox.button(
-                  'History',
-                  style: theme.styles.historyButton,
-                  width: 305,
-                  height: 75,
-                  onPressed: () =>
-                      context.route.push(QuizHistoryPageRoute.to()),
-                ),
-                Row(
-                  spacing: 5,
-                  mainAxisAlignment: .center,
-                  children: [
-                    for (final option in choice.models)
-                      SnapBox.button(
-                        ModelChoice.nameOf(option),
-                        width: 98,
-                        height: 50,
-                        style: theme.styles.modelOption,
-                        selected: identical(option, model),
-                        onPressed: () => choice.select(option),
+            Expanded(
+              child: Center(
+                child: FittedBox(
+                  fit: .scaleDown,
+                  child: Column(
+                    mainAxisSize: .min,
+                    spacing: 20,
+                    children: [
+                      NeonText(
+                        'Upload content for splitting',
+                        style: theme.typography.headlineSmall,
+                        flicker: true,
+                        neon: theme.tokens.neon.sign,
                       ),
-                  ],
+                      Column(
+                        spacing: 5,
+                        children: [
+                          Row(
+                            spacing: 5,
+                            mainAxisAlignment: .center,
+                            children: [
+                              SnapBox.button(
+                                'PDF',
+                                style: theme.styles.pdfButton,
+                                onPressed: () =>
+                                    _pick(context, model, FileType.custom),
+                              ),
+                              SnapBox.button(
+                                'Photo',
+                                style: theme.styles.photoButton,
+                                onPressed: ModelChoice.seesImages(model)
+                                    ? () =>
+                                          _pick(context, model, FileType.image)
+                                    : null,
+                              ),
+                            ],
+                          ),
+                          SnapBox.button(
+                            'History',
+                            style: theme.styles.historyButton,
+                            width: 305,
+                            height: 75,
+                            onPressed: () =>
+                                context.route.push(QuizHistoryPageRoute.to()),
+                          ),
+                          Row(
+                            spacing: 5,
+                            mainAxisAlignment: .center,
+                            children: [
+                              for (final option in choice.models)
+                                SnapBox.button(
+                                  ModelChoice.nameOf(option),
+                                  width: 98,
+                                  height: 50,
+                                  style: theme.styles.modelOption,
+                                  selected: identical(option, model),
+                                  onPressed: () => choice.select(option),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ],
+              ),
             ),
-            const Spacer(),
             ModelStatus(model),
           ],
         ),

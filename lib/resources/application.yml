@@ -27,8 +27,33 @@ spring:
     app:
       debug-banner: false
     scene:
-      max-frame-rate: 60
+      max-frame-rate: 0
       preload: eager
+      models:
+        sakura1:
+          source: asset:assets/models/sakura_1.glb
+          preload: eager
+        sakura2:
+          source: asset:assets/models/sakura_2.glb
+          preload: eager
+        sakura3:
+          source: asset:assets/models/sakura_3.glb
+          preload: eager
+        sakura4:
+          source: asset:assets/models/sakura_4.glb
+          preload: eager
+        sakura5:
+          source: asset:assets/models/sakura_5.glb
+          preload: eager
+        palm1:
+          source: asset:assets/models/palm_1.glb
+          preload: eager
+        palm2:
+          source: asset:assets/models/palm_2.glb
+          preload: eager
+        palm3:
+          source: asset:assets/models/palm_3.glb
+          preload: eager
       materials:
         neon:
           source: assets/materials/neon.fmat
@@ -36,9 +61,18 @@ spring:
         hologram:
           source: assets/materials/hologram.fmat
           preload: eager
+        pole:
+          source: assets/materials/pole.fmat
+          preload: eager
+        palm:
+          source: assets/materials/palm.fmat
+          preload: eager
+        ridge:
+          source: assets/materials/ridge.fmat
+          preload: eager
       app:
         enabled: true
-        placement: background
+        placement: none
         camera:
           position: 0, 0, 0
           target: 0, 0.12, 1
@@ -46,13 +80,26 @@ spring:
     debug:
       console:
         enabled: true
-        panes: [logs, commands, signals]
-        shown-panes: [logs, signals]
+        panes: [logs, commands]
+        shown-panes: [logs]
 
 snap-cards:
   notifications:
     enabled: true
+  scene:
+    full:
+      frame-rate: 70
+      pixel-ratio: 3
+    light:
+      frame-rate: 30
+      pixel-ratio: 2
+    probe:
+      enabled: true
+      delay: 4s
+      frames: 90
+      frame-time: 12ms
   gemma:
+    backend: gpu
     url: https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm
   pdf:
     max-characters: 4000

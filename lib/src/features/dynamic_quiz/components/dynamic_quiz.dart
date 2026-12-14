@@ -111,9 +111,7 @@ class _DynamicQuizState extends SpringState<DynamicQuiz, DynamicQuizBeans> {
       selections.report,
       stats: _generated?.$2.stats,
     );
-    context.route
-      ..pop()
-      ..push(QuizResultPageRoute.to());
+    unawaited(context.route.go(QuizResultPageRoute.to()));
   }
 
   @override

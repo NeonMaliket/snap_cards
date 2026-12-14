@@ -12,8 +12,8 @@ import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.da
 
 typedef QuizConversation = (A2uiConversation conversation, QuizUsage usage);
 
-@Service()
 @Log()
+@Service()
 class QuizGenerator {
   QuizGenerator(
     ChatClientBuilder builder,

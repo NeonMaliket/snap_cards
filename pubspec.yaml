@@ -49,6 +49,8 @@ flutter:
       - lib/spring_gen/flutter_scene_generated/
       - assets/img/
       - assets/img/billboards/
+      - assets/img/city/
+      - assets/models/
       - assets/fonts/
 
 flutter_launcher_icons:

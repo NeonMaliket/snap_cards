@@ -1,0 +1,32 @@
+material {
+  name: "Palm",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  parameters: [
+    { type: vec4, name: tint, hint: source_color, default: [0.2, 1.0, 0.55, 1.0] },
+    { type: float, name: time, default: 0 },
+    { type: float, name: seed, default: 0 },
+    { type: float, name: fade, default: 1 },
+    { type: float, name: body, default: 0.3 },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  void Surface(inout MaterialInputs material) {
+    vec3 n = normalize(GetWorldNormal());
+    vec3 v = normalize(GetViewDirection());
+    float rim = pow(1.0 - abs(dot(n, v)), 1.8);
+    float height = GetWorldPosition().y;
+    float time = material_params.time;
+    float scan = 0.82 + 0.18 * sin(height * 14.0 - time * 1.8 + material_params.seed * 6.28);
+    float pulse = 0.94 + 0.06 * sin(time * 1.4 + material_params.seed * 6.28);
+    float hoop = smoothstep(0.44, 0.5, abs(fract(height * 3.0) - 0.5));
+    float edge = material_params.body;
+    float alpha = clamp(edge + (0.55 - 0.4 * edge) * rim + hoop * 0.25, 0.0, 1.0) * scan * pulse * material_params.fade;
+    vec3 color = material_params.tint.rgb * (0.7 + 0.5 * rim) + vec3(0.15, 0.25, 0.2) * (rim + edge);
+    material.base_color = vec4(color * alpha, alpha);
+  }
+}

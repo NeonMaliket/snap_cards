@@ -7,8 +7,8 @@ import 'package:snap_cards/src/features/scene/road_drive.dart';
 import 'package:spring_boot_starter_flutter_scene/spring_boot_starter_flutter_scene.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
-@Component()
 @Order(2)
+@Component()
 class RoadBillboards implements SceneCustomizer {
   RoadBillboards(this._resources, this._materials);
 
@@ -40,6 +40,14 @@ class RoadBillboards implements SceneCustomizer {
         ..setColor('tint', neon)
         ..setFloat('seed', _random.nextDouble());
       _show(parameters, _pick(faces));
+      final tube = await _materials.getObject()['pole'].create();
+      final glow = tube.parameters
+        ..setColor('tint', neon)
+        ..setFloat('seed', _random.nextDouble());
+      final stand = fs.Node(
+        mesh: fs.Mesh(pole, tube),
+        localTransform: vm.Matrix4.translation(vm.Vector3(0, -0.55, 0)),
+      );
       var time = 0.0;
       scene.add(
         fs.Node(
@@ -58,23 +66,18 @@ class RoadBillboards implements SceneCustomizer {
               ),
             ),
           )
-          ..add(
-            fs.Node(
-              mesh: fs.Mesh(
-                pole,
-                fs.UnlitMaterial()..baseColorFactor = neon.linearWithAlpha,
-              ),
-              localTransform: vm.Matrix4.translation(
-                vm.Vector3(0, -0.55, 0),
-              ),
-            ),
-          )
+          ..add(stand)
           ..addComponent(
             RoadDrive(
               loop: _count * _spacing,
-              onFrame: (fade, deltaSeconds) => parameters
-                ..setFloat('fade', fade)
-                ..setFloat('time', time += deltaSeconds),
+              onFrame: (fade, deltaSeconds) {
+                parameters
+                  ..setFloat('fade', fade)
+                  ..setFloat('time', time += deltaSeconds);
+                glow
+                  ..setFloat('fade', fade)
+                  ..setFloat('time', time);
+              },
               onLoop: () => _show(parameters, _pick(faces)),
             ),
           ),

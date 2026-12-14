@@ -8,14 +8,16 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:snap_cards/src/features/ai/gemma_chat_model.dart' as _i2;
-import 'package:snap_cards/src/features/ai/pdf_tools.dart' as _i3;
-import 'package:snap_cards/src/features/ai/system_chat_model.dart' as _i4;
+import 'package:snap_cards/src/features/ai/local_generation.dart' as _i3;
+import 'package:snap_cards/src/features/ai/pdf_tools.dart' as _i4;
+import 'package:snap_cards/src/features/ai/system_chat_model.dart' as _i5;
 import 'package:snap_cards/src/features/quiz/service/quiz_generator.dart'
-    as _i5;
-import 'package:snap_cards/src/features/quiz/service/quiz_history.dart' as _i6;
-import 'package:snap_cards/src/features/quiz/service/quiz_surface.dart' as _i7;
-import 'package:snap_cards/src/shared/glitch_transition.dart' as _i8;
-import 'package:snap_cards/src/shared/notifications.dart' as _i9;
+    as _i6;
+import 'package:snap_cards/src/features/quiz/service/quiz_history.dart' as _i7;
+import 'package:snap_cards/src/features/quiz/service/quiz_surface.dart' as _i8;
+import 'package:snap_cards/src/features/scene/scene_quality.dart' as _i9;
+import 'package:snap_cards/src/shared/glitch_transition.dart' as _i10;
+import 'package:snap_cards/src/shared/notifications.dart' as _i11;
 import 'package:spring_core_dart/spring_core_dart.dart' as _i1;
 
 /// `@Log` of [GemmaChatModel]: the logger 'snap_cards.GemmaChatModel', for
@@ -29,13 +31,25 @@ extension $GemmaChatModelLog on _i2.GemmaChatModel {
   _i1.SpringLog get log => GemmaChatModelLog.log;
 }
 
+/// `@Log` of [LocalGeneration]: the logger 'snap_cards.LocalGeneration', for
+/// static code.
+abstract final class LocalGenerationLog {
+  static const log = _i1.SpringLog(r'snap_cards.LocalGeneration');
+}
+
+/// `@Log` of [LocalGeneration]: `log` in its instances,
+/// [LocalGenerationLog.log].
+extension $LocalGenerationLog on _i3.LocalGeneration {
+  _i1.SpringLog get log => LocalGenerationLog.log;
+}
+
 /// `@Log` of [PdfTools]: the logger 'snap_cards.PdfTools', for static code.
 abstract final class PdfToolsLog {
   static const log = _i1.SpringLog(r'snap_cards.PdfTools');
 }
 
 /// `@Log` of [PdfTools]: `log` in its instances, [PdfToolsLog.log].
-extension $PdfToolsLog on _i3.PdfTools {
+extension $PdfToolsLog on _i4.PdfTools {
   _i1.SpringLog get log => PdfToolsLog.log;
 }
 
@@ -47,7 +61,7 @@ abstract final class SystemChatModelLog {
 
 /// `@Log` of [SystemChatModel]: `log` in its instances,
 /// [SystemChatModelLog.log].
-extension $SystemChatModelLog on _i4.SystemChatModel {
+extension $SystemChatModelLog on _i5.SystemChatModel {
   _i1.SpringLog get log => SystemChatModelLog.log;
 }
 
@@ -58,7 +72,7 @@ abstract final class QuizGeneratorLog {
 }
 
 /// `@Log` of [QuizGenerator]: `log` in its instances, [QuizGeneratorLog.log].
-extension $QuizGeneratorLog on _i5.QuizGenerator {
+extension $QuizGeneratorLog on _i6.QuizGenerator {
   _i1.SpringLog get log => QuizGeneratorLog.log;
 }
 
@@ -69,7 +83,7 @@ abstract final class QuizHistoryLog {
 }
 
 /// `@Log` of [QuizHistory]: `log` in its instances, [QuizHistoryLog.log].
-extension $QuizHistoryLog on _i6.QuizHistory {
+extension $QuizHistoryLog on _i7.QuizHistory {
   _i1.SpringLog get log => QuizHistoryLog.log;
 }
 
@@ -80,8 +94,19 @@ abstract final class QuizSurfaceLog {
 }
 
 /// `@Log` of [QuizSurface]: `log` in its instances, [QuizSurfaceLog.log].
-extension $QuizSurfaceLog on _i7.QuizSurface {
+extension $QuizSurfaceLog on _i8.QuizSurface {
   _i1.SpringLog get log => QuizSurfaceLog.log;
+}
+
+/// `@Log` of [SceneQuality]: the logger 'snap_cards.SceneQuality', for static
+/// code.
+abstract final class SceneQualityLog {
+  static const log = _i1.SpringLog(r'snap_cards.SceneQuality');
+}
+
+/// `@Log` of [SceneQuality]: `log` in its instances, [SceneQualityLog.log].
+extension $SceneQualityLog on _i9.SceneQuality {
+  _i1.SpringLog get log => SceneQualityLog.log;
 }
 
 /// `@Log` of [GlitchTransitionKind]: the logger
@@ -92,7 +117,7 @@ abstract final class GlitchTransitionKindLog {
 
 /// `@Log` of [GlitchTransitionKind]: `log` in its instances,
 /// [GlitchTransitionKindLog.log].
-extension $GlitchTransitionKindLog on _i8.GlitchTransitionKind {
+extension $GlitchTransitionKindLog on _i10.GlitchTransitionKind {
   _i1.SpringLog get log => GlitchTransitionKindLog.log;
 }
 
@@ -103,6 +128,6 @@ abstract final class NotificationsLog {
 }
 
 /// `@Log` of [Notifications]: `log` in its instances, [NotificationsLog.log].
-extension $NotificationsLog on _i9.Notifications {
+extension $NotificationsLog on _i11.Notifications {
   _i1.SpringLog get log => NotificationsLog.log;
 }

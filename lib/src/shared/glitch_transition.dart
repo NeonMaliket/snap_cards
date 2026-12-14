@@ -8,8 +8,8 @@ import 'package:snap_cards/spring_gen/log.spring.dart';
 import 'package:snap_cards/src/shared/content_transition_kind.dart';
 import 'package:spring_boot_starter_flutter_scene/spring_boot_starter_flutter_scene.dart';
 
-@Component()
 @Log()
+@Component()
 @ContentTransitionKind('glitch')
 class GlitchTransitionKind implements TransitionKind {
   GlitchTransitionKind() {

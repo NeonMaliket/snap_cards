@@ -16,8 +16,8 @@ class PdfEngine {
   Future<void> start() => pdfrxFlutterInitialize();
 }
 
-@Component()
 @Log()
+@Component()
 class PdfTools {
   PdfTools(
     this._mapper,

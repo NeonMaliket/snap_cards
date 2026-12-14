@@ -9,8 +9,8 @@ typedef QuizRender = (
   SurfaceModel<ComponentImplementation> surface,
 );
 
-@Service()
 @Log()
+@Service()
 class QuizSurface {
   QuizSurface(this._catalog);
 

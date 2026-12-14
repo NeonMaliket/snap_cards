@@ -9,14 +9,77 @@
 
 part of 'main.spring.dart';
 
+/// `LocalGeneration` as its own proxy: once advice matches it at run time, each
+/// call runs that advice (each member says what the build found for it). Around
+/// every member: `@ChangeNotifierComponent()`.
+class _$LocalGenerationProxy extends _i1.LocalGeneration
+    with _i2.ChangeNotifier, _i3.AdvisedSubclass {
+  _$LocalGenerationProxy();
+
+  /// begin: no advice of its own found by the build
+  @override
+  void begin() {
+    final _$invoker = this.aopInvoker;
+    if (_$invoker == null) {
+      super.begin();
+    } else {
+      _$invoker.invoke(
+        proxy: this,
+        target: this,
+        methodIndex: 0,
+        arguments: const [],
+        original: (args) {
+          super.begin();
+          return null;
+        },
+      );
+    }
+  }
+
+  /// end: no advice of its own found by the build
+  @override
+  void end() {
+    final _$invoker = this.aopInvoker;
+    if (_$invoker == null) {
+      super.end();
+    } else {
+      _$invoker.invoke(
+        proxy: this,
+        target: this,
+        methodIndex: 1,
+        arguments: const [],
+        original: (args) {
+          super.end();
+          return null;
+        },
+      );
+    }
+  }
+
+  /// running: no advice of its own found by the build
+  @override
+  bool get running {
+    final _$invoker = this.aopInvoker;
+    return _$invoker == null
+        ? super.running
+        : (_$invoker.invoke(
+            proxy: this,
+            target: this,
+            methodIndex: 2,
+            arguments: const [],
+            original: (_) => super.running,
+          ) as bool);
+  }
+}
+
 /// `PdfTools` as its own proxy: once advice matches it at run time, each call
 /// runs that advice (each member says what the build found for it).
-class _$PdfToolsProxy extends _i1.PdfTools with _i2.AdvisedSubclass {
+class _$PdfToolsProxy extends _i4.PdfTools with _i3.AdvisedSubclass {
   _$PdfToolsProxy(super.p0, super.p1);
 
   /// readDocument: no advice of its own found by the build
   @override
-  _i3.Future<String> readDocument(_i4.ToolContext context) {
+  _i5.Future<String> readDocument(_i6.ToolContext context) {
     final _$invoker = this.aopInvoker;
     return _$invoker == null
         ? super.readDocument(context)
@@ -26,19 +89,19 @@ class _$PdfToolsProxy extends _i1.PdfTools with _i2.AdvisedSubclass {
             methodIndex: 0,
             arguments: [context],
             original: (args) =>
-                super.readDocument((args[0] as _i4.ToolContext)),
+                super.readDocument((args[0] as _i6.ToolContext)),
           );
   }
 }
 
 /// `QuizHistory` as its own proxy: once advice matches it at run time, each
 /// call runs that advice (each member says what the build found for it).
-class _$QuizHistoryProxy extends _i5.QuizHistory with _i2.AdvisedSubclass {
+class _$QuizHistoryProxy extends _i7.QuizHistory with _i3.AdvisedSubclass {
   _$QuizHistoryProxy(super.p0, super.p1, super.p2);
 
   /// save: `@Transactional()`
   @override
-  _i3.Future<void> save(_i6.QuizModel quiz) {
+  _i5.Future<void> save(_i8.QuizModel quiz) {
     final _$invoker = this.aopInvoker;
     return _$invoker == null
         ? super.save(quiz)
@@ -47,21 +110,119 @@ class _$QuizHistoryProxy extends _i5.QuizHistory with _i2.AdvisedSubclass {
             target: this,
             methodIndex: 0,
             arguments: [quiz],
-            original: (args) => super.save((args[0] as _i6.QuizModel)),
+            original: (args) => super.save((args[0] as _i8.QuizModel)),
           );
+  }
+}
+
+/// `SceneQuality` as its own proxy: once advice matches it at run time, each
+/// call runs that advice (each member says what the build found for it). Around
+/// every member: `@ChangeNotifierComponent(exclude: ['start', 'stop'])`.
+class _$SceneQualityProxy extends _i9.SceneQuality
+    with _i2.ChangeNotifier, _i3.AdvisedSubclass {
+  _$SceneQualityProxy(super.p0, super.p1);
+
+  /// start: no advice of its own found by the build
+  @override
+  void start() {
+    final _$invoker = this.aopInvoker;
+    if (_$invoker == null) {
+      super.start();
+    } else {
+      _$invoker.invoke(
+        proxy: this,
+        target: this,
+        methodIndex: 0,
+        arguments: const [],
+        original: (args) {
+          super.start();
+          return null;
+        },
+      );
+    }
+  }
+
+  /// stop: no advice of its own found by the build
+  @override
+  void stop() {
+    final _$invoker = this.aopInvoker;
+    if (_$invoker == null) {
+      super.stop();
+    } else {
+      _$invoker.invoke(
+        proxy: this,
+        target: this,
+        methodIndex: 1,
+        arguments: const [],
+        original: (args) {
+          super.stop();
+          return null;
+        },
+      );
+    }
+  }
+
+  /// judge: no advice of its own found by the build
+  @override
+  void judge(Duration middle, Duration worst) {
+    final _$invoker = this.aopInvoker;
+    if (_$invoker == null) {
+      super.judge(middle, worst);
+    } else {
+      _$invoker.invoke(
+        proxy: this,
+        target: this,
+        methodIndex: 2,
+        arguments: [middle, worst],
+        original: (args) {
+          super.judge((args[0] as Duration), (args[1] as Duration));
+          return null;
+        },
+      );
+    }
+  }
+
+  /// light: no advice of its own found by the build
+  @override
+  bool get light {
+    final _$invoker = this.aopInvoker;
+    return _$invoker == null
+        ? super.light
+        : (_$invoker.invoke(
+            proxy: this,
+            target: this,
+            methodIndex: 3,
+            arguments: const [],
+            original: (_) => super.light,
+          ) as bool);
+  }
+
+  /// level: no advice of its own found by the build
+  @override
+  _i10.SceneLevelProperties get level {
+    final _$invoker = this.aopInvoker;
+    return _$invoker == null
+        ? super.level
+        : (_$invoker.invoke(
+            proxy: this,
+            target: this,
+            methodIndex: 4,
+            arguments: const [],
+            original: (_) => super.level,
+          ) as _i10.SceneLevelProperties);
   }
 }
 
 /// `ModelInstalledListener` as its own proxy: once advice matches it at run
 /// time, each call runs that advice (each member says what the build found for
 /// it).
-class _$ModelInstalledListenerProxy extends _i7.ModelInstalledListener
-    with _i2.AdvisedSubclass {
+class _$ModelInstalledListenerProxy extends _i11.ModelInstalledListener
+    with _i3.AdvisedSubclass {
   _$ModelInstalledListenerProxy(super.p0);
 
   /// installed: no advice of its own found by the build
   @override
-  _i3.Future<void> installed(_i8.ModelInstalled event) {
+  _i5.Future<void> installed(_i12.ModelInstalled event) {
     final _$invoker = this.aopInvoker;
     return _$invoker == null
         ? super.installed(event)
@@ -71,7 +232,7 @@ class _$ModelInstalledListenerProxy extends _i7.ModelInstalledListener
             methodIndex: 0,
             arguments: [event],
             original: (args) =>
-                super.installed((args[0] as _i8.ModelInstalled)),
+                super.installed((args[0] as _i12.ModelInstalled)),
           );
   }
 }
@@ -79,13 +240,13 @@ class _$ModelInstalledListenerProxy extends _i7.ModelInstalledListener
 /// `QuizGeneratedListener` as its own proxy: once advice matches it at run
 /// time, each call runs that advice (each member says what the build found for
 /// it).
-class _$QuizGeneratedListenerProxy extends _i9.QuizGeneratedListener
-    with _i2.AdvisedSubclass {
+class _$QuizGeneratedListenerProxy extends _i13.QuizGeneratedListener
+    with _i3.AdvisedSubclass {
   _$QuizGeneratedListenerProxy(super.p0);
 
   /// generated: no advice of its own found by the build
   @override
-  _i3.Future<void> generated(_i10.QuizGenerated event) {
+  _i5.Future<void> generated(_i14.QuizGenerated event) {
     final _$invoker = this.aopInvoker;
     return _$invoker == null
         ? super.generated(event)
@@ -95,20 +256,20 @@ class _$QuizGeneratedListenerProxy extends _i9.QuizGeneratedListener
             methodIndex: 0,
             arguments: [event],
             original: (args) =>
-                super.generated((args[0] as _i10.QuizGenerated)),
+                super.generated((args[0] as _i14.QuizGenerated)),
           );
   }
 }
 
 /// `GlitchTransitionKind` as its own proxy: once advice matches it at run time,
 /// each call runs that advice (each member says what the build found for it).
-class _$GlitchTransitionKindProxy extends _i11.GlitchTransitionKind
-    with _i2.AdvisedSubclass {
+class _$GlitchTransitionKindProxy extends _i15.GlitchTransitionKind
+    with _i3.AdvisedSubclass {
   _$GlitchTransitionKindProxy();
 
   /// build: no advice of its own found by the build
   @override
-  _i12.Widget build(_i12.Widget child, _i13.Animation<double> animation) {
+  _i16.Widget build(_i16.Widget child, _i17.Animation<double> animation) {
     final _$invoker = this.aopInvoker;
     return _$invoker == null
         ? super.build(child, animation)
@@ -118,21 +279,21 @@ class _$GlitchTransitionKindProxy extends _i11.GlitchTransitionKind
             methodIndex: 0,
             arguments: [child, animation],
             original: (args) => super.build(
-              (args[0] as _i12.Widget),
-              (args[1] as _i13.Animation<double>),
+              (args[0] as _i16.Widget),
+              (args[1] as _i17.Animation<double>),
             ),
-          ) as _i12.Widget);
+          ) as _i16.Widget);
   }
 }
 
 /// `Notifications` as its own proxy: once advice matches it at run time, each
 /// call runs that advice (each member says what the build found for it).
-class _$NotificationsProxy extends _i14.Notifications with _i2.AdvisedSubclass {
+class _$NotificationsProxy extends _i18.Notifications with _i3.AdvisedSubclass {
   _$NotificationsProxy();
 
   /// start: no advice of its own found by the build
   @override
-  _i3.Future<void> start() {
+  _i5.Future<void> start() {
     final _$invoker = this.aopInvoker;
     return _$invoker == null
         ? super.start()
@@ -147,7 +308,7 @@ class _$NotificationsProxy extends _i14.Notifications with _i2.AdvisedSubclass {
 
   /// show: no advice of its own found by the build
   @override
-  _i3.Future<void> show(int id, String title, String body) {
+  _i5.Future<void> show(int id, String title, String body) {
     final _$invoker = this.aopInvoker;
     return _$invoker == null
         ? super.show(id, title, body)
@@ -168,14 +329,14 @@ class _$NotificationsProxy extends _i14.Notifications with _i2.AdvisedSubclass {
 /// Wraps `MessagesProperties`: each call runs the advice that matches it at run
 /// time (each member says what the build found for it).
 class _$MessagesPropertiesProxy
-    with _i2.AdvisedWrapper
-    implements _i15.MessagesProperties {
+    with _i3.AdvisedWrapper
+    implements _i19.MessagesProperties {
   _$MessagesPropertiesProxy(this._target, this.aopInvoker);
 
-  final _i15.MessagesProperties _target;
+  final _i19.MessagesProperties _target;
 
   @override
-  final _i2.ProxyInvoker aopInvoker;
+  final _i3.ProxyInvoker aopInvoker;
 
   @override
   Object get aopTarget => _target;
@@ -268,14 +429,14 @@ class _$MessagesPropertiesProxy
 /// Wraps `LoggingProperties`: each call runs the advice that matches it at run
 /// time (each member says what the build found for it).
 class _$LoggingPropertiesProxy
-    with _i2.AdvisedWrapper
-    implements _i16.LoggingProperties {
+    with _i3.AdvisedWrapper
+    implements _i20.LoggingProperties {
   _$LoggingPropertiesProxy(this._target, this.aopInvoker);
 
-  final _i16.LoggingProperties _target;
+  final _i20.LoggingProperties _target;
 
   @override
-  final _i2.ProxyInvoker aopInvoker;
+  final _i3.ProxyInvoker aopInvoker;
 
   @override
   Object get aopTarget => _target;
@@ -324,28 +485,28 @@ class _$LoggingPropertiesProxy
   bool get includeApplicationName => this._target.includeApplicationName;
 
   @override
-  _i16.LoggingPatternProperties get pattern => this._target.pattern;
+  _i20.LoggingPatternProperties get pattern => this._target.pattern;
 
   @override
-  _i16.LoggingThresholdProperties get threshold => this._target.threshold;
+  _i20.LoggingThresholdProperties get threshold => this._target.threshold;
 
   @override
-  _i16.LoggingConsoleProperties get console => this._target.console;
+  _i20.LoggingConsoleProperties get console => this._target.console;
 
   @override
-  _i16.LoggingBufferProperties get buffer => this._target.buffer;
+  _i20.LoggingBufferProperties get buffer => this._target.buffer;
 
   @override
-  _i16.LoggingFileProperties get file => this._target.file;
+  _i20.LoggingFileProperties get file => this._target.file;
 
   @override
-  _i16.LoggingCharsetProperties get charset => this._target.charset;
+  _i20.LoggingCharsetProperties get charset => this._target.charset;
 
   @override
-  _i16.LoggingAsyncProperties get async => this._target.async;
+  _i20.LoggingAsyncProperties get async => this._target.async;
 
   @override
-  _i16.LoggingMessageProperties get message => this._target.message;
+  _i20.LoggingMessageProperties get message => this._target.message;
 
   @override
   set enabled(bool value) {
@@ -373,42 +534,42 @@ class _$LoggingPropertiesProxy
   }
 
   @override
-  set pattern(_i16.LoggingPatternProperties value) {
+  set pattern(_i20.LoggingPatternProperties value) {
     this._target.pattern = value;
   }
 
   @override
-  set threshold(_i16.LoggingThresholdProperties value) {
+  set threshold(_i20.LoggingThresholdProperties value) {
     this._target.threshold = value;
   }
 
   @override
-  set console(_i16.LoggingConsoleProperties value) {
+  set console(_i20.LoggingConsoleProperties value) {
     this._target.console = value;
   }
 
   @override
-  set buffer(_i16.LoggingBufferProperties value) {
+  set buffer(_i20.LoggingBufferProperties value) {
     this._target.buffer = value;
   }
 
   @override
-  set file(_i16.LoggingFileProperties value) {
+  set file(_i20.LoggingFileProperties value) {
     this._target.file = value;
   }
 
   @override
-  set charset(_i16.LoggingCharsetProperties value) {
+  set charset(_i20.LoggingCharsetProperties value) {
     this._target.charset = value;
   }
 
   @override
-  set async(_i16.LoggingAsyncProperties value) {
+  set async(_i20.LoggingAsyncProperties value) {
     this._target.async = value;
   }
 
   @override
-  set message(_i16.LoggingMessageProperties value) {
+  set message(_i20.LoggingMessageProperties value) {
     this._target.message = value;
   }
 }

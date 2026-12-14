@@ -10,22 +10,26 @@
 part of 'main.spring.dart';
 
 /// `ModelChoice` on signals: its followed members go straight to their signals.
-class _$ModelChoiceSignals extends _i31.ModelChoice
-    implements _i32.SignalBeanHolder {
+class _$ModelChoiceSignals extends _i35.ModelChoice
+    implements _i36.SignalBeanHolder {
   _$ModelChoiceSignals(super.p0, super.p1);
 
   @override
-  final _i32.SignalBean signalBean = _i32.ProbedSignalBean('ModelChoice');
+  final _i36.SignalBean signalBean =
+      (!const bool.fromEnvironment('dart.vm.product') &&
+          !const bool.fromEnvironment('dart.vm.profile'))
+      ? _i36.ProbedSignalBean('ModelChoice')
+      : _i36.SignalBean('ModelChoice');
 
-  late final _i32.ValueMember _selectedIndexSignal = signalBean.field(
+  late final _i36.ValueMember _selectedIndexSignal = signalBean.field(
     'selectedIndex',
     () => super.selectedIndex,
     type: 'int',
-    options: const _i33.Signal(),
+    options: const _i37.Signal(),
   );
 
   @override
-  Map<String, _i32.SignalMember Function()> get signalMembers => {
+  Map<String, _i36.SignalMember Function()> get signalMembers => {
     'selectedIndex': () => _selectedIndexSignal,
   };
 
@@ -46,23 +50,27 @@ class _$ModelChoiceSignals extends _i31.ModelChoice
 
 /// `QuizSelections` on signals: its followed members go straight to their
 /// signals.
-class _$QuizSelectionsSignals extends _i34.QuizSelections
-    implements _i32.SignalBeanHolder {
+class _$QuizSelectionsSignals extends _i38.QuizSelections
+    implements _i36.SignalBeanHolder {
   _$QuizSelectionsSignals();
 
   @override
-  final _i32.SignalBean signalBean = _i32.ProbedSignalBean('QuizSelections');
+  final _i36.SignalBean signalBean =
+      (!const bool.fromEnvironment('dart.vm.product') &&
+          !const bool.fromEnvironment('dart.vm.profile'))
+      ? _i36.ProbedSignalBean('QuizSelections')
+      : _i36.SignalBean('QuizSelections');
 
-  late final _i32.ValueMember _answersSignal = signalBean.field(
+  late final _i36.ValueMember _answersSignal = signalBean.field(
     'answers',
     () => super.answers,
-    arguments: const [_i2.TypeCapture<String>(), _i2.TypeCapture<String>()],
+    arguments: const [_i3.TypeCapture<String>(), _i3.TypeCapture<String>()],
     type: 'Map',
-    options: const _i33.Signal(),
+    options: const _i37.Signal(),
   );
 
   @override
-  Map<String, _i32.SignalMember Function()> get signalMembers => {
+  Map<String, _i36.SignalMember Function()> get signalMembers => {
     'answers': () => _answersSignal,
   };
 

@@ -3,13 +3,23 @@
   "package": "snap_cards",
   "properties": [
     {
+      "name": "snap-cards.gemma.backend",
+      "type": "String",
+      "description": null,
+      "default": null,
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
+      "line": 18,
+      "class": "new"
+    },
+    {
       "name": "snap-cards.gemma.url",
       "type": "String",
       "description": null,
       "default": null,
       "deprecated": null,
       "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
-      "line": 16,
+      "line": 17,
       "class": "new"
     },
     {
@@ -31,6 +41,86 @@
       "source": "package:snap_cards/src/features/ai/pdf_tools.dart",
       "line": 24,
       "class": "new"
+    },
+    {
+      "name": "snap-cards.scene.full.frame-rate",
+      "type": "double",
+      "description": null,
+      "default": 60,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 21,
+      "class": "SceneLevelProperties"
+    },
+    {
+      "name": "snap-cards.scene.full.pixel-ratio",
+      "type": "double",
+      "description": null,
+      "default": 2,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 23,
+      "class": "SceneLevelProperties"
+    },
+    {
+      "name": "snap-cards.scene.light.frame-rate",
+      "type": "double",
+      "description": null,
+      "default": 60,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 21,
+      "class": "SceneLevelProperties"
+    },
+    {
+      "name": "snap-cards.scene.light.pixel-ratio",
+      "type": "double",
+      "description": null,
+      "default": 2,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 23,
+      "class": "SceneLevelProperties"
+    },
+    {
+      "name": "snap-cards.scene.probe.delay",
+      "type": "Duration",
+      "description": null,
+      "default": "4s",
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 36,
+      "class": "SceneProbeProperties"
+    },
+    {
+      "name": "snap-cards.scene.probe.enabled",
+      "type": "bool",
+      "description": null,
+      "default": true,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 34,
+      "class": "SceneProbeProperties"
+    },
+    {
+      "name": "snap-cards.scene.probe.frame-time",
+      "type": "Duration",
+      "description": null,
+      "default": "12ms",
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 40,
+      "class": "SceneProbeProperties"
+    },
+    {
+      "name": "snap-cards.scene.probe.frames",
+      "type": "int",
+      "description": null,
+      "default": 90,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 38,
+      "class": "SceneProbeProperties"
     },
     {
       "name": "snap-cards.system-model.context-window",
@@ -169,11 +259,16 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
-      "line": 14,
+      "line": 15,
       "injects": [
         {
           "parameter": "_events",
           "type": "ApplicationEventPublisher",
+          "qualifier": null
+        },
+        {
+          "parameter": "_local",
+          "type": "LocalGeneration",
           "qualifier": null
         }
       ],
@@ -310,6 +405,40 @@
       ]
     },
     {
+      "name": "localGeneration",
+      "type": "LocalGeneration",
+      "types": [
+        "LocalGeneration"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/local_generation.dart",
+      "line": 6,
+      "injects": [],
+      "members": [
+        {
+          "name": "begin",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "end",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "running",
+          "kind": "getter",
+          "type": "bool"
+        }
+      ]
+    },
+    {
       "name": "modelChoice",
       "type": "ModelChoice",
       "types": [
@@ -419,7 +548,7 @@
         "@ConditionalOnProperty('snap-cards.notifications.enabled')"
       ],
       "source": "package:snap_cards/src/shared/notifications.dart",
-      "line": 10,
+      "line": 11,
       "injects": [],
       "members": [
         {
@@ -1379,6 +1508,257 @@
       ]
     },
     {
+      "name": "roadPalms",
+      "type": "RoadPalms",
+      "types": [
+        "RoadPalms",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/road_palms.dart",
+      "line": 11,
+      "injects": [
+        {
+          "parameter": "_models",
+          "type": "SceneModels",
+          "qualifier": null
+        },
+        {
+          "parameter": "_materials",
+          "type": "SceneMaterials",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "roadRidges",
+      "type": "RoadRidges",
+      "types": [
+        "RoadRidges",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/road_ridges.dart",
+      "line": 12,
+      "injects": [
+        {
+          "parameter": "_materials",
+          "type": "SceneMaterials",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "roadSakuras",
+      "type": "RoadSakuras",
+      "types": [
+        "RoadSakuras",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/road_sakuras.dart",
+      "line": 13,
+      "injects": [
+        {
+          "parameter": "_models",
+          "type": "SceneModels",
+          "qualifier": null
+        },
+        {
+          "parameter": "_materials",
+          "type": "SceneMaterials",
+          "qualifier": null
+        },
+        {
+          "parameter": "_atlas",
+          "type": "SakuraAtlas",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sakuraAtlas",
+      "type": "SakuraAtlas",
+      "types": [
+        "SakuraAtlas"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/sakura_atlas.dart",
+      "line": 9,
+      "injects": [],
+      "members": [
+        {
+          "name": "create",
+          "kind": "method",
+          "type": "Future<Texture2D>",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "sceneGrade",
+      "type": "SceneGrade",
+      "types": [
+        "SceneGrade",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/scene_grade.dart",
+      "line": 6,
+      "injects": [],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sceneQuality",
+      "type": "SceneQuality",
+      "types": [
+        "SceneQuality"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/scene_quality.dart",
+      "line": 12,
+      "injects": [
+        {
+          "parameter": "_generation",
+          "type": "LocalGeneration",
+          "qualifier": null
+        },
+        {
+          "parameter": "_properties",
+          "type": "SceneQualityProperties",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "judge",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "Duration middle",
+            "Duration worst"
+          ]
+        },
+        {
+          "name": "level",
+          "kind": "getter",
+          "type": "SceneLevelProperties"
+        },
+        {
+          "name": "light",
+          "kind": "getter",
+          "type": "bool"
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "stop",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "sceneQualityProperties",
+      "type": "SceneQualityProperties",
+      "types": [
+        "SceneQualityProperties"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 4,
+      "injects": [],
+      "members": [
+        {
+          "name": "full",
+          "kind": "field",
+          "type": "SceneLevelProperties"
+        },
+        {
+          "name": "light",
+          "kind": "field",
+          "type": "SceneLevelProperties"
+        },
+        {
+          "name": "probe",
+          "kind": "field",
+          "type": "SceneProbeProperties"
+        }
+      ]
+    },
+    {
       "name": "selectedChatModel",
       "type": "SelectedChatModel",
       "types": [
@@ -1424,6 +1804,54 @@
       ]
     },
     {
+      "name": "swayingScene",
+      "type": "SwayingScene",
+      "types": [
+        "SwayingScene",
+        "FlutterAppCustomizer",
+        "Ordered"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/swaying_scene.dart",
+      "line": 11,
+      "injects": [
+        {
+          "parameter": "_scenes",
+          "type": "ApplicationScene",
+          "qualifier": null
+        },
+        {
+          "parameter": "_quality",
+          "type": "SceneQuality",
+          "qualifier": null
+        },
+        {
+          "parameter": "_generation",
+          "type": "LocalGeneration",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "FlutterAppSettings app"
+          ]
+        },
+        {
+          "name": "order",
+          "kind": "getter",
+          "type": "int"
+        }
+      ]
+    },
+    {
       "name": "synthwaveBackdrop",
       "type": "SynthwaveBackdrop",
       "types": [
@@ -1436,7 +1864,7 @@
       "profiles": [],
       "conditions": [],
       "source": "package:snap_cards/src/features/scene/synthwave_backdrop.dart",
-      "line": 5,
+      "line": 7,
       "injects": [],
       "members": [
         {
@@ -1603,7 +2031,6 @@
     "springBootStarterFlutterSceneDebugConsoleAutoConfiguration",
     "springBootStarterFlutterSignalsAutoConfiguration",
     "springBootStarterFlutterSignalsDebugAutoConfiguration",
-    "springBootStarterFlutterSignalsDebugConsolePaneAutoConfiguration",
     "springBootStarterFlutterSignalsDebugGraphAutoConfiguration",
     "springBootStarterLoggingAutoConfiguration",
     "springBootStarterRestclientAutoConfiguration",

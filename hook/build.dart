@@ -6,7 +6,12 @@ void main(List<String> args) async {
     await buildSceneAssets(
       buildInput: input,
       buildOutput: output,
-      shaders: {...unlitSceneShaders, 'SkyboxVertex'},
+      shaders: {
+        ...unlitSceneShaders,
+        'SkyboxVertex',
+        'BillboardVertex',
+        'SpriteFragment',
+      },
     );
   });
 }

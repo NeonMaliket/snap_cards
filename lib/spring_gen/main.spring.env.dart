@@ -249,6 +249,10 @@ const Map<String, String> _$dartDefines = {
     'MANAGEMENT_INFO_OS_ENABLED': String.fromEnvironment(
       'MANAGEMENT_INFO_OS_ENABLED',
     ),
+  if (bool.hasEnvironment('SNAPCARDS_GEMMA_BACKEND'))
+    'SNAPCARDS_GEMMA_BACKEND': String.fromEnvironment(
+      'SNAPCARDS_GEMMA_BACKEND',
+    ),
   if (bool.hasEnvironment('SNAPCARDS_GEMMA_URL'))
     'SNAPCARDS_GEMMA_URL': String.fromEnvironment('SNAPCARDS_GEMMA_URL'),
   if (bool.hasEnvironment('SNAPCARDS_NOTIFICATIONS_ENABLED'))
@@ -258,6 +262,44 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('SNAPCARDS_PDF_MAXCHARACTERS'))
     'SNAPCARDS_PDF_MAXCHARACTERS': String.fromEnvironment(
       'SNAPCARDS_PDF_MAXCHARACTERS',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_FULL'))
+    'SNAPCARDS_SCENE_FULL': String.fromEnvironment('SNAPCARDS_SCENE_FULL'),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_FULL_FRAMERATE'))
+    'SNAPCARDS_SCENE_FULL_FRAMERATE': String.fromEnvironment(
+      'SNAPCARDS_SCENE_FULL_FRAMERATE',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_FULL_PIXELRATIO'))
+    'SNAPCARDS_SCENE_FULL_PIXELRATIO': String.fromEnvironment(
+      'SNAPCARDS_SCENE_FULL_PIXELRATIO',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_LIGHT'))
+    'SNAPCARDS_SCENE_LIGHT': String.fromEnvironment('SNAPCARDS_SCENE_LIGHT'),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_LIGHT_FRAMERATE'))
+    'SNAPCARDS_SCENE_LIGHT_FRAMERATE': String.fromEnvironment(
+      'SNAPCARDS_SCENE_LIGHT_FRAMERATE',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_LIGHT_PIXELRATIO'))
+    'SNAPCARDS_SCENE_LIGHT_PIXELRATIO': String.fromEnvironment(
+      'SNAPCARDS_SCENE_LIGHT_PIXELRATIO',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_PROBE'))
+    'SNAPCARDS_SCENE_PROBE': String.fromEnvironment('SNAPCARDS_SCENE_PROBE'),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_PROBE_DELAY'))
+    'SNAPCARDS_SCENE_PROBE_DELAY': String.fromEnvironment(
+      'SNAPCARDS_SCENE_PROBE_DELAY',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_PROBE_ENABLED'))
+    'SNAPCARDS_SCENE_PROBE_ENABLED': String.fromEnvironment(
+      'SNAPCARDS_SCENE_PROBE_ENABLED',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_PROBE_FRAMES'))
+    'SNAPCARDS_SCENE_PROBE_FRAMES': String.fromEnvironment(
+      'SNAPCARDS_SCENE_PROBE_FRAMES',
+    ),
+  if (bool.hasEnvironment('SNAPCARDS_SCENE_PROBE_FRAMETIME'))
+    'SNAPCARDS_SCENE_PROBE_FRAMETIME': String.fromEnvironment(
+      'SNAPCARDS_SCENE_PROBE_FRAMETIME',
     ),
   if (bool.hasEnvironment('SNAPCARDS_SYSTEMMODEL_CONTEXTWINDOW'))
     'SNAPCARDS_SYSTEMMODEL_CONTEXTWINDOW': String.fromEnvironment(
@@ -2589,10 +2631,6 @@ const Map<String, String> _$dartDefines = {
     'SPRING_FLUTTER_DEBUG_CONSOLE_PANES_1': String.fromEnvironment(
       'SPRING_FLUTTER_DEBUG_CONSOLE_PANES_1',
     ),
-  if (bool.hasEnvironment('SPRING_FLUTTER_DEBUG_CONSOLE_PANES_2'))
-    'SPRING_FLUTTER_DEBUG_CONSOLE_PANES_2': String.fromEnvironment(
-      'SPRING_FLUTTER_DEBUG_CONSOLE_PANES_2',
-    ),
   if (bool.hasEnvironment('SPRING_FLUTTER_DEBUG_CONSOLE_PASSTHROUGHOPACITY'))
     'SPRING_FLUTTER_DEBUG_CONSOLE_PASSTHROUGHOPACITY': String.fromEnvironment(
       'SPRING_FLUTTER_DEBUG_CONSOLE_PASSTHROUGHOPACITY',
@@ -2612,10 +2650,6 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('SPRING_FLUTTER_DEBUG_CONSOLE_SHOWNPANES_0'))
     'SPRING_FLUTTER_DEBUG_CONSOLE_SHOWNPANES_0': String.fromEnvironment(
       'SPRING_FLUTTER_DEBUG_CONSOLE_SHOWNPANES_0',
-    ),
-  if (bool.hasEnvironment('SPRING_FLUTTER_DEBUG_CONSOLE_SHOWNPANES_1'))
-    'SPRING_FLUTTER_DEBUG_CONSOLE_SHOWNPANES_1': String.fromEnvironment(
-      'SPRING_FLUTTER_DEBUG_CONSOLE_SHOWNPANES_1',
     ),
   if (bool.hasEnvironment('SPRING_FLUTTER_DEBUG_CONSOLE_SLIDEDURATION'))
     'SPRING_FLUTTER_DEBUG_CONSOLE_SLIDEDURATION': String.fromEnvironment(
@@ -2912,9 +2946,97 @@ const Map<String, String> _$dartDefines = {
     'SPRING_FLUTTER_SCENE_MATERIALS_NEON_SOURCE': String.fromEnvironment(
       'SPRING_FLUTTER_SCENE_MATERIALS_NEON_SOURCE',
     ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_PALM_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_PALM_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_PALM_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_PALM_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_PALM_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_PALM_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_POLE_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_POLE_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_POLE_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_POLE_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_POLE_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_POLE_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_RIDGE_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_RIDGE_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_RIDGE_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MATERIALS_RIDGE_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MATERIALS_RIDGE_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MATERIALS_RIDGE_SOURCE',
+    ),
   if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MAXFRAMERATE'))
     'SPRING_FLUTTER_SCENE_MAXFRAMERATE': String.fromEnvironment(
       'SPRING_FLUTTER_SCENE_MAXFRAMERATE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_PALM1_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MODELS_PALM1_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_PALM1_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_PALM1_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MODELS_PALM1_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_PALM1_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_PALM2_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MODELS_PALM2_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_PALM2_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_PALM2_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MODELS_PALM2_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_PALM2_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_PALM3_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MODELS_PALM3_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_PALM3_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_PALM3_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MODELS_PALM3_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_PALM3_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA1_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA1_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA1_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA1_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA1_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA1_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA2_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA2_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA2_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA2_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA2_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA2_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA3_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA3_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA3_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA3_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA3_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA3_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA4_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA4_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA4_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA4_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA4_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA4_SOURCE',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA5_PRELOAD'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA5_PRELOAD': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA5_PRELOAD',
+    ),
+  if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_MODELS_SAKURA5_SOURCE'))
+    'SPRING_FLUTTER_SCENE_MODELS_SAKURA5_SOURCE': String.fromEnvironment(
+      'SPRING_FLUTTER_SCENE_MODELS_SAKURA5_SOURCE',
     ),
   if (bool.hasEnvironment('SPRING_FLUTTER_SCENE_PAUSEOFFSCREEN'))
     'SPRING_FLUTTER_SCENE_PAUSEOFFSCREEN': String.fromEnvironment(
@@ -3922,6 +4044,10 @@ const Map<String, String> _$dartDefines = {
     'management.info.os.enabled': String.fromEnvironment(
       'management.info.os.enabled',
     ),
+  if (bool.hasEnvironment('snap-cards.gemma.backend'))
+    'snap-cards.gemma.backend': String.fromEnvironment(
+      'snap-cards.gemma.backend',
+    ),
   if (bool.hasEnvironment('snap-cards.gemma.url'))
     'snap-cards.gemma.url': String.fromEnvironment('snap-cards.gemma.url'),
   if (bool.hasEnvironment('snap-cards.notifications.enabled'))
@@ -3931,6 +4057,44 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('snap-cards.pdf.max-characters'))
     'snap-cards.pdf.max-characters': String.fromEnvironment(
       'snap-cards.pdf.max-characters',
+    ),
+  if (bool.hasEnvironment('snap-cards.scene.full'))
+    'snap-cards.scene.full': String.fromEnvironment('snap-cards.scene.full'),
+  if (bool.hasEnvironment('snap-cards.scene.full.frame-rate'))
+    'snap-cards.scene.full.frame-rate': String.fromEnvironment(
+      'snap-cards.scene.full.frame-rate',
+    ),
+  if (bool.hasEnvironment('snap-cards.scene.full.pixel-ratio'))
+    'snap-cards.scene.full.pixel-ratio': String.fromEnvironment(
+      'snap-cards.scene.full.pixel-ratio',
+    ),
+  if (bool.hasEnvironment('snap-cards.scene.light'))
+    'snap-cards.scene.light': String.fromEnvironment('snap-cards.scene.light'),
+  if (bool.hasEnvironment('snap-cards.scene.light.frame-rate'))
+    'snap-cards.scene.light.frame-rate': String.fromEnvironment(
+      'snap-cards.scene.light.frame-rate',
+    ),
+  if (bool.hasEnvironment('snap-cards.scene.light.pixel-ratio'))
+    'snap-cards.scene.light.pixel-ratio': String.fromEnvironment(
+      'snap-cards.scene.light.pixel-ratio',
+    ),
+  if (bool.hasEnvironment('snap-cards.scene.probe'))
+    'snap-cards.scene.probe': String.fromEnvironment('snap-cards.scene.probe'),
+  if (bool.hasEnvironment('snap-cards.scene.probe.delay'))
+    'snap-cards.scene.probe.delay': String.fromEnvironment(
+      'snap-cards.scene.probe.delay',
+    ),
+  if (bool.hasEnvironment('snap-cards.scene.probe.enabled'))
+    'snap-cards.scene.probe.enabled': String.fromEnvironment(
+      'snap-cards.scene.probe.enabled',
+    ),
+  if (bool.hasEnvironment('snap-cards.scene.probe.frame-time'))
+    'snap-cards.scene.probe.frame-time': String.fromEnvironment(
+      'snap-cards.scene.probe.frame-time',
+    ),
+  if (bool.hasEnvironment('snap-cards.scene.probe.frames'))
+    'snap-cards.scene.probe.frames': String.fromEnvironment(
+      'snap-cards.scene.probe.frames',
     ),
   if (bool.hasEnvironment('snap-cards.system-model.context-window'))
     'snap-cards.system-model.context-window': String.fromEnvironment(
@@ -6273,10 +6437,6 @@ const Map<String, String> _$dartDefines = {
     'spring.flutter.debug.console.panes[1]': String.fromEnvironment(
       'spring.flutter.debug.console.panes[1]',
     ),
-  if (bool.hasEnvironment('spring.flutter.debug.console.panes[2]'))
-    'spring.flutter.debug.console.panes[2]': String.fromEnvironment(
-      'spring.flutter.debug.console.panes[2]',
-    ),
   if (bool.hasEnvironment('spring.flutter.debug.console.pass-through-opacity'))
     'spring.flutter.debug.console.pass-through-opacity': String.fromEnvironment(
       'spring.flutter.debug.console.pass-through-opacity',
@@ -6296,10 +6456,6 @@ const Map<String, String> _$dartDefines = {
   if (bool.hasEnvironment('spring.flutter.debug.console.shown-panes[0]'))
     'spring.flutter.debug.console.shown-panes[0]': String.fromEnvironment(
       'spring.flutter.debug.console.shown-panes[0]',
-    ),
-  if (bool.hasEnvironment('spring.flutter.debug.console.shown-panes[1]'))
-    'spring.flutter.debug.console.shown-panes[1]': String.fromEnvironment(
-      'spring.flutter.debug.console.shown-panes[1]',
     ),
   if (bool.hasEnvironment('spring.flutter.debug.console.slide-duration'))
     'spring.flutter.debug.console.slide-duration': String.fromEnvironment(
@@ -6596,9 +6752,97 @@ const Map<String, String> _$dartDefines = {
     'spring.flutter.scene.materials.neon.source': String.fromEnvironment(
       'spring.flutter.scene.materials.neon.source',
     ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.palm.preload'))
+    'spring.flutter.scene.materials.palm.preload': String.fromEnvironment(
+      'spring.flutter.scene.materials.palm.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.palm.source'))
+    'spring.flutter.scene.materials.palm.source': String.fromEnvironment(
+      'spring.flutter.scene.materials.palm.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.pole.preload'))
+    'spring.flutter.scene.materials.pole.preload': String.fromEnvironment(
+      'spring.flutter.scene.materials.pole.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.pole.source'))
+    'spring.flutter.scene.materials.pole.source': String.fromEnvironment(
+      'spring.flutter.scene.materials.pole.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.ridge.preload'))
+    'spring.flutter.scene.materials.ridge.preload': String.fromEnvironment(
+      'spring.flutter.scene.materials.ridge.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.materials.ridge.source'))
+    'spring.flutter.scene.materials.ridge.source': String.fromEnvironment(
+      'spring.flutter.scene.materials.ridge.source',
+    ),
   if (bool.hasEnvironment('spring.flutter.scene.max-frame-rate'))
     'spring.flutter.scene.max-frame-rate': String.fromEnvironment(
       'spring.flutter.scene.max-frame-rate',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.palm1.preload'))
+    'spring.flutter.scene.models.palm1.preload': String.fromEnvironment(
+      'spring.flutter.scene.models.palm1.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.palm1.source'))
+    'spring.flutter.scene.models.palm1.source': String.fromEnvironment(
+      'spring.flutter.scene.models.palm1.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.palm2.preload'))
+    'spring.flutter.scene.models.palm2.preload': String.fromEnvironment(
+      'spring.flutter.scene.models.palm2.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.palm2.source'))
+    'spring.flutter.scene.models.palm2.source': String.fromEnvironment(
+      'spring.flutter.scene.models.palm2.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.palm3.preload'))
+    'spring.flutter.scene.models.palm3.preload': String.fromEnvironment(
+      'spring.flutter.scene.models.palm3.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.palm3.source'))
+    'spring.flutter.scene.models.palm3.source': String.fromEnvironment(
+      'spring.flutter.scene.models.palm3.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura1.preload'))
+    'spring.flutter.scene.models.sakura1.preload': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura1.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura1.source'))
+    'spring.flutter.scene.models.sakura1.source': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura1.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura2.preload'))
+    'spring.flutter.scene.models.sakura2.preload': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura2.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura2.source'))
+    'spring.flutter.scene.models.sakura2.source': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura2.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura3.preload'))
+    'spring.flutter.scene.models.sakura3.preload': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura3.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura3.source'))
+    'spring.flutter.scene.models.sakura3.source': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura3.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura4.preload'))
+    'spring.flutter.scene.models.sakura4.preload': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura4.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura4.source'))
+    'spring.flutter.scene.models.sakura4.source': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura4.source',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura5.preload'))
+    'spring.flutter.scene.models.sakura5.preload': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura5.preload',
+    ),
+  if (bool.hasEnvironment('spring.flutter.scene.models.sakura5.source'))
+    'spring.flutter.scene.models.sakura5.source': String.fromEnvironment(
+      'spring.flutter.scene.models.sakura5.source',
     ),
   if (bool.hasEnvironment('spring.flutter.scene.pause-off-screen'))
     'spring.flutter.scene.pause-off-screen': String.fromEnvironment(

@@ -5,8 +5,8 @@ import 'package:snap_cards/src/features/quiz/mapping/quiz_history_mapper.dart';
 import 'package:snap_cards/src/features/quiz/model/quiz_model.dart';
 import 'package:spring_boot_starter_data/spring_boot_starter_data.dart';
 
-@Service()
 @Log()
+@Service()
 class QuizHistory {
   QuizHistory(this._quizzes, this._generations, this._mapper);
 

@@ -40,7 +40,9 @@ class QuizResultPage extends SpringStatelessWidget<(QuizSession,)> {
             onPressed: () {
               final lastQuiz = session.lastQuiz;
               if (lastQuiz != null) {
-                context.route.push(QuizReTakePageRoute.to(), extra: lastQuiz);
+                context.route
+                  ..pop()
+                  ..push(QuizReTakePageRoute.to(), extra: lastQuiz);
               }
             },
           ),

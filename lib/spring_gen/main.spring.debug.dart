@@ -12,110 +12,110 @@ part of 'main.spring.dart';
 /// The auto-configurations only debug builds have (their build key leaves
 /// them out of a profile or a release build), which `springApplication` adds
 /// to its own in debug builds.
-List<_i17.BeanModule> get _$debugAutoConfigurations => [
-  _i18.springBootStarterDataSqlLoggingAutoConfiguration,
-  _i18.springBootStarterDataStartupChecksAutoConfiguration,
-  _i19.springBootStarterFlutterDebugAutoConfiguration,
-  _i19.springBootStarterFlutterDebugBeansGraphAutoConfiguration,
-  _i19.springBootStarterFlutterDebugConsoleExportCommandAutoConfiguration,
-  _i19.springBootStarterFlutterDebugConsoleLogsExportAutoConfiguration,
-  _i19.springBootStarterFlutterDebugConsoleSectionAutoConfiguration,
-  _i19.springBootStarterFlutterDebugFlutterToolsAutoConfiguration,
-  _i19.springBootStarterFlutterDebugFrameMeterAutoConfiguration,
-  _i19.springBootStarterFlutterDebugIsolatesAutoConfiguration,
-  _i19.springBootStarterFlutterDebugLogsExportAutoConfiguration,
-  _i19.springBootStarterFlutterDebugMotionAutoConfiguration,
-  _i19.springBootStarterFlutterDebugTimelineAutoConfiguration,
-  _i19.springBootStarterFlutterDebugWidgetsGraphAutoConfiguration,
-  _i20.springBootStarterFlutterNavigationDebugGraphAutoConfiguration,
-  _i21.springBootStarterFlutterSceneDebugAutoConfiguration,
-  _i22.springBootStarterFlutterSignalsDebugAutoConfiguration,
-  _i22.springBootStarterFlutterSignalsDebugGraphAutoConfiguration,
+List<_i21.BeanModule> get _$debugAutoConfigurations => [
+  _i22.springBootStarterDataSqlLoggingAutoConfiguration,
+  _i22.springBootStarterDataStartupChecksAutoConfiguration,
+  _i23.springBootStarterFlutterDebugAutoConfiguration,
+  _i23.springBootStarterFlutterDebugBeansGraphAutoConfiguration,
+  _i23.springBootStarterFlutterDebugConsoleExportCommandAutoConfiguration,
+  _i23.springBootStarterFlutterDebugConsoleLogsExportAutoConfiguration,
+  _i23.springBootStarterFlutterDebugConsoleSectionAutoConfiguration,
+  _i23.springBootStarterFlutterDebugFlutterToolsAutoConfiguration,
+  _i23.springBootStarterFlutterDebugFrameMeterAutoConfiguration,
+  _i23.springBootStarterFlutterDebugIsolatesAutoConfiguration,
+  _i23.springBootStarterFlutterDebugLogsExportAutoConfiguration,
+  _i23.springBootStarterFlutterDebugMotionAutoConfiguration,
+  _i23.springBootStarterFlutterDebugTimelineAutoConfiguration,
+  _i23.springBootStarterFlutterDebugWidgetsGraphAutoConfiguration,
+  _i24.springBootStarterFlutterNavigationDebugGraphAutoConfiguration,
+  _i25.springBootStarterFlutterSceneDebugAutoConfiguration,
+  _i26.springBootStarterFlutterSignalsDebugAutoConfiguration,
+  _i26.springBootStarterFlutterSignalsDebugGraphAutoConfiguration,
 ];
 
 /// The orderings of [_$debugAutoConfigurations] (`AutoConfigurationModule`).
-Map<_i17.BeanModule, _i17.AutoConfigurationModule>
+Map<_i21.BeanModule, _i21.AutoConfigurationModule>
 get _$debugAutoConfigurationMetadata => {
-  _i18.springBootStarterDataSqlLoggingAutoConfiguration:
-      const _i17.AutoConfigurationModule(
+  _i22.springBootStarterDataSqlLoggingAutoConfiguration:
+      const _i21.AutoConfigurationModule(
         before: [r'springBootStarterDataAutoConfiguration'],
       ),
-  _i18.springBootStarterDataStartupChecksAutoConfiguration:
-      const _i17.AutoConfigurationModule(
+  _i22.springBootStarterDataStartupChecksAutoConfiguration:
+      const _i21.AutoConfigurationModule(
         after: [r'springBootStarterDataAutoConfiguration'],
       ),
 };
 
 /// The hash of the generated code, which a hot reload compares to restart
 /// the application only when its beans changed (`SpringApplication.reload`).
-const _$fingerprint = '3b531d08';
+const _$fingerprint = '6987d566';
 
 /// For hot reload: [running] if the generated code is unchanged, else a
 /// restarted application with the new beans and the same arguments;
 /// [runners]: whether ApplicationRunner / CommandLineRunner beans run again.
-_i17.ConfigurableApplicationContext reloadApplication(
-  _i17.ConfigurableApplicationContext running, {
+_i21.ConfigurableApplicationContext reloadApplication(
+  _i21.ConfigurableApplicationContext running, {
   bool runners = true,
 }) => springApplication.reload(running, runners: runners);
 
 /// Like [reloadApplication], reading config files asynchronously.
-Future<_i17.ConfigurableApplicationContext> reloadApplicationAsync(
-  _i17.ConfigurableApplicationContext running, {
+Future<_i21.ConfigurableApplicationContext> reloadApplicationAsync(
+  _i21.ConfigurableApplicationContext running, {
   bool runners = true,
 }) => springApplication.reloadAsync(running, runners: runners);
 
 /// The public fields of the application's widgets and their states, which the
 /// cards of the debug graph show (`DebugWidgetFields`).
-List<_i2.BeanDefinition<Object>> get _$debugWidgetFields => [
-  _i2.BeanDefinition<_i23.DebugWidgetFields>(
+List<_i3.BeanDefinition<Object>> get _$debugWidgetFields => [
+  _i3.BeanDefinition<_i27.DebugWidgetFields>(
     name: r'debugWidgetFields',
     source: r'package:spring_boot_starter_flutter/spring_boot_starter_flutter.dart#DebugWidgetFields',
     lazy: true,
-    create: (r) => _i23.DebugWidgetFields({
-      _i24.ModelStatus: [(r'model', (o) => (o as _i24.ModelStatus).model)],
-      _i25.DynamicQuiz: [
-        (r'path', (o) => (o as _i25.DynamicQuiz).path),
-        (r'retake', (o) => (o as _i25.DynamicQuiz).retake),
-        (r'image', (o) => (o as _i25.DynamicQuiz).image),
+    create: (r) => _i27.DebugWidgetFields({
+      _i28.ModelStatus: [(r'model', (o) => (o as _i28.ModelStatus).model)],
+      _i29.DynamicQuiz: [
+        (r'path', (o) => (o as _i29.DynamicQuiz).path),
+        (r'retake', (o) => (o as _i29.DynamicQuiz).retake),
+        (r'image', (o) => (o as _i29.DynamicQuiz).image),
       ],
-      _i26.QuizLoading: [(r'text', (o) => (o as _i26.QuizLoading).text)],
-      _i26.QuizFailure: [
-        (r'text', (o) => (o as _i26.QuizFailure).text),
-        (r'onRetry', (o) => (o as _i26.QuizFailure).onRetry),
+      _i30.QuizLoading: [(r'text', (o) => (o as _i30.QuizLoading).text)],
+      _i30.QuizFailure: [
+        (r'text', (o) => (o as _i30.QuizFailure).text),
+        (r'onRetry', (o) => (o as _i30.QuizFailure).onRetry),
       ],
-      _i11.GlitchTransition: [
-        (r'program', (o) => (o as _i11.GlitchTransition).program),
-        (r'animation', (o) => (o as _i11.GlitchTransition).animation),
-        (r'child', (o) => (o as _i11.GlitchTransition).child),
+      _i15.GlitchTransition: [
+        (r'program', (o) => (o as _i15.GlitchTransition).program),
+        (r'animation', (o) => (o as _i15.GlitchTransition).animation),
+        (r'child', (o) => (o as _i15.GlitchTransition).child),
       ],
-      _i27.GradientLabel: [
-        (r'text', (o) => (o as _i27.GradientLabel).text),
-        (r'style', (o) => (o as _i27.GradientLabel).style),
-        (r'colors', (o) => (o as _i27.GradientLabel).colors),
+      _i31.GradientLabel: [
+        (r'text', (o) => (o as _i31.GradientLabel).text),
+        (r'style', (o) => (o as _i31.GradientLabel).style),
+        (r'colors', (o) => (o as _i31.GradientLabel).colors),
       ],
-      _i28.NeonBackdrop: [
-        (r'name', (o) => (o as _i28.NeonBackdrop).name),
-        (r'neon', (o) => (o as _i28.NeonBackdrop).neon),
-        (r'bright', (o) => (o as _i28.NeonBackdrop).bright),
-        (r'lit', (o) => (o as _i28.NeonBackdrop).lit),
-        (r'placeholder', (o) => (o as _i28.NeonBackdrop).placeholder),
-        (r'child', (o) => (o as _i28.NeonBackdrop).child),
+      _i32.NeonBackdrop: [
+        (r'name', (o) => (o as _i32.NeonBackdrop).name),
+        (r'neon', (o) => (o as _i32.NeonBackdrop).neon),
+        (r'bright', (o) => (o as _i32.NeonBackdrop).bright),
+        (r'lit', (o) => (o as _i32.NeonBackdrop).lit),
+        (r'placeholder', (o) => (o as _i32.NeonBackdrop).placeholder),
+        (r'child', (o) => (o as _i32.NeonBackdrop).child),
       ],
-      _i29.NeonText: [
-        (r'text', (o) => (o as _i29.NeonText).text),
-        (r'style', (o) => (o as _i29.NeonText).style),
-        (r'neon', (o) => (o as _i29.NeonText).neon),
-        (r'flicker', (o) => (o as _i29.NeonText).flicker),
+      _i33.NeonText: [
+        (r'text', (o) => (o as _i33.NeonText).text),
+        (r'style', (o) => (o as _i33.NeonText).style),
+        (r'neon', (o) => (o as _i33.NeonText).neon),
+        (r'flicker', (o) => (o as _i33.NeonText).flicker),
       ],
-      _i30.SnapBox: [
-        (r'style', (o) => (o as _i30.SnapBox).style),
-        (r'labels', (o) => (o as _i30.SnapBox).labels),
-        (r'onPressed', (o) => (o as _i30.SnapBox).onPressed),
-        (r'selected', (o) => (o as _i30.SnapBox).selected),
-        (r'error', (o) => (o as _i30.SnapBox).error),
-        (r'width', (o) => (o as _i30.SnapBox).width),
-        (r'height', (o) => (o as _i30.SnapBox).height),
-        (r'center', (o) => (o as _i30.SnapBox).center),
+      _i34.SnapBox: [
+        (r'style', (o) => (o as _i34.SnapBox).style),
+        (r'labels', (o) => (o as _i34.SnapBox).labels),
+        (r'onPressed', (o) => (o as _i34.SnapBox).onPressed),
+        (r'selected', (o) => (o as _i34.SnapBox).selected),
+        (r'error', (o) => (o as _i34.SnapBox).error),
+        (r'width', (o) => (o as _i34.SnapBox).width),
+        (r'height', (o) => (o as _i34.SnapBox).height),
+        (r'center', (o) => (o as _i34.SnapBox).center),
       ],
     }),
   ),

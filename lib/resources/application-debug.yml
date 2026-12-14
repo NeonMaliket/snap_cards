@@ -9,3 +9,7 @@ spring:
       debug.open: [primary+shift+d, taps:4+hold:1s]
     debug:
       theme: default
+snap-cards:
+  scene:
+    probe:
+      enabled: false

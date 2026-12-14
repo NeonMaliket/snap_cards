@@ -64,8 +64,8 @@ class ModelChoice {
   };
 }
 
-@Component()
 @Primary()
+@Component()
 class SelectedChatModel implements ChatModel {
   SelectedChatModel(this._choice);
 

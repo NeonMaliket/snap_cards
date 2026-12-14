@@ -1,11 +1,12 @@
-import 'dart:ui' show Color;
+import 'dart:ui' show AppLifecycleState, Color;
 
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:snap_cards/spring_gen/log.spring.dart';
 import 'package:spring_boot_starter_flutter_ai/spring_boot_starter_flutter_ai.dart';
 
-@Component()
 @Log()
+@Component()
 @ConditionalOnProperty('snap-cards.notifications.enabled')
 class Notifications {
   static const _details = NotificationDetails(
@@ -21,6 +22,12 @@ class Notifications {
     iOS: DarwinNotificationDetails(),
   );
 
+  static const _away = {
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+    AppLifecycleState.detached,
+  };
+
   final _plugin = FlutterLocalNotificationsPlugin();
 
   @PostConstruct()
@@ -35,9 +42,15 @@ class Notifications {
         ),
       ),
     );
+    await _allowed();
   }
 
   Future<void> show(int id, String title, String body) async {
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (!_away.contains(state)) {
+      log.info('The app is on screen ($state), no notification: $title');
+      return;
+    }
     if (!await _allowed()) {
       log.info('Notifications are not allowed');
       return;

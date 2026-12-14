@@ -33,9 +33,9 @@ fragment {
     float blue = texture(picture, uv - vec2(split, 0.0)).b;
     vec3 color = vec3(red, base.g, blue);
     color = mix(color, color * material_params.tint.rgb * 1.4, 0.35);
-    float scan = 0.75 + 0.25 * sin(uv.y * 220.0 - time * 6.0);
+    float scan = 0.88 + 0.12 * sin(uv.y * 220.0 - time * 6.0);
     float flicker = 0.9 + 0.1 * sin(time * 47.0 + material_params.seed * 10.0);
-    float alpha = base.a * 0.7 * scan * flicker * material_params.fade;
+    float alpha = base.a * 0.92 * scan * flicker * material_params.fade;
     material.base_color = vec4(color * alpha, alpha);
   }
 }

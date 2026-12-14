@@ -4,7 +4,7 @@ import 'package:vector_math/vector_math.dart' as vm;
 class RoadDrive extends fs.Component {
   RoadDrive({required this.loop, this.onFrame, this.onLoop});
 
-  static const speed = 6.0;
+  static const speed = 3.0;
 
   final double loop;
   final void Function(double fade, double deltaSeconds)? onFrame;

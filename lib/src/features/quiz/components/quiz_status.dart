@@ -12,18 +12,19 @@ class QuizLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
+    final wide = MediaQuery.orientationOf(context) == .landscape;
     return Column(
       mainAxisAlignment: .end,
-      spacing: 24,
+      spacing: wide ? 6 : 24,
       children: [
-        ThemeLoader(theme.loaders.quiz, size: const Size(280, 80)),
+        ThemeLoader(theme.loaders.quiz, size: Size(280, wide ? 52 : 80)),
         NeonText(
           text,
           style: theme.typography.headlineSmall,
           neon: theme.tokens.neon.sign,
           flicker: true,
         ),
-        const SizedBox(height: 120),
+        SizedBox(height: wide ? 16 : 120),
       ],
     );
   }

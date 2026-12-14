@@ -13,3 +13,6 @@ spring:
 snap-cards:
   notifications:
     enabled: false
+  scene:
+    probe:
+      enabled: false
