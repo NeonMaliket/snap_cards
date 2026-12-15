@@ -1,0 +1,38 @@
+material {
+  name: "Pole",
+  shading_model: unlit,
+  blending: alpha,
+  parameters: [
+    { type: vec4, name: tint, hint: source_color, default: [0.3, 0.9, 1.0, 1.0] },
+    { type: float, name: time, default: 0 },
+    { type: float, name: seed, default: 0 },
+    { type: float, name: fade, default: 1 },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  float Hash(float x) {
+    return fract(sin(x * 91.3458 + material_params.seed * 47.853) * 43758.5453);
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec2 uv = GetUV0();
+    float time = material_params.time;
+    float tube = pow(1.0 - abs(uv.x - 0.5) * 2.0, 1.6);
+    float rise = uv.y * 5.0;
+    float ring = smoothstep(0.0, 0.06, fract(rise)) * smoothstep(0.0, 0.06, 1.0 - fract(rise));
+    float clamp_ = 1.0 - ring;
+    float grain = 0.9 + 0.2 * Hash(floor(uv.x * 14.0) * 7.0 + floor(uv.y * 90.0));
+    float wave = 0.92 + 0.08 * sin(uv.y * 22.0 - time * 2.4 + material_params.seed * 6.28);
+    float breath = 0.95 + 0.05 * sin(time * 1.6 + material_params.seed * 6.28);
+    float dip = step(0.996, Hash(floor(time * 5.0)));
+    float level = breath * wave * (1.0 - 0.3 * dip);
+    vec3 glow = material_params.tint.rgb * (0.4 + 0.4 * tube) + vec3(0.1) * tube;
+    vec3 metal = material_params.tint.rgb * 0.12 + vec3(0.02, 0.0, 0.05);
+    vec3 color = mix(glow * grain * level, metal, clamp_ * 0.85);
+    float alpha = 0.92 * material_params.fade;
+    material.base_color = vec4(color * alpha, alpha);
+  }
+}

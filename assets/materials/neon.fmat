@@ -1,0 +1,71 @@
+material {
+  name: "Neon",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  parameters: [
+    { type: vec4, name: neon, hint: source_color, default: [0, 1, 1, 1] },
+    { type: vec2, name: size, default: [200, 100] },
+    { type: float, name: margin, default: 24 },
+    { type: float, name: cut, default: 14 },
+    { type: float, name: line, default: 1.5 },
+    { type: float, name: glow, default: 5 },
+    { type: float, name: fill, default: 0.8 },
+    { type: float, name: power, default: 1 },
+    { type: float, name: lit, default: 1 },
+    { type: float, name: layer, default: 1 },
+    { type: float, name: time, default: 0 },
+    { type: float, name: seed, default: 0 },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  float Edge(vec2 p, vec2 b, float cut) {
+    vec2 q = abs(p) - b;
+    float box = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
+    float corner = (abs(p.x) + abs(p.y) - (b.x + b.y - cut)) * 0.70710678;
+    return p.x * p.y > 0.0 ? max(box, corner) : box;
+  }
+
+  float Hash(float x) {
+    return fract(sin(x * 91.3458 + material_params.seed * 47.853) * 43758.5453);
+  }
+
+  void Surface(inout MaterialInputs material) {
+    float lit = material_params.lit;
+    float slot = floor(material_params.time);
+    float glitch = Hash(slot) < 0.08 && fract(material_params.time) < 0.15 ? lit : 0.0;
+    vec2 p = (GetUV0() - 0.5) * material_params.size;
+    float band = floor(p.y / 6.0);
+    p.x += (Hash(band + slot * 13.0) - 0.5) * 16.0 * glitch;
+    vec2 b = material_params.size * 0.5 - vec2(material_params.margin);
+    float d = Edge(p, b, material_params.cut);
+    vec2 split = vec2(2.5 * glitch, 0.0);
+    float dr = Edge(p + split, b, material_params.cut);
+    float db = Edge(p - split, b, material_params.cut);
+    vec3 glass = vec3(0.6);
+    vec3 neon = mix(glass, material_params.neon.rgb, lit);
+    float tube = 1.0 - smoothstep(material_params.line * 0.5, material_params.line, abs(d));
+    float core = 1.0 - smoothstep(0.0, material_params.line * 0.35, abs(d));
+    float halo = exp(-abs(d) / material_params.glow) * 0.35 * lit;
+    float inside = d < 0.0 ? material_params.fill * mix(0.6, 1.0, lit) : 0.0;
+    float scan = d < 0.0 ? 0.05 * lit * step(0.5, fract(p.y * 0.25)) : 0.0;
+    float light = clamp((tube * mix(0.6, 1.0, lit) + halo) * material_params.power, 0.0, 1.0);
+    float front = material_params.layer;
+    light *= front;
+    core *= front;
+    inside *= 1.0 - front;
+    scan *= 1.0 - front;
+    vec3 color = neon * (light + scan + 0.08 * inside) + vec3(0.03, 0.0, 0.06) * inside + vec3(core * 0.1 * lit);
+    float tr = (1.0 - smoothstep(material_params.line * 0.5, material_params.line, abs(dr))) * front;
+    float tb = (1.0 - smoothstep(material_params.line * 0.5, material_params.line, abs(db))) * front;
+    color += glitch * vec3(tr, 0.0, tb) * 0.6;
+    float flicker = 1.0 - glitch * 0.55 * step(0.5, Hash(floor(material_params.time * 24.0)));
+    color *= flicker;
+    light = max(light, glitch * max(tr, tb) * 0.6);
+    float alpha = clamp(light + inside + scan, 0.0, 1.0);
+    material.base_color = vec4(min(color, vec3(alpha)), alpha);
+  }
+}

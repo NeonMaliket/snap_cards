@@ -3,34 +3,58 @@ description: "A new Flutter project."
 version: 1.0.0+1
 
 environment:
-   sdk: ^3.12.0
+   sdk: ^3.14.0
+   flutter: '>=3.50.0'
 
 dependencies:
    flutter:
       sdk: flutter
 
-   cupertino_icons: ^1.0.8
-   flutter_gemma: ^0.16.2
-   google_fonts: ^8.1.0
-   file_picker: ^10.3.7
-   signals: ^7.1.0
-   uuid: ^4.5.3
-   meta: ^1.18.0
-   tuple: ^2.0.2
-   rinf: ^8.10.0
-   path_provider: ^2.1.5
+   flutter_local_ai: ^0.5.1
+
+   spring_boot_starter_flutter_ai: ^0.12.1
+   spring_boot_starter_flutter_signals: ^0.12.1
+   spring_boot_starter_flutter_navigation: ^0.12.1
+   spring_boot_starter_data: ^0.12.1
+   spring_boot_starter_ai: ^0.12.1
+   spring_boot_starter_flutter_scene: ^0.12.1
+   flutter_scene: ^0.24.3
+   vector_math: ^2.1.4
+   hooks: ^2.0.0
+   sqlite3: ^3.9.2
+   pdfrx: ^3.2.0
+
+   file_picker: ^13.4.1
+   flutter_edge_ai: ^2.8.0
+   flutter_edge_ai_litertlm: ^1.23.0
+   flutter_local_notifications: ^23.1.0
 
 dev_dependencies:
    flutter_test:
       sdk: flutter
 
    flutter_lints: ^6.0.0
-   build_runner: ^2.12.0
-   flutter_gen_runner:
+   build_runner: ^2.17.0
+   spring_core_dart_generator: ^0.12.1
+   spring_boot_starter_test: ^0.12.1
+   flutter_launcher_icons: ^0.14.4
 
 flutter:
    uses-material-design: true
 
+   shaders:
+      - shaders/glitch.frag
+
    assets:
-      - assets/ai/models/
+      - lib/spring_gen/flutter_scene_generated/
       - assets/img/
+      - assets/img/billboards/
+      - assets/img/city/
+      - assets/models/
+      - assets/fonts/
+
+flutter_launcher_icons:
+   image_path: assets/icon/app_icon.png
+   android: true
+   ios: true
+   remove_alpha_ios: true

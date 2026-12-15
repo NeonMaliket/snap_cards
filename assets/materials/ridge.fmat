@@ -1,0 +1,31 @@
+material {
+  name: "Ridge",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  parameters: [
+    { type: vec4, name: tint, hint: source_color, default: [1.0, 0.82, 0.12, 1.0] },
+    { type: float, name: time, default: 0 },
+    { type: float, name: start, default: 1 },
+    { type: float, name: end, default: 1 },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  void Surface(inout MaterialInputs material) {
+    vec3 b = GetVertexColor().rgb;
+    float band = smoothstep(0.0, fwidth(b.x) * 1.4, b.x);
+    float line = 1.0 - band;
+    vec3 n = normalize(GetWorldNormal());
+    vec3 v = normalize(GetViewDirection());
+    float rim = pow(1.0 - abs(dot(n, v)), 1.6);
+    vec3 world = GetWorldPosition();
+    float shimmer = 0.9 + 0.1 * sin(material_params.time * 1.4 + world.x * 0.3 + world.z * 0.2);
+    float fade = clamp(mix(material_params.start, material_params.end, b.y), 0.0, 1.0);
+    float alpha = clamp(0.07 + 0.2 * rim + 0.65 * line, 0.0, 1.0) * shimmer * fade;
+    vec3 color = material_params.tint.rgb * (0.55 + 0.3 * rim + 0.7 * line);
+    material.base_color = vec4(color * alpha, alpha);
+  }
+}

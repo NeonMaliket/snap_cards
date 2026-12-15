@@ -1,0 +1,6 @@
+targets:
+  $default:
+    builders:
+      spring_core_dart_generator:spring_core_dart:
+        options:
+          dart_defines_secrets: [ANTHROPIC_API_KEY]

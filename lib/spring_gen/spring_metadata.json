@@ -1,0 +1,2237 @@
+{
+  "version": 1,
+  "package": "snap_cards",
+  "properties": [
+    {
+      "name": "snap-cards.gemma.backend",
+      "type": "String",
+      "description": null,
+      "default": null,
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
+      "line": 18,
+      "class": "new"
+    },
+    {
+      "name": "snap-cards.gemma.url",
+      "type": "String",
+      "description": null,
+      "default": null,
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
+      "line": 17,
+      "class": "new"
+    },
+    {
+      "name": "snap-cards.notifications.enabled",
+      "type": "String",
+      "description": null,
+      "default": null,
+      "deprecated": null,
+      "source": "package:snap_cards/src/listener/model_installed_listener.dart",
+      "line": 7,
+      "class": ""
+    },
+    {
+      "name": "snap-cards.pdf.max-characters",
+      "type": "String",
+      "description": null,
+      "default": "4000",
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/pdf_tools.dart",
+      "line": 24,
+      "class": "new"
+    },
+    {
+      "name": "snap-cards.scene.full.frame-rate",
+      "type": "double",
+      "description": null,
+      "default": 60,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 21,
+      "class": "SceneLevelProperties"
+    },
+    {
+      "name": "snap-cards.scene.full.pixel-ratio",
+      "type": "double",
+      "description": null,
+      "default": 2,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 23,
+      "class": "SceneLevelProperties"
+    },
+    {
+      "name": "snap-cards.scene.light.frame-rate",
+      "type": "double",
+      "description": null,
+      "default": 60,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 21,
+      "class": "SceneLevelProperties"
+    },
+    {
+      "name": "snap-cards.scene.light.pixel-ratio",
+      "type": "double",
+      "description": null,
+      "default": 2,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 23,
+      "class": "SceneLevelProperties"
+    },
+    {
+      "name": "snap-cards.scene.probe.delay",
+      "type": "Duration",
+      "description": null,
+      "default": "4s",
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 36,
+      "class": "SceneProbeProperties"
+    },
+    {
+      "name": "snap-cards.scene.probe.enabled",
+      "type": "bool",
+      "description": null,
+      "default": true,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 34,
+      "class": "SceneProbeProperties"
+    },
+    {
+      "name": "snap-cards.scene.probe.frame-time",
+      "type": "Duration",
+      "description": null,
+      "default": "12ms",
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 40,
+      "class": "SceneProbeProperties"
+    },
+    {
+      "name": "snap-cards.scene.probe.frames",
+      "type": "int",
+      "description": null,
+      "default": 90,
+      "deprecated": null,
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 38,
+      "class": "SceneProbeProperties"
+    },
+    {
+      "name": "snap-cards.system-model.context-window",
+      "type": "String",
+      "description": null,
+      "default": "4096",
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/system_chat_model.dart",
+      "line": 25,
+      "class": "new"
+    },
+    {
+      "name": "snap-cards.system-model.name",
+      "type": "String",
+      "description": null,
+      "default": "System",
+      "deprecated": null,
+      "source": "package:snap_cards/src/features/ai/system_chat_model.dart",
+      "line": 23,
+      "class": "new"
+    }
+  ],
+  "hints": [],
+  "beans": [
+    {
+      "name": "a2uiConfiguration",
+      "type": "A2uiConfiguration",
+      "types": [
+        "A2uiConfiguration"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/a2ui_configuration.dart",
+      "line": 12,
+      "injects": [],
+      "members": [
+        {
+          "name": "pickAnswer",
+          "kind": "method",
+          "type": "A2uiActionHandler<PickAnswer>",
+          "parameters": [
+            "QuizSelections selections"
+          ]
+        },
+        {
+          "name": "quiz",
+          "kind": "method",
+          "type": "A2uiComponent<QuizComponent>",
+          "parameters": [
+            "QuizSelections selections"
+          ]
+        },
+        {
+          "name": "quizAnswer",
+          "kind": "method",
+          "type": "A2uiComponent<QuizAnswerComponent>",
+          "parameters": [
+            "QuizSelections selections"
+          ]
+        },
+        {
+          "name": "quizCard",
+          "kind": "method",
+          "type": "A2uiComponent<QuizCardComponent>",
+          "parameters": [
+            "QuizSelections selections"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "appConfiguration",
+      "type": "AppConfiguration",
+      "types": [
+        "AppConfiguration"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/app_configuration.dart",
+      "line": 4,
+      "injects": [],
+      "members": [
+        {
+          "name": "idGenerator",
+          "kind": "method",
+          "type": "IdGenerator",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "contentTransitionKindRegistrar",
+      "type": "ContentTransitionKindRegistrar",
+      "types": [
+        "ContentTransitionKindRegistrar",
+        "BeanFactoryPostProcessor"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/shared/content_transition_kind.dart",
+      "line": 15,
+      "injects": [],
+      "members": [
+        {
+          "name": "postProcessBeanFactory",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "ConfigurableListableBeanFactory beanFactory"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gemmaChatModel",
+      "type": "GemmaChatModel",
+      "types": [
+        "GemmaChatModel",
+        "LocalChatModel",
+        "ChatModel",
+        "BeanFactoryAware",
+        "Aware"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/gemma_chat_model.dart",
+      "line": 15,
+      "injects": [
+        {
+          "parameter": "_events",
+          "type": "ApplicationEventPublisher",
+          "qualifier": null
+        },
+        {
+          "parameter": "_local",
+          "type": "LocalGeneration",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "call",
+          "kind": "method",
+          "type": "Future<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        },
+        {
+          "name": "capabilities",
+          "kind": "getter",
+          "type": "ModelCapabilities"
+        },
+        {
+          "name": "defaultOptions",
+          "kind": "getter",
+          "type": "ChatOptions"
+        },
+        {
+          "name": "generate",
+          "kind": "method",
+          "type": "Stream<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        },
+        {
+          "name": "prepare",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "[void Function(double)? progress]"
+          ]
+        },
+        {
+          "name": "readiness",
+          "kind": "getter",
+          "type": "ModelReadiness"
+        },
+        {
+          "name": "readinessChanges",
+          "kind": "getter",
+          "type": "Stream<ModelReadiness>"
+        },
+        {
+          "name": "release",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "setBeanFactory",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "BeanFactory beanFactory"
+          ]
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "stop",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "stream",
+          "kind": "method",
+          "type": "Stream<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "glitchTransitionKind",
+      "type": "GlitchTransitionKind",
+      "types": [
+        "GlitchTransitionKind",
+        "TransitionKind"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/shared/glitch_transition.dart",
+      "line": 14,
+      "injects": [],
+      "members": [
+        {
+          "name": "build",
+          "kind": "method",
+          "type": "Widget",
+          "parameters": [
+            "Widget child",
+            "Animation<double> animation"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "idGenerator",
+      "type": "RandomIdGenerator",
+      "types": [
+        "RandomIdGenerator",
+        "IdGenerator"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/app_configuration.dart",
+      "line": 6,
+      "injects": [],
+      "members": [
+        {
+          "name": "generateId",
+          "kind": "method",
+          "type": "String",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "localGeneration",
+      "type": "LocalGeneration",
+      "types": [
+        "LocalGeneration"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/local_generation.dart",
+      "line": 6,
+      "injects": [],
+      "members": [
+        {
+          "name": "begin",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "end",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "running",
+          "kind": "getter",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "modelChoice",
+      "type": "ModelChoice",
+      "types": [
+        "ModelChoice"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/model_choice.dart",
+      "line": 9,
+      "injects": [
+        {
+          "parameter": null,
+          "type": "LocalChatModel",
+          "qualifier": null
+        },
+        {
+          "parameter": "claude",
+          "type": "ChatModel",
+          "qualifier": "anthropicChatModel"
+        }
+      ],
+      "members": [
+        {
+          "name": "follow",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "models",
+          "kind": "field",
+          "type": "List<ChatModel>"
+        },
+        {
+          "name": "select",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "ChatModel model"
+          ]
+        },
+        {
+          "name": "selected",
+          "kind": "getter",
+          "type": "ChatModel"
+        },
+        {
+          "name": "selectedIndex",
+          "kind": "field",
+          "type": "int"
+        },
+        {
+          "name": "stop",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "modelInstalledListener",
+      "type": "ModelInstalledListener",
+      "types": [
+        "ModelInstalledListener"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [
+        "@ConditionalOnProperty('snap-cards.notifications.enabled')"
+      ],
+      "source": "package:snap_cards/src/listener/model_installed_listener.dart",
+      "line": 7,
+      "injects": [
+        {
+          "parameter": "_notifications",
+          "type": "Notifications",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "installed",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "ModelInstalled event"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "type": "Notifications",
+      "types": [
+        "Notifications"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [
+        "@ConditionalOnProperty('snap-cards.notifications.enabled')"
+      ],
+      "source": "package:snap_cards/src/shared/notifications.dart",
+      "line": 11,
+      "injects": [],
+      "members": [
+        {
+          "name": "show",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "int id",
+            "String title",
+            "String body"
+          ]
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "pdfEngine",
+      "type": "PdfEngine",
+      "types": [
+        "PdfEngine"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [
+        "!test"
+      ],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/pdf_tools.dart",
+      "line": 14,
+      "injects": [],
+      "members": [
+        {
+          "name": "start",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "pdfTools",
+      "type": "PdfTools",
+      "types": [
+        "PdfTools"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/pdf_tools.dart",
+      "line": 21,
+      "injects": [
+        {
+          "parameter": "_mapper",
+          "type": "ObjectMapper",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "readDocument",
+          "kind": "method",
+          "type": "Future<String>",
+          "parameters": [
+            "ToolContext context"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pickAnswer",
+      "type": "A2uiActionHandler<PickAnswer>",
+      "types": [
+        "A2uiActionHandler<PickAnswer>",
+        "A2uiActionHandler<Object>"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/a2ui_configuration.dart",
+      "line": 98,
+      "injects": [
+        {
+          "parameter": "selections",
+          "type": "QuizSelections",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "contextType",
+          "kind": "getter",
+          "type": "Type"
+        },
+        {
+          "name": "handle",
+          "kind": "method",
+          "type": "FutureOr<void>",
+          "parameters": [
+            "Object context",
+            "A2uiActionEvent event"
+          ]
+        },
+        {
+          "name": "handler",
+          "kind": "field",
+          "type": "FutureOr<void> Function(C, A2uiActionEvent)"
+        }
+      ]
+    },
+    {
+      "name": "quiz",
+      "type": "A2uiComponent<QuizComponent>",
+      "types": [
+        "A2uiComponent<QuizComponent>",
+        "A2uiComponent<Object>"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/a2ui_configuration.dart",
+      "line": 14,
+      "injects": [
+        {
+          "parameter": "selections",
+          "type": "QuizSelections",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "accepts",
+          "kind": "method",
+          "type": "bool",
+          "parameters": [
+            "Object? data"
+          ]
+        },
+        {
+          "name": "build",
+          "kind": "method",
+          "type": "Widget",
+          "parameters": [
+            "Object data",
+            "A2uiComponentContext ui"
+          ]
+        },
+        {
+          "name": "builder",
+          "kind": "field",
+          "type": "Widget Function(T, A2uiComponentContext)"
+        },
+        {
+          "name": "dataType",
+          "kind": "getter",
+          "type": "Type"
+        },
+        {
+          "name": "description",
+          "kind": "field",
+          "type": "String?"
+        },
+        {
+          "name": "name",
+          "kind": "field",
+          "type": "String?"
+        }
+      ]
+    },
+    {
+      "name": "quizAnswer",
+      "type": "A2uiComponent<QuizAnswerComponent>",
+      "types": [
+        "A2uiComponent<QuizAnswerComponent>",
+        "A2uiComponent<Object>"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/a2ui_configuration.dart",
+      "line": 76,
+      "injects": [
+        {
+          "parameter": "selections",
+          "type": "QuizSelections",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "accepts",
+          "kind": "method",
+          "type": "bool",
+          "parameters": [
+            "Object? data"
+          ]
+        },
+        {
+          "name": "build",
+          "kind": "method",
+          "type": "Widget",
+          "parameters": [
+            "Object data",
+            "A2uiComponentContext ui"
+          ]
+        },
+        {
+          "name": "builder",
+          "kind": "field",
+          "type": "Widget Function(T, A2uiComponentContext)"
+        },
+        {
+          "name": "dataType",
+          "kind": "getter",
+          "type": "Type"
+        },
+        {
+          "name": "description",
+          "kind": "field",
+          "type": "String?"
+        },
+        {
+          "name": "name",
+          "kind": "field",
+          "type": "String?"
+        }
+      ]
+    },
+    {
+      "name": "quizCard",
+      "type": "A2uiComponent<QuizCardComponent>",
+      "types": [
+        "A2uiComponent<QuizCardComponent>",
+        "A2uiComponent<Object>"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/a2ui_configuration.dart",
+      "line": 39,
+      "injects": [
+        {
+          "parameter": "selections",
+          "type": "QuizSelections",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "accepts",
+          "kind": "method",
+          "type": "bool",
+          "parameters": [
+            "Object? data"
+          ]
+        },
+        {
+          "name": "build",
+          "kind": "method",
+          "type": "Widget",
+          "parameters": [
+            "Object data",
+            "A2uiComponentContext ui"
+          ]
+        },
+        {
+          "name": "builder",
+          "kind": "field",
+          "type": "Widget Function(T, A2uiComponentContext)"
+        },
+        {
+          "name": "dataType",
+          "kind": "getter",
+          "type": "Type"
+        },
+        {
+          "name": "description",
+          "kind": "field",
+          "type": "String?"
+        },
+        {
+          "name": "name",
+          "kind": "field",
+          "type": "String?"
+        }
+      ]
+    },
+    {
+      "name": "quizGeneratedListener",
+      "type": "QuizGeneratedListener",
+      "types": [
+        "QuizGeneratedListener"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [
+        "@ConditionalOnProperty('snap-cards.notifications.enabled')"
+      ],
+      "source": "package:snap_cards/src/listener/quiz_generated_listener.dart",
+      "line": 7,
+      "injects": [
+        {
+          "parameter": "_notifications",
+          "type": "Notifications",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "generated",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "QuizGenerated event"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quizGenerationRepository",
+      "type": "QuizGenerationRepository",
+      "types": [
+        "QuizGenerationRepository",
+        "ListCrudRepository<QuizGenerationEntity, String>",
+        "CrudRepository<QuizGenerationEntity, String>",
+        "DataRepository<QuizGenerationEntity, String>",
+        "ListCrudRepository<dynamic, dynamic>",
+        "CrudRepository<dynamic, dynamic>",
+        "DataRepository<dynamic, dynamic>"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/data/repository/quiz_generation_repository.dart",
+      "line": 4,
+      "injects": [],
+      "members": [
+        {
+          "name": "count",
+          "kind": "method",
+          "type": "Future<int>",
+          "parameters": []
+        },
+        {
+          "name": "delete",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "QuizGenerationEntity entity"
+          ]
+        },
+        {
+          "name": "deleteAll",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "deleteAllById",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Iterable<String> ids"
+          ]
+        },
+        {
+          "name": "deleteAllOf",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Iterable<QuizGenerationEntity> entities"
+          ]
+        },
+        {
+          "name": "deleteById",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "String id"
+          ]
+        },
+        {
+          "name": "existsById",
+          "kind": "method",
+          "type": "Future<bool>",
+          "parameters": [
+            "String id"
+          ]
+        },
+        {
+          "name": "findAll",
+          "kind": "method",
+          "type": "Future<List<QuizGenerationEntity>>",
+          "parameters": []
+        },
+        {
+          "name": "findAllById",
+          "kind": "method",
+          "type": "Future<List<QuizGenerationEntity>>",
+          "parameters": [
+            "Iterable<String> ids"
+          ]
+        },
+        {
+          "name": "findById",
+          "kind": "method",
+          "type": "Future<QuizGenerationEntity?>",
+          "parameters": [
+            "String id"
+          ]
+        },
+        {
+          "name": "save",
+          "kind": "method",
+          "type": "Future<QuizGenerationEntity>",
+          "parameters": [
+            "QuizGenerationEntity entity"
+          ]
+        },
+        {
+          "name": "saveAll",
+          "kind": "method",
+          "type": "Future<List<QuizGenerationEntity>>",
+          "parameters": [
+            "Iterable<QuizGenerationEntity> entities"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quizGenerator",
+      "type": "QuizGenerator",
+      "types": [
+        "QuizGenerator"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/quiz/service/quiz_generator.dart",
+      "line": 17,
+      "injects": [
+        {
+          "parameter": "builder",
+          "type": "ChatClientBuilder",
+          "qualifier": null
+        },
+        {
+          "parameter": "_catalog",
+          "type": "A2uiCatalog",
+          "qualifier": null
+        },
+        {
+          "parameter": "_pdfTools",
+          "type": "PdfTools",
+          "qualifier": null
+        },
+        {
+          "parameter": "_mapper",
+          "type": "ObjectMapper",
+          "qualifier": null
+        },
+        {
+          "parameter": "_models",
+          "type": "ModelChoice",
+          "qualifier": null
+        },
+        {
+          "parameter": "_events",
+          "type": "ApplicationEventPublisher",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "generate",
+          "kind": "method",
+          "type": "Future<(A2uiConversation, QuizUsage)>",
+          "parameters": [
+            "String path",
+            "{bool image}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quizHistory",
+      "type": "QuizHistory",
+      "types": [
+        "QuizHistory"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/quiz/service/quiz_history.dart",
+      "line": 10,
+      "injects": [
+        {
+          "parameter": "_quizzes",
+          "type": "QuizRepository",
+          "qualifier": null
+        },
+        {
+          "parameter": "_generations",
+          "type": "QuizGenerationRepository",
+          "qualifier": null
+        },
+        {
+          "parameter": "_mapper",
+          "type": "QuizHistoryMapper",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "all",
+          "kind": "method",
+          "type": "Future<List<QuizModel>>",
+          "parameters": []
+        },
+        {
+          "name": "save",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "QuizModel quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quizHistoryMapper",
+      "type": "QuizHistoryMapper",
+      "types": [
+        "QuizHistoryMapper"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/quiz/mapping/quiz_history_mapper.dart",
+      "line": 7,
+      "injects": [],
+      "members": [
+        {
+          "name": "toDuration",
+          "kind": "method",
+          "type": "Duration",
+          "parameters": [
+            "int milliseconds"
+          ]
+        },
+        {
+          "name": "toEntity",
+          "kind": "method",
+          "type": "QuizEntity",
+          "parameters": [
+            "QuizModel quiz"
+          ]
+        },
+        {
+          "name": "toGeneration",
+          "kind": "method",
+          "type": "QuizGenerationEntity",
+          "parameters": [
+            "QuizStats stats",
+            "String quizId"
+          ]
+        },
+        {
+          "name": "toMilliseconds",
+          "kind": "method",
+          "type": "int",
+          "parameters": [
+            "Duration duration"
+          ]
+        },
+        {
+          "name": "toModel",
+          "kind": "method",
+          "type": "QuizModel",
+          "parameters": [
+            "QuizEntity quiz",
+            "QuizStats? stats"
+          ]
+        },
+        {
+          "name": "toStats",
+          "kind": "method",
+          "type": "QuizStats",
+          "parameters": [
+            "QuizGenerationEntity generation"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quizRepository",
+      "type": "QuizRepository",
+      "types": [
+        "QuizRepository",
+        "ListCrudRepository<QuizEntity, String>",
+        "CrudRepository<QuizEntity, String>",
+        "DataRepository<QuizEntity, String>",
+        "ListCrudRepository<dynamic, dynamic>",
+        "CrudRepository<dynamic, dynamic>",
+        "DataRepository<dynamic, dynamic>"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/data/repository/quiz_repository.dart",
+      "line": 4,
+      "injects": [],
+      "members": [
+        {
+          "name": "count",
+          "kind": "method",
+          "type": "Future<int>",
+          "parameters": []
+        },
+        {
+          "name": "delete",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "QuizEntity entity"
+          ]
+        },
+        {
+          "name": "deleteAll",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "deleteAllById",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Iterable<String> ids"
+          ]
+        },
+        {
+          "name": "deleteAllOf",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Iterable<QuizEntity> entities"
+          ]
+        },
+        {
+          "name": "deleteById",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "String id"
+          ]
+        },
+        {
+          "name": "existsById",
+          "kind": "method",
+          "type": "Future<bool>",
+          "parameters": [
+            "String id"
+          ]
+        },
+        {
+          "name": "findAll",
+          "kind": "method",
+          "type": "Future<List<QuizEntity>>",
+          "parameters": []
+        },
+        {
+          "name": "findAllById",
+          "kind": "method",
+          "type": "Future<List<QuizEntity>>",
+          "parameters": [
+            "Iterable<String> ids"
+          ]
+        },
+        {
+          "name": "findById",
+          "kind": "method",
+          "type": "Future<QuizEntity?>",
+          "parameters": [
+            "String id"
+          ]
+        },
+        {
+          "name": "save",
+          "kind": "method",
+          "type": "Future<QuizEntity>",
+          "parameters": [
+            "QuizEntity entity"
+          ]
+        },
+        {
+          "name": "saveAll",
+          "kind": "method",
+          "type": "Future<List<QuizEntity>>",
+          "parameters": [
+            "Iterable<QuizEntity> entities"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quizResults",
+      "type": "QuizResults",
+      "types": [
+        "QuizResults"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/quiz/service/quiz_results.dart",
+      "line": 16,
+      "injects": [
+        {
+          "parameter": "_session",
+          "type": "QuizSession",
+          "qualifier": null
+        },
+        {
+          "parameter": "_history",
+          "type": "QuizHistory",
+          "qualifier": null
+        },
+        {
+          "parameter": "_ids",
+          "type": "IdGenerator",
+          "qualifier": null
+        },
+        {
+          "parameter": "_events",
+          "type": "ApplicationEventPublisher",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "save",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "String title",
+            "List<QuizReport> report",
+            "{QuizStats? stats}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quizSelections",
+      "type": "QuizSelections",
+      "types": [
+        "QuizSelections"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/dynamic_quiz/quiz_selections.dart",
+      "line": 9,
+      "injects": [],
+      "members": [
+        {
+          "name": "answers",
+          "kind": "field",
+          "type": "Map<String, String>"
+        },
+        {
+          "name": "clear",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "isComplete",
+          "kind": "getter",
+          "type": "bool"
+        },
+        {
+          "name": "isPicked",
+          "kind": "method",
+          "type": "bool",
+          "parameters": [
+            "QuizCardComponent card",
+            "String answer"
+          ]
+        },
+        {
+          "name": "numberOf",
+          "kind": "method",
+          "type": "int",
+          "parameters": [
+            "QuizCardComponent card",
+            "QuizAnswerComponent answer"
+          ]
+        },
+        {
+          "name": "orderOf",
+          "kind": "method",
+          "type": "List<int>",
+          "parameters": [
+            "QuizCardComponent card"
+          ]
+        },
+        {
+          "name": "pick",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "QuizCardComponent card",
+            "String answer"
+          ]
+        },
+        {
+          "name": "quiz",
+          "kind": "field",
+          "type": "QuizComponent?"
+        },
+        {
+          "name": "report",
+          "kind": "getter",
+          "type": "List<QuizReport>"
+        }
+      ]
+    },
+    {
+      "name": "quizSession",
+      "type": "QuizSession",
+      "types": [
+        "QuizSession"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/quiz/quiz_session.dart",
+      "line": 6,
+      "injects": [],
+      "members": [
+        {
+          "name": "lastQuiz",
+          "kind": "field",
+          "type": "QuizModel?"
+        },
+        {
+          "name": "report",
+          "kind": "field",
+          "type": "List<QuizReport>"
+        },
+        {
+          "name": "stats",
+          "kind": "field",
+          "type": "QuizStats?"
+        }
+      ]
+    },
+    {
+      "name": "quizSurface",
+      "type": "QuizSurface",
+      "types": [
+        "QuizSurface"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/quiz/service/quiz_surface.dart",
+      "line": 14,
+      "injects": [
+        {
+          "parameter": "_catalog",
+          "type": "A2uiCatalog",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "render",
+          "kind": "method",
+          "type": "(MessageProcessor<ComponentImplementation>, SurfaceModel<ComponentImplementation>)",
+          "parameters": [
+            "QuizComponent quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "roadBillboards",
+      "type": "RoadBillboards",
+      "types": [
+        "RoadBillboards",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/road_billboards.dart",
+      "line": 12,
+      "injects": [
+        {
+          "parameter": "_resources",
+          "type": "ResourcePatternResolver",
+          "qualifier": null
+        },
+        {
+          "parameter": "_materials",
+          "type": "SceneMaterials",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "roadPalms",
+      "type": "RoadPalms",
+      "types": [
+        "RoadPalms",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/road_palms.dart",
+      "line": 11,
+      "injects": [
+        {
+          "parameter": "_models",
+          "type": "SceneModels",
+          "qualifier": null
+        },
+        {
+          "parameter": "_materials",
+          "type": "SceneMaterials",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "roadRidges",
+      "type": "RoadRidges",
+      "types": [
+        "RoadRidges",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/road_ridges.dart",
+      "line": 12,
+      "injects": [
+        {
+          "parameter": "_materials",
+          "type": "SceneMaterials",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "roadSakuras",
+      "type": "RoadSakuras",
+      "types": [
+        "RoadSakuras",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/road_sakuras.dart",
+      "line": 13,
+      "injects": [
+        {
+          "parameter": "_models",
+          "type": "SceneModels",
+          "qualifier": null
+        },
+        {
+          "parameter": "_materials",
+          "type": "SceneMaterials",
+          "qualifier": null
+        },
+        {
+          "parameter": "_atlas",
+          "type": "SakuraAtlas",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sakuraAtlas",
+      "type": "SakuraAtlas",
+      "types": [
+        "SakuraAtlas"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/sakura_atlas.dart",
+      "line": 9,
+      "injects": [],
+      "members": [
+        {
+          "name": "create",
+          "kind": "method",
+          "type": "Future<Texture2D>",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "sceneGrade",
+      "type": "SceneGrade",
+      "types": [
+        "SceneGrade",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/scene_grade.dart",
+      "line": 6,
+      "injects": [],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sceneQuality",
+      "type": "SceneQuality",
+      "types": [
+        "SceneQuality"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/scene_quality.dart",
+      "line": 12,
+      "injects": [
+        {
+          "parameter": "_generation",
+          "type": "LocalGeneration",
+          "qualifier": null
+        },
+        {
+          "parameter": "_properties",
+          "type": "SceneQualityProperties",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "judge",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "Duration middle",
+            "Duration worst"
+          ]
+        },
+        {
+          "name": "level",
+          "kind": "getter",
+          "type": "SceneLevelProperties"
+        },
+        {
+          "name": "light",
+          "kind": "getter",
+          "type": "bool"
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        },
+        {
+          "name": "stop",
+          "kind": "method",
+          "type": "void",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "sceneQualityProperties",
+      "type": "SceneQualityProperties",
+      "types": [
+        "SceneQualityProperties"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/config/scene_quality_properties.dart",
+      "line": 4,
+      "injects": [],
+      "members": [
+        {
+          "name": "full",
+          "kind": "field",
+          "type": "SceneLevelProperties"
+        },
+        {
+          "name": "light",
+          "kind": "field",
+          "type": "SceneLevelProperties"
+        },
+        {
+          "name": "probe",
+          "kind": "field",
+          "type": "SceneProbeProperties"
+        }
+      ]
+    },
+    {
+      "name": "selectedChatModel",
+      "type": "SelectedChatModel",
+      "types": [
+        "SelectedChatModel",
+        "ChatModel"
+      ],
+      "scope": "singleton",
+      "primary": true,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/model_choice.dart",
+      "line": 69,
+      "injects": [
+        {
+          "parameter": "_choice",
+          "type": "ModelChoice",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "call",
+          "kind": "method",
+          "type": "Future<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        },
+        {
+          "name": "defaultOptions",
+          "kind": "getter",
+          "type": "ChatOptions"
+        },
+        {
+          "name": "stream",
+          "kind": "method",
+          "type": "Stream<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "swayingScene",
+      "type": "SwayingScene",
+      "types": [
+        "SwayingScene",
+        "FlutterAppCustomizer",
+        "Ordered"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/swaying_scene.dart",
+      "line": 11,
+      "injects": [
+        {
+          "parameter": "_scenes",
+          "type": "ApplicationScene",
+          "qualifier": null
+        },
+        {
+          "parameter": "_quality",
+          "type": "SceneQuality",
+          "qualifier": null
+        },
+        {
+          "parameter": "_generation",
+          "type": "LocalGeneration",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "FlutterAppSettings app"
+          ]
+        },
+        {
+          "name": "order",
+          "kind": "getter",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "synthwaveBackdrop",
+      "type": "SynthwaveBackdrop",
+      "types": [
+        "SynthwaveBackdrop",
+        "SceneCustomizer"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/scene/synthwave_backdrop.dart",
+      "line": 7,
+      "injects": [],
+      "members": [
+        {
+          "name": "customize",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "Scene scene"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "systemChatModel",
+      "type": "SystemChatModel",
+      "types": [
+        "SystemChatModel",
+        "LocalChatModel",
+        "ChatModel",
+        "BeanFactoryAware",
+        "Aware"
+      ],
+      "scope": "singleton",
+      "primary": false,
+      "qualifiers": [],
+      "profiles": [],
+      "conditions": [],
+      "source": "package:snap_cards/src/features/ai/system_chat_model.dart",
+      "line": 20,
+      "injects": [
+        {
+          "parameter": "_estimator",
+          "type": "TokenCountEstimator",
+          "qualifier": null
+        }
+      ],
+      "members": [
+        {
+          "name": "call",
+          "kind": "method",
+          "type": "Future<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        },
+        {
+          "name": "capabilities",
+          "kind": "getter",
+          "type": "ModelCapabilities"
+        },
+        {
+          "name": "defaultOptions",
+          "kind": "getter",
+          "type": "ChatOptions"
+        },
+        {
+          "name": "generate",
+          "kind": "method",
+          "type": "Stream<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        },
+        {
+          "name": "name",
+          "kind": "field",
+          "type": "String"
+        },
+        {
+          "name": "prepare",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": [
+            "[void Function(double)? progress]"
+          ]
+        },
+        {
+          "name": "readiness",
+          "kind": "getter",
+          "type": "ModelReadiness"
+        },
+        {
+          "name": "readinessChanges",
+          "kind": "getter",
+          "type": "Stream<ModelReadiness>"
+        },
+        {
+          "name": "release",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "setBeanFactory",
+          "kind": "method",
+          "type": "void",
+          "parameters": [
+            "BeanFactory beanFactory"
+          ]
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "stop",
+          "kind": "method",
+          "type": "Future<void>",
+          "parameters": []
+        },
+        {
+          "name": "stream",
+          "kind": "method",
+          "type": "Stream<ChatResponse>",
+          "parameters": [
+            "Prompt prompt"
+          ]
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    "android",
+    "debug",
+    "ios",
+    "test"
+  ],
+  "autoConfigurations": [
+    "springBootAutoConfiguration",
+    "springBootResilienceAutoConfiguration",
+    "springBootStarterAiAnthropicAutoConfiguration",
+    "springBootStarterAiAutoConfiguration",
+    "springBootStarterAiCl100kTokenizerAutoConfiguration",
+    "springBootStarterDataAutoConfiguration",
+    "springBootStarterDataResilienceAutoConfiguration",
+    "springBootStarterDataSqlLoggingAutoConfiguration",
+    "springBootStarterDataStartupChecksAutoConfiguration",
+    "springBootStarterFlutterAiAutoConfiguration",
+    "springBootStarterFlutterAutoConfiguration",
+    "springBootStarterFlutterDebugAutoConfiguration",
+    "springBootStarterFlutterDebugBeansGraphAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleCommandsAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleExportCommandAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleFilterAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleFpsAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleFramesLostAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleLogsAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleLogsExportAutoConfiguration",
+    "springBootStarterFlutterDebugConsoleSectionAutoConfiguration",
+    "springBootStarterFlutterDebugFlutterToolsAutoConfiguration",
+    "springBootStarterFlutterDebugFrameMeterAutoConfiguration",
+    "springBootStarterFlutterDebugIsolatesAutoConfiguration",
+    "springBootStarterFlutterDebugLogsExportAutoConfiguration",
+    "springBootStarterFlutterDebugMotionAutoConfiguration",
+    "springBootStarterFlutterDebugTimelineAutoConfiguration",
+    "springBootStarterFlutterDebugWidgetsGraphAutoConfiguration",
+    "springBootStarterFlutterNavigationAutoConfiguration",
+    "springBootStarterFlutterNavigationDebugGraphAutoConfiguration",
+    "springBootStarterFlutterSceneAutoConfiguration",
+    "springBootStarterFlutterSceneDebugAutoConfiguration",
+    "springBootStarterFlutterSceneDebugConsoleAutoConfiguration",
+    "springBootStarterFlutterSignalsAutoConfiguration",
+    "springBootStarterFlutterSignalsDebugAutoConfiguration",
+    "springBootStarterFlutterSignalsDebugGraphAutoConfiguration",
+    "springBootStarterLoggingAutoConfiguration",
+    "springBootStarterRestclientAutoConfiguration",
+    "springBootStarterRestclientResilienceAutoConfiguration"
+  ],
+  "entities": [
+    {
+      "class": "QuizEntity",
+      "table": "quizzes",
+      "source": "package:snap_cards/src/data/entity/quiz_entity.dart",
+      "line": 5,
+      "id": "id",
+      "properties": [
+        {
+          "name": "id",
+          "type": "String",
+          "kind": "column",
+          "column": "id",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_entity.dart",
+          "line": 14
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "kind": "column",
+          "column": "title",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_entity.dart",
+          "line": 16
+        },
+        {
+          "name": "questions",
+          "type": "List<QuizQuestion>",
+          "kind": "column",
+          "column": "questions",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_entity.dart",
+          "line": 19
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "kind": "column",
+          "column": "version",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_entity.dart",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "class": "QuizGenerationEntity",
+      "table": "quiz_generations",
+      "source": "package:snap_cards/src/data/entity/quiz_generation_entity.dart",
+      "line": 5,
+      "id": "quizId",
+      "properties": [
+        {
+          "name": "quizId",
+          "type": "String",
+          "kind": "column",
+          "column": "quiz_id",
+          "relation": {
+            "entity": "QuizEntity",
+            "id": "String"
+          },
+          "source": "package:snap_cards/src/data/entity/quiz_generation_entity.dart",
+          "line": 19
+        },
+        {
+          "name": "model",
+          "type": "String",
+          "kind": "column",
+          "column": "model",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_generation_entity.dart",
+          "line": 21
+        },
+        {
+          "name": "inputTokens",
+          "type": "int",
+          "kind": "column",
+          "column": "input_tokens",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_generation_entity.dart",
+          "line": 23
+        },
+        {
+          "name": "answerTokens",
+          "type": "int",
+          "kind": "column",
+          "column": "answer_tokens",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_generation_entity.dart",
+          "line": 25
+        },
+        {
+          "name": "cachedTokens",
+          "type": "int",
+          "kind": "column",
+          "column": "cached_tokens",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_generation_entity.dart",
+          "line": 27
+        },
+        {
+          "name": "generationMs",
+          "type": "int",
+          "kind": "column",
+          "column": "generation_ms",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_generation_entity.dart",
+          "line": 29
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "kind": "column",
+          "column": "version",
+          "relation": null,
+          "source": "package:snap_cards/src/data/entity/quiz_generation_entity.dart",
+          "line": 32
+        }
+      ]
+    }
+  ],
+  "repositories": [
+    {
+      "name": "QuizGenerationRepository",
+      "entity": "QuizGenerationEntity",
+      "id": "String",
+      "source": "package:snap_cards/src/data/repository/quiz_generation_repository.dart",
+      "line": 4,
+      "methods": []
+    },
+    {
+      "name": "QuizRepository",
+      "entity": "QuizEntity",
+      "id": "String",
+      "source": "package:snap_cards/src/data/repository/quiz_repository.dart",
+      "line": 4,
+      "methods": []
+    }
+  ],
+  "loaderKinds": [
+    {
+      "name": "neon-wave",
+      "class": "NeonWaveLoader",
+      "source": "package:snap_cards/src/shared/neon_wave_loader.dart",
+      "line": 7,
+      "props": [
+        "accent",
+        "glow",
+        "primary"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "",
+      "name": "error-page",
+      "class": "ErrorPage",
+      "source": "package:snap_cards/src/features/error/error_page.dart#ErrorPage",
+      "notFound": true
+    },
+    {
+      "path": "/",
+      "name": "explorer-page",
+      "class": "ExplorerPage",
+      "source": "package:snap_cards/src/features/explorer/explorer_page.dart#ExplorerPage",
+      "title": "Snap Cards"
+    },
+    {
+      "path": "/history",
+      "name": "quiz-history-page",
+      "class": "QuizHistoryPage",
+      "source": "package:snap_cards/src/features/quiz/quiz_history_page.dart#QuizHistoryPage"
+    },
+    {
+      "path": "/quiz",
+      "name": "dynamic-quiz-page",
+      "class": "DynamicQuizPage",
+      "source": "package:snap_cards/src/features/dynamic_quiz/dynamic_quiz_page.dart#DynamicQuizPage",
+      "params": {
+        "file": "String",
+        "type": "String"
+      }
+    },
+    {
+      "path": "/result",
+      "name": "quiz-result-page",
+      "class": "QuizResultPage",
+      "source": "package:snap_cards/src/features/quiz/quiz_result_page.dart#QuizResultPage"
+    },
+    {
+      "path": "/retake",
+      "name": "quiz-re-take-page",
+      "class": "QuizReTakePage",
+      "source": "package:snap_cards/src/features/quiz/quiz_re_take_page.dart#QuizReTakePage",
+      "extra": "QuizModel"
+    }
+  ]
+}

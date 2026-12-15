@@ -1,0 +1,15 @@
+logging:
+  level:
+    snap_cards: debug
+    snap_cards.AppleChatModel: trace
+
+spring:
+  flutter:
+    shortcuts:
+      debug.open: [primary+shift+d, taps:4+hold:1s]
+    debug:
+      theme: default
+snap-cards:
+  scene:
+    probe:
+      enabled: false
